@@ -54,6 +54,11 @@
             background: #eee;
         }
 
+        /* Keeps the text column aligned when an event has no picture. */
+        .event-image-placeholder {
+            display: block;
+        }
+
         .event-body {
             flex: 1 1 auto;
             min-width: 0;
@@ -104,6 +109,10 @@
         @media (max-width: 520px) {
             .event {
                 flex-direction: column;
+            }
+
+            .event-image-placeholder {
+                display: none;
             }
 
             .event-image {
@@ -201,9 +210,11 @@
                     img.loading = 'lazy';
                     img.referrerPolicy = 'no-referrer';
                     img.onerror = function () {
-                        img.remove();
+                        img.replaceWith(el('div', 'event-image event-image-placeholder'));
                     };
                     row.appendChild(img);
+                } else {
+                    row.appendChild(el('div', 'event-image event-image-placeholder'));
                 }
 
                 var body = el('div', 'event-body');
