@@ -1,15 +1,19 @@
 import './choir.css';
-import {buildSummary, t} from './choirLogic';
-import {formatIsoDate, getJson, setupLanguage, showMessage} from './choirPage';
+import {belgradeTodayIso, buildSummary, formatDotDate, monthOf, summaryMonths, t} from './choirLogic';
+import {capitalize, formatIsoDate, getJson, setupLanguage, showMessage} from './choirPage';
+import {LOCALES} from './pageLogic';
 
-const SHORT_DATE_OPTIONS = {day: '2-digit', month: '2-digit'};
-const FULL_DATE_OPTIONS = {day: 'numeric', month: 'long', year: 'numeric'};
-const MARK = '✓';
+const MONTH_OPTIONS = {month: 'long', year: 'numeric'};
+const SHARE_OPTIONS = {style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2};
 
 const container = document.getElementById('choir-summary');
+const monthSelect = document.getElementById('choir-month');
 
 let lang = 'en';
 let data = null; // answer of the "summary" endpoint; null until loaded
+let todayIso = belgradeTodayIso(new Date());
+let months = [];
+let month = '';
 
 function createCell(tag, text, className) {
     const cell = document.createElement(tag);
@@ -22,39 +26,46 @@ function createCell(tag, text, className) {
 
 function createHeaderRow(summary) {
     const row = document.createElement('tr');
-    row.appendChild(createCell('th', t(lang, 'nameColumn')));
+    row.appendChild(createCell('th', t(lang, 'nameColumn'), 'choir-member-name'));
+    row.appendChild(createCell('th', t(lang, 'voice')));
     for (const date of summary.dates) {
-        const cell = createCell('th', formatIsoDate(date, lang, SHORT_DATE_OPTIONS), 'choir-mark-cell');
-        cell.title = formatIsoDate(date, lang, FULL_DATE_OPTIONS);
-        row.appendChild(cell);
+        row.appendChild(createCell('th', formatDotDate(date)));
     }
+    row.appendChild(createCell('th', t(lang, 'attendanceShare')));
     return row;
 }
 
-function createGroupRows(group, columnCount) {
-    const header = document.createElement('tr');
-    header.className = 'choir-voice-row';
-    const cell = createCell('th', t(lang, `voice${group.voice}`));
-    cell.colSpan = columnCount;
-    header.appendChild(cell);
-    const rows = [header];
-    for (const member of group.rows) {
-        const row = document.createElement('tr');
-        row.appendChild(createCell('th', member.name, 'choir-member-name'));
-        for (const marked of member.marks) {
-            row.appendChild(createCell('td', marked ? MARK : '', 'choir-mark-cell'));
-        }
-        rows.push(row);
+function createMemberRow(member) {
+    const row = document.createElement('tr');
+    row.appendChild(createCell('td', member.name, 'choir-member-name'));
+    row.appendChild(createCell('td', t(lang, `voice${member.voice}`)));
+    for (const marked of member.marks) {
+        row.appendChild(createCell('td', t(lang, marked ? 'yes' : 'no'), marked ? 'choir-yes' : 'choir-no'));
     }
-    return rows;
+    const share = member.share === null ? '' : member.share.toLocaleString(LOCALES[lang], SHARE_OPTIONS);
+    row.appendChild(createCell('td', share, 'choir-share'));
+    return row;
+}
+
+function renderMonthSelect() {
+    monthSelect.textContent = '';
+    for (const value of months) {
+        const label = formatIsoDate(`${value}-01`, lang, MONTH_OPTIONS);
+        const option = createCell('option', capitalize(label));
+        option.value = value;
+        monthSelect.appendChild(option);
+    }
+    monthSelect.value = month;
+    monthSelect.disabled = false;
 }
 
 function render() {
     if (!data) {
         return;
     }
-    const summary = buildSummary(data, lang);
-    if (summary.dates.length === 0 || summary.groups.length === 0) {
+    renderMonthSelect();
+    const summary = buildSummary(data, lang, month);
+    if (summary.dates.length === 0 || summary.rows.length === 0) {
         showMessage(container, t(lang, 'noData'));
         return;
     }
@@ -64,10 +75,8 @@ function render() {
     head.appendChild(createHeaderRow(summary));
     table.appendChild(head);
     const body = document.createElement('tbody');
-    for (const group of summary.groups) {
-        for (const row of createGroupRows(group, summary.dates.length + 1)) {
-            body.appendChild(row);
-        }
+    for (const member of summary.rows) {
+        body.appendChild(createMemberRow(member));
     }
     table.appendChild(body);
     container.textContent = '';
@@ -79,6 +88,11 @@ function onLanguageChange(newLang) {
     render();
 }
 
+monthSelect.addEventListener('change', () => {
+    month = monthSelect.value;
+    render();
+});
+
 function start() {
     lang = setupLanguage('titleSummary', onLanguageChange);
     getJson('summary')
@@ -88,6 +102,10 @@ function start() {
                 members: response.members || [],
                 attendance: response.attendance || [],
             };
+            // The server's "today" is the Belgrade date, the default month follows it.
+            todayIso = response.today || todayIso;
+            months = summaryMonths(data.rehearsals, todayIso);
+            month = monthOf(todayIso);
             render();
         })
         .catch(() => showMessage(container, t(lang, 'loadError')));

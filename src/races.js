@@ -1,21 +1,18 @@
 import config from '~/config';
 
 import './races.css';
+import {HTML_LANG, LOCALES, detectLanguage, isoToUtcDate} from './pageLogic';
 import {flagUrl} from './racesFlags';
 import {
     DISTANCE_LABEL_KEYS,
     DISTANCE_RANGES,
-    HTML_LANG,
-    LOCALES,
     TYPES,
     actualRangeStart,
     countryColor,
-    detectLanguage,
     formatCount,
     formatDistances,
     groupDistanceLines,
     isPast,
-    isoToUtcDate,
     linkTitle,
     matchesFilters,
     parseHash,

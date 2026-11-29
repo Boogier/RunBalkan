@@ -2,6 +2,7 @@ import {
     attendanceView,
     belgradeTodayIso,
     buildSummary,
+    formatDotDate,
     isValidEmail,
     isValidName,
     isValidPhone,
@@ -9,6 +10,7 @@ import {
     normalizeName,
     parseLangHash,
     rehearsalStatus,
+    summaryMonths,
     t,
 } from '~/choirLogic';
 
@@ -144,34 +146,52 @@ test('puts the time into the text in every language', () => {
 
 suite('choir - buildSummary');
 
-test('groups by voice, sorts by last name and matches the marks', () => {
-    const data = {
-        rehearsals: [
-            {id: 5, date: '2026-11-21'},
-            {id: 3, date: '2026-11-28'},
-        ],
-        members: [
-            {id: 1, firstName: 'Ana', lastName: 'Zivkovic', voice: 4},
-            {id: 2, firstName: 'Petar', lastName: 'Babic', voice: 4},
-            {id: 3, firstName: 'Mila', lastName: 'Jovic', voice: 1},
-        ],
-        attendance: [
-            {rehearsalId: 3, memberId: 2},
-            {rehearsalId: 5, memberId: 1},
-            {rehearsalId: 3, memberId: 1},
-        ],
-    };
-    const summary = buildSummary(data, 'en');
+const SUMMARY_DATA = {
+    rehearsals: [
+        {id: 4, date: '2026-10-30'},
+        {id: 5, date: '2026-11-21'},
+        {id: 3, date: '2026-11-28'},
+    ],
+    members: [
+        {id: 1, firstName: 'Ana', lastName: 'Zivkovic', voice: 4},
+        {id: 2, firstName: 'Petar', lastName: 'Babic', voice: 4},
+        {id: 3, firstName: 'Mila', lastName: 'Jovic', voice: 1},
+    ],
+    attendance: [
+        {rehearsalId: 3, memberId: 2},
+        {rehearsalId: 5, memberId: 1},
+        {rehearsalId: 3, memberId: 1},
+        {rehearsalId: 4, memberId: 3},
+    ],
+};
+
+test('keeps only the rehearsals of the month, orders by voice then first name, counts the share', () => {
+    const summary = buildSummary(SUMMARY_DATA, 'en', '2026-11');
     assert.deepEqual(summary.dates, ['2026-11-21', '2026-11-28']);
-    assert.deepEqual(
-        summary.groups.map((group) => group.voice),
-        [1, 4]
-    );
-    assert.deepEqual(summary.groups[0].rows, [{name: 'Jovic Mila', marks: [false, false]}]);
-    assert.deepEqual(summary.groups[1].rows, [
-        {name: 'Babic Petar', marks: [false, true]},
-        {name: 'Zivkovic Ana', marks: [true, true]},
+    assert.deepEqual(summary.rows, [
+        {name: 'Mila Jovic', voice: 1, marks: [false, false], share: 0},
+        {name: 'Ana Zivkovic', voice: 4, marks: [true, true], share: 1},
+        {name: 'Petar Babic', voice: 4, marks: [false, true], share: 0.5},
     ]);
+});
+
+test('a month without rehearsals has no dates and no share', () => {
+    const summary = buildSummary(SUMMARY_DATA, 'en', '2026-12');
+    assert.deepEqual(summary.dates, []);
+    assert.isNull(summary.rows[0].share);
+});
+
+suite('choir - summaryMonths');
+
+test('lists the months with rehearsals and the current one, newest first', () => {
+    assert.deepEqual(summaryMonths(SUMMARY_DATA.rehearsals, '2026-12-02'), ['2026-12', '2026-11', '2026-10']);
+    assert.deepEqual(summaryMonths(SUMMARY_DATA.rehearsals, '2026-11-02'), ['2026-11', '2026-10']);
+});
+
+suite('choir - formatDotDate');
+
+test('writes day.month.year', () => {
+    assert.equal(formatDotDate('2026-11-03'), '03.11.2026');
 });
 
 suite('choir - belgradeTodayIso');

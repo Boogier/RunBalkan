@@ -1,8 +1,7 @@
 // Pure logic of the choir pages (no DOM): name rules, attendance view, summary, i18n.
 
-import {HTML_LANG, LOCALES, detectLanguage, fillPlaceholders, isoToUtcDate} from './racesLogic';
+import {LANGUAGES, LOCALES, fillPlaceholders} from './pageLogic';
 
-const LANGUAGES = ['en', 'sr', 'ru'];
 const VOICES = [1, 2, 3, 4];
 
 const TIME_ZONE = 'Europe/Belgrade';
@@ -99,7 +98,11 @@ const STRINGS = {
     calendarHeading: {en: 'Rehearsal calendar', sr: 'Kalendar proba', ru: 'Календарь репетиций'},
     noRehearsals: {en: 'No rehearsals scheduled', sr: 'Nema zakazanih proba', ru: 'Репетиций пока не запланировано'},
     summaryHeading: {en: 'Rehearsal attendance', sr: 'Prisustvo na probama', ru: 'Посещаемость репетиций'},
-    nameColumn: {en: 'Name', sr: 'Ime', ru: 'Имя'},
+    nameColumn: {en: 'Name and Surname', sr: 'Ime i prezime', ru: 'Имя и фамилия'},
+    attendanceShare: {en: 'Attendance rate', sr: 'Procenat dolazaka', ru: 'Процент посещений'},
+    month: {en: 'Month', sr: 'Mesec', ru: 'Месяц'},
+    yes: {en: 'Yes', sr: 'Da', ru: 'Да'},
+    no: {en: 'No', sr: 'Ne', ru: 'Нет'},
     noData: {en: 'No data yet', sr: 'Još nema podataka', ru: 'Пока нет данных'},
     menuAttendance: {en: 'Check in', sr: 'Prisustvo', ru: 'Отметка'},
     menuCalendar: {en: 'Calendar', sr: 'Kalendar', ru: 'Календарь'},
@@ -190,44 +193,59 @@ function attendanceView(today, expectMember) {
 
 function compareMembers(a, b, lang) {
     const locale = LOCALES[lang] || LOCALES.en;
-    return a.lastName.localeCompare(b.lastName, locale) || a.firstName.localeCompare(b.firstName, locale);
+    return a.firstName.localeCompare(b.firstName, locale) || a.lastName.localeCompare(b.lastName, locale);
 }
 
-function buildSummary(data, lang) {
+// 'YYYY-MM' of an ISO date ('YYYY-MM-DD').
+function monthOf(iso) {
+    return String(iso).slice(0, 7);
+}
+
+// Months to offer in the summary filter, newest first: every month that has a rehearsal, plus the current one.
+function summaryMonths(rehearsals, todayIso) {
+    const months = new Set(rehearsals.map((rehearsal) => monthOf(rehearsal.date)));
+    months.add(monthOf(todayIso));
+    return Array.from(months).sort().reverse();
+}
+
+// '2026-11-03' -> '03.11.2026'
+function formatDotDate(iso) {
+    return String(iso).split('-').reverse().join('.');
+}
+
+// One flat table: members ordered by voice, then by first name; the share is of the rehearsals of the month.
+function buildSummary(data, lang, month) {
+    const rehearsals = data.rehearsals.filter((rehearsal) => monthOf(rehearsal.date) === month);
     const marked = new Set(data.attendance.map((pair) => `${pair.rehearsalId}:${pair.memberId}`));
-    const groups = [];
-    for (const voice of VOICES) {
-        const members = data.members.filter((member) => member.voice === voice);
-        members.sort((a, b) => compareMembers(a, b, lang));
-        if (members.length) {
-            groups.push({
-                voice,
-                rows: members.map((member) => ({
-                    name: `${member.lastName} ${member.firstName}`,
-                    marks: data.rehearsals.map((rehearsal) => marked.has(`${rehearsal.id}:${member.id}`)),
-                })),
-            });
-        }
-    }
-    return {dates: data.rehearsals.map((rehearsal) => rehearsal.date), groups};
+    const members = data.members.slice().sort((a, b) => a.voice - b.voice || compareMembers(a, b, lang));
+    const rows = members.map((member) => {
+        const marks = rehearsals.map((rehearsal) => marked.has(`${rehearsal.id}:${member.id}`));
+        const attended = marks.filter(Boolean).length;
+        return {
+            name: memberName(member),
+            voice: member.voice,
+            marks,
+            share: marks.length ? attended / marks.length : null,
+        };
+    });
+    return {dates: rehearsals.map((rehearsal) => rehearsal.date), rows};
 }
 
 export {
-    HTML_LANG,
-    LOCALES,
     VOICES,
     attendanceView,
     belgradeTodayIso,
     buildSummary,
-    detectLanguage,
+    formatDotDate,
     isValidEmail,
     isValidName,
     isValidPhone,
     isValidSearch,
-    isoToUtcDate,
     memberName,
+    monthOf,
     normalizeName,
     parseLangHash,
     rehearsalStatus,
+    summaryMonths,
     t,
 };

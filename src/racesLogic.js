@@ -1,8 +1,6 @@
-// Pure logic of the races page (no DOM): dates, filters, hash state, language and the i18n dictionary.
+// Pure logic of the races page (no DOM): dates, filters, hash state and the i18n dictionary.
 
-const LANGUAGES = ['en', 'sr', 'ru'];
-const LOCALES = {en: 'en-GB', sr: 'sr-Latn-RS', ru: 'ru-RU'};
-const HTML_LANG = {en: 'en', sr: 'sr-Latn', ru: 'ru'};
+import {LANGUAGES, LOCALES, fillPlaceholders, isoToUtcDate} from './pageLogic';
 
 const TYPES = ['Trail', 'Asphalt', 'OCR', 'Other'];
 
@@ -103,13 +101,6 @@ const COUNT_FORMS = {
     ru: {one: '{n} соревнование', few: '{n} соревнования', many: '{n} соревнований', other: '{n} соревнования'},
 };
 
-function fillPlaceholders(template, params) {
-    return template.replace(/\{(\w+)\}/gu, (match, paramName) => {
-        const known = params && paramName in params;
-        return known ? String(params[paramName]) : match;
-    });
-}
-
 function t(lang, key, params) {
     const entry = STRINGS[key];
     if (!entry) {
@@ -122,22 +113,6 @@ function formatCount(lang, n) {
     const forms = COUNT_FORMS[lang] || COUNT_FORMS.en;
     const category = new Intl.PluralRules(LOCALES[lang] || LOCALES.en).select(n);
     return fillPlaceholders(forms[category] || forms.other, {n});
-}
-
-const SERBIAN_LIKE = ['sr', 'hr', 'bs', 'cnr', 'mk'];
-
-// The first browser language that maps to ru or sr wins; otherwise en.
-function detectLanguage(navigatorLanguages) {
-    for (const tag of navigatorLanguages || []) {
-        const primary = String(tag).toLowerCase().split('-')[0];
-        if (primary === 'ru') {
-            return 'ru';
-        }
-        if (SERBIAN_LIKE.includes(primary)) {
-            return 'sr';
-        }
-    }
-    return 'en';
 }
 
 // Country codes are separated by commas ('RS,ME'); a single code is the legacy one-country form.
@@ -188,16 +163,6 @@ function serializeHash(state) {
     }
     // Keep commas readable in the URL: '#c=RS,ME' instead of '#c=RS%2CME'.
     return params.toString().replace(/%2C/gu, ',');
-}
-
-function parseIsoDate(s) {
-    const match = /^(\d{4})-(\d{2})-(\d{2})$/u.exec(s || '');
-    return match ? {y: Number(match[1]), m: Number(match[2]), d: Number(match[3])} : null;
-}
-
-function isoToUtcDate(s) {
-    const parts = parseIsoDate(s);
-    return parts ? new Date(Date.UTC(parts.y, parts.m - 1, parts.d)) : null;
 }
 
 // While "Show past" is off the page asks the API for races starting from today. The API filters by the start
@@ -342,18 +307,13 @@ export {
     DISTANCE_LABEL_KEYS,
     actualRangeStart,
     DISTANCE_RANGES,
-    HTML_LANG,
-    LOCALES,
     TYPES,
     countryColor,
-    detectLanguage,
-    fillPlaceholders,
     formatCount,
     formatDistances,
     groupDistanceLines,
     inDistanceRange,
     isPast,
-    isoToUtcDate,
     linkTitle,
     matchesFilters,
     parseHash,

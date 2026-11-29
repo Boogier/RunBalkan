@@ -1,7 +1,6 @@
 import {
     DISTANCE_RANGES,
     actualRangeStart,
-    detectLanguage,
     formatCount,
     formatDistances,
     groupDistanceLines,
@@ -36,24 +35,6 @@ function emptyState(overrides) {
 function rangeByKey(key) {
     return DISTANCE_RANGES.find((range) => range.key === key);
 }
-
-suite('races - detectLanguage');
-[
-    [['ru-RU'], 'ru'],
-    [['sr-Latn-RS'], 'sr'],
-    [['hr'], 'sr'],
-    [['bs-BA'], 'sr'],
-    [['cnr'], 'sr'],
-    [['mk'], 'sr'],
-    [['de-DE', 'ru'], 'ru'],
-    [['de-DE', 'en-US'], 'en'],
-    [[], 'en'],
-    [undefined, 'en'],
-].forEach(([input, expected]) => {
-    test(`${JSON.stringify(input)} -> ${expected}`, () => {
-        assert.equal(detectLanguage(input), expected);
-    });
-});
 
 suite('races - hash');
 test('round trip', () => {

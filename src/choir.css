@@ -212,6 +212,14 @@
     font-weight: bold;
 }
 
+.choir-month {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
 .choir-summary-wrap {
     overflow-x: auto;
 }
@@ -222,27 +230,39 @@
 
 .choir-summary th,
 .choir-summary td {
-    padding: 4px 8px;
-    border: 1px solid #ccc;
+    padding: 6px 10px;
+    border: 1px solid #999;
     white-space: nowrap;
+    text-align: center;
 }
 
-.choir-summary th:first-child {
-    position: sticky;
-    left: 0;
-    background: #fff;
-    text-align: left;
-}
-
-.choir-summary .choir-voice-row th {
-    background: #e8f0e8;
+.choir-summary thead th {
+    background: #d9c5cf;
     font-weight: bold;
+    white-space: normal;
 }
 
 .choir-summary .choir-member-name {
+    position: sticky;
+    left: 0;
+    background: #fff;
     font-weight: normal;
+    text-align: left;
 }
 
-.choir-summary .choir-mark-cell {
-    text-align: center;
+.choir-summary thead .choir-member-name {
+    background: #d9c5cf;
+    font-weight: bold;
+}
+
+.choir-summary .choir-yes {
+    background: #4da3e8;
+}
+
+.choir-summary .choir-no {
+    background: #f5dedb;
+}
+
+.choir-summary .choir-share {
+    text-align: right;
 }

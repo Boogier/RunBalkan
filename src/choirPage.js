@@ -1,6 +1,7 @@
 // DOM and network helpers shared by the three choir pages.
 
-import {HTML_LANG, LOCALES, detectLanguage, isoToUtcDate, parseLangHash, t} from './choirLogic';
+import {parseLangHash, t} from './choirLogic';
+import {HTML_LANG, LOCALES, detectLanguage, isoToUtcDate} from './pageLogic';
 
 // Same path in dev (webpack proxy to IIS Express) and production (public/choir-api.ashx),
 // so the API's HttpOnly cookies are first-party.
