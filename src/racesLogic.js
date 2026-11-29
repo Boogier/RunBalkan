@@ -347,6 +347,7 @@ export {
     TYPES,
     countryColor,
     detectLanguage,
+    fillPlaceholders,
     formatCount,
     formatDistances,
     groupDistanceLines,

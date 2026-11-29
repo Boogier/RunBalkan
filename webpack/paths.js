@@ -16,5 +16,11 @@ module.exports = {
     appTrackHtml: resolveApp('src/track.html'),
     appRacesJs: resolveApp('src/races.js'),
     appRacesHtml: resolveApp('src/races.html'),
+    appChoirJs: resolveApp('src/choir.js'),
+    appChoirHtml: resolveApp('src/choir.html'),
+    appChoirCalendarJs: resolveApp('src/choirCalendar.js'),
+    appChoirCalendarHtml: resolveApp('src/choir-calendar.html'),
+    appChoirSummaryJs: resolveApp('src/choirSummary.js'),
+    appChoirSummaryHtml: resolveApp('src/choir-summary.html'),
     appSrc: resolveApp('src'),
 };

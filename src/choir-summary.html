@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="shortcut icon" href="/favicon.png">
+    <link rel="stylesheet" href="/pages.css">
+    <title>Choir — attendance summary</title>
+</head>
+<body class="choir-page">
+    <div class="choir-top">
+        <nav id="choir-menu" class="choir-menu" aria-label="Choir menu">
+            <a href="/choir.html" data-i18n="menuAttendance">Check in</a>
+            <a href="/choir-calendar.html" data-i18n="menuCalendar">Calendar</a>
+            <a href="/choir-summary.html" data-i18n="menuSummary" aria-current="page">Summary</a>
+        </nav>
+        <nav id="lang-switch" class="choir-lang" aria-label="Language">
+            <button type="button" data-lang="en">EN</button>
+            <span>·</span>
+            <button type="button" data-lang="sr">SR</button>
+            <span>·</span>
+            <button type="button" data-lang="ru">RU</button>
+        </nav>
+    </div>
+
+    <h1 data-i18n="summaryHeading">Rehearsal attendance</h1>
+    <div id="choir-summary" class="choir-summary-wrap">
+        <p class="choir-message" data-i18n="loading">Loading…</p>
+    </div>
+</body>
+</html>

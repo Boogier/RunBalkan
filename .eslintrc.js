@@ -85,7 +85,7 @@ module.exports = {
         },
         /* command line scripts */
         {
-            files: ['./scripts/build.js', './webpack/webpack.config.js'],
+            files: ['./scripts/build.js', './scripts/start-with-iis.js', './webpack/webpack.config.js'],
             rules: {
                 'no-console': 'off',
             },

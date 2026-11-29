@@ -80,7 +80,8 @@ const plugins = [
                           from: paths.appPublic,
                           to: '',
                           // Events.json is a dev-only stub; in production it is served by the backend
-                          globOptions: {ignore: ['**/Events.json']},
+                          // App_Data holds the local connection string of choir-api.ashx and must never reach build/
+                          globOptions: {ignore: ['**/Events.json', '**/App_Data/**']},
                       },
                   ],
               }),
@@ -101,6 +102,24 @@ const plugins = [
         template: paths.appRacesHtml,
         filename: 'races.html',
         chunks: ['races'],
+        minify: false,
+    }),
+    new HtmlWebpackPlugin({
+        template: paths.appChoirHtml,
+        filename: 'choir.html',
+        chunks: ['choir'],
+        minify: false,
+    }),
+    new HtmlWebpackPlugin({
+        template: paths.appChoirCalendarHtml,
+        filename: 'choir-calendar.html',
+        chunks: ['choirCalendar'],
+        minify: false,
+    }),
+    new HtmlWebpackPlugin({
+        template: paths.appChoirSummaryHtml,
+        filename: 'choir-summary.html',
+        chunks: ['choirSummary'],
         minify: false,
     }),
     ...(isProduction || isDevelopment
@@ -212,6 +231,12 @@ module.exports = {
 			target: "http://localhost:55971", // IIS Express port
 			changeOrigin: true,
 			secure: false
+		  },
+		  "/choir-api.ashx": {
+			target: "http://localhost:8092", // IIS Express serving public/ (choir API)
+			changeOrigin: true,
+			// changeOrigin makes the API see localhost; a phone's LAN Origin would then fail its same-site check.
+			onProxyReq: (proxyReq) => proxyReq.removeHeader('origin')
 		  }
 		}    
 	},
@@ -220,6 +245,9 @@ module.exports = {
         app: paths.appIndexJs,
         track: paths.appTrackJs,
         races: paths.appRacesJs,
+        choir: paths.appChoirJs,
+        choirCalendar: paths.appChoirCalendarJs,
+        choirSummary: paths.appChoirSummaryJs,
     },
 
     optimization: {

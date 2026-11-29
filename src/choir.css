@@ -1,0 +1,218 @@
+.choir-page {
+    max-width: 640px;
+}
+
+.choir-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #ddd;
+}
+
+.choir-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+}
+
+.choir-menu a {
+    padding: 8px 0;
+    color: #0066cc;
+    text-decoration: none;
+}
+
+.choir-menu a[aria-current='page'] {
+    font-weight: bold;
+    color: #333;
+    border-bottom: 2px solid #2e7d32;
+}
+
+.choir-lang button {
+    border: 0;
+    background: none;
+    padding: 0;
+    font: inherit;
+    color: #0066cc;
+    cursor: pointer;
+}
+
+.choir-lang button.is-active {
+    font-weight: bold;
+    color: #333;
+}
+
+.choir-status {
+    font-size: 1.1em;
+}
+
+.choir-comment {
+    margin: 0 0 16px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #2c5f2d;
+    font-size: 1.3em;
+    white-space: pre-line;
+    color: #555;
+}
+
+.choir-comment[hidden] {
+    display: none;
+}
+
+.choir-message {
+    color: #777;
+    margin: 24px 0;
+}
+
+.choir-error {
+    color: #c6363c;
+    margin: 4px 0;
+}
+
+.choir-hello {
+    font-size: 1.3em;
+    margin-bottom: 16px;
+}
+
+.choir-thanks {
+    font-size: 1.1em;
+    color: #2e7d32;
+}
+
+.choir-form {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.choir-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.choir-field input,
+.choir-voice {
+    font: inherit;
+    padding: 10px;
+    border: 1px solid #767676;
+    border-radius: 4px;
+}
+
+/* Dropdown under the active name input, like the address bar suggestions. */
+.choir-suggestions {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    max-height: 50vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #767676;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.choir-suggestions[hidden] {
+    display: none;
+}
+
+.choir-suggestions-title {
+    margin: 0;
+    padding: 6px 12px;
+    font-size: 0.85em;
+    color: #555;
+    background: #f5f5f5;
+}
+
+.choir-primary,
+.choir-secondary,
+.choir-suggestion {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin: 8px 0;
+    padding: 10px 16px;
+    font: inherit;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.choir-primary {
+    background: #2e7d32;
+    border: 1px solid #2e7d32;
+    color: #fff;
+    font-weight: bold;
+}
+
+.choir-primary:disabled {
+    background: #bbb;
+    border-color: #bbb;
+    cursor: default;
+}
+
+.choir-secondary,
+.choir-suggestion {
+    background: #fff;
+    border: 1px solid #767676;
+    color: #333;
+}
+
+.choir-suggestion {
+    margin: 0;
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid #eee;
+    border-radius: 0;
+}
+
+.choir-suggestion:last-child {
+    border-bottom: 0;
+}
+
+.choir-rehearsal {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.choir-rehearsal-date {
+    font-weight: bold;
+}
+
+.choir-summary-wrap {
+    overflow-x: auto;
+}
+
+.choir-summary {
+    border-collapse: collapse;
+}
+
+.choir-summary th,
+.choir-summary td {
+    padding: 4px 8px;
+    border: 1px solid #ccc;
+    white-space: nowrap;
+}
+
+.choir-summary th:first-child {
+    position: sticky;
+    left: 0;
+    background: #fff;
+    text-align: left;
+}
+
+.choir-summary .choir-voice-row th {
+    background: #e8f0e8;
+    font-weight: bold;
+}
+
+.choir-summary .choir-member-name {
+    font-weight: normal;
+}
+
+.choir-summary .choir-mark-cell {
+    text-align: center;
+}

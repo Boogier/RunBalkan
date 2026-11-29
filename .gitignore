@@ -9,3 +9,4 @@ build_cache
 yarn.lock
 .claude/settings.local.json
 public/Events.json
+/public/App_Data/

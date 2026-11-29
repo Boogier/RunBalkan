@@ -1,6 +1,13 @@
 'use strict';
 
-const topLevelFiles = ['src/index.js', 'src/track.js', 'src/races.js'];
+const topLevelFiles = [
+    'src/index.js',
+    'src/track.js',
+    'src/races.js',
+    'src/choir.js',
+    'src/choirCalendar.js',
+    'src/choirSummary.js',
+];
 const filesWithSideEffects = [
     'src/lib/knockout.component.progress/progress.js',
     'src/lib/leaflet.control.azimuth/index.js',
