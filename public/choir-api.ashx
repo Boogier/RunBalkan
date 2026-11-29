@@ -12,7 +12,7 @@ using System.Web;
 using System.Web.Script.Serialization;
 
 // API of the choir pages on their own origin, so the HttpOnly identity cookies are first-party. /choir-api.ashx/<endpoint>:
-// the host has no URL Rewrite; data in schema choir (sql/choir.sql).
+// the host has no URL Rewrite; data in schema choir (sql/init.sql).
 public class ChoirApi : IHttpHandler
 {
     // Plain-text connection string kept only on the host; IIS blocks .config by extension and App_Data as a hidden segment.
@@ -27,18 +27,25 @@ public class ChoirApi : IHttpHandler
     private const int MaxNameLength = 50;
     private const string NameRuleMessage = "Names may contain only Latin letters, spaces, hyphens and apostrophes.";
     private const string LatinLetter = @"A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F";
+    private const int MaxEmailLength = 254;
+    private const int MaxPhoneLength = 32;
     private const string MemberNotFound = "Member not found.";
 
     // Belgrade time, the same zone the pages use.
     private static readonly TimeZoneInfo ChoirTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central Europe Standard Time");
     private static readonly Regex NamePattern = new Regex("^[" + LatinLetter + "]+(?:[ '-][" + LatinLetter + "]+)*$", RegexOptions.CultureInvariant);
     private static readonly Regex SearchPattern = new Regex("^[" + LatinLetter + " '-]*$", RegexOptions.CultureInvariant);
+    private static readonly Regex EmailPattern = new Regex(@"^[^@\s]+@[^@\s]+\.[^@\s]+$", RegexOptions.CultureInvariant);
+    private static readonly Regex PhonePattern = new Regex(@"^\+?[0-9 ()./-]+$", RegexOptions.CultureInvariant);
 
     public bool IsReusable { get { return true; } }
 
     private class Day
     {
-        public string Date;
+        public DateTime Date;
+        public DateTime RehearsalDate;
+        public bool RehearsalCancelled;
+        public string RehearsalPlace;
         public string RehearsalComment;
         public bool HasRehearsal;
         public Dictionary<string, object> Member;
@@ -211,6 +218,19 @@ public class ChoirApi : IHttpHandler
             WriteError(context, 400, "Voice must be 1 (soprano), 2 (alto), 3 (tenor) or 4 (bass).");
             return;
         }
+        // E-mail and phone are optional: a missing or empty value is stored as NULL.
+        string email = NormalizeName(form["email"]);
+        if (email.Length > 0 && !IsValidEmail(email))
+        {
+            WriteError(context, 400, "E-mail is not valid.");
+            return;
+        }
+        string phone = NormalizeName(form["phone"]);
+        if (phone.Length > 0 && !IsValidPhone(phone))
+        {
+            WriteError(context, 400, "Phone must have 6 to 15 digits and may also contain +, spaces, brackets, dots, slashes and hyphens.");
+            return;
+        }
 
         Dictionary<string, object> member = null;
         using (SqlConnection connection = OpenConnection(context))
@@ -219,6 +239,8 @@ public class ChoirApi : IHttpHandler
             command.Parameters.Add("@FirstName", SqlDbType.NVarChar, MaxNameLength).Value = first;
             command.Parameters.Add("@LastName", SqlDbType.NVarChar, MaxNameLength).Value = last;
             command.Parameters.Add("@Voice", SqlDbType.TinyInt).Value = (byte)voice;
+            command.Parameters.Add("@Email", SqlDbType.NVarChar, MaxEmailLength).Value = email.Length > 0 ? (object)email : DBNull.Value;
+            command.Parameters.Add("@Phone", SqlDbType.NVarChar, MaxPhoneLength).Value = phone.Length > 0 ? (object)phone : DBNull.Value;
             using (SqlDataReader reader = command.ExecuteReader())
             {
                 if (reader.Read())
@@ -301,6 +323,9 @@ public class ChoirApi : IHttpHandler
             case 0:
                 WriteError(context, 409, "There is no rehearsal today.");
                 break;
+            case 4:
+                WriteError(context, 409, "The rehearsal today is cancelled.");
+                break;
             case 1:
             case 2:
                 RememberMember(context, memberId.Value);
@@ -330,7 +355,7 @@ public class ChoirApi : IHttpHandler
             {
                 while (reader.Read())
                 {
-                    rehearsals.Add(RehearsalJson(FormatDate((DateTime)reader["Date"]), reader["Comment"] as string));
+                    rehearsals.Add(RehearsalJson((DateTime)reader["Date"], (bool)reader["Cancelled"], reader["Place"] as string, reader["Comment"] as string));
                 }
             }
         }
@@ -389,7 +414,7 @@ public class ChoirApi : IHttpHandler
     private static Day ReadDay(HttpContext context, DateTime today, int? memberId)
     {
         Day day = new Day();
-        day.Date = FormatDate(today);
+        day.Date = today;
         using (SqlConnection connection = OpenConnection(context))
         using (SqlCommand command = CreateProcedure(connection, "choir.sp_GetDay"))
         {
@@ -402,6 +427,9 @@ public class ChoirApi : IHttpHandler
                     if (reader["RehearsalId"] != DBNull.Value)
                     {
                         day.HasRehearsal = true;
+                        day.RehearsalDate = (DateTime)reader["RehearsalDate"];
+                        day.RehearsalCancelled = (bool)reader["RehearsalCancelled"];
+                        day.RehearsalPlace = reader["RehearsalPlace"] as string;
                         day.RehearsalComment = reader["RehearsalComment"] as string;
                     }
                     if (reader["MemberId"] != DBNull.Value)
@@ -418,17 +446,21 @@ public class ChoirApi : IHttpHandler
     private static Dictionary<string, object> DayToJson(Day day)
     {
         Dictionary<string, object> body = new Dictionary<string, object>();
-        body["date"] = day.Date;
-        body["rehearsal"] = day.HasRehearsal ? RehearsalJson(day.Date, day.RehearsalComment) : null;
+        body["date"] = FormatDate(day.Date);
+        body["rehearsal"] = day.HasRehearsal ? RehearsalJson(day.RehearsalDate, day.RehearsalCancelled, day.RehearsalPlace, day.RehearsalComment) : null;
         body["member"] = day.Member;
         body["attended"] = day.Attended;
         return body;
     }
 
-    private static Dictionary<string, object> RehearsalJson(string date, string comment)
+    // "date" is the day, "time" is Belgrade time to the minute (null while the rehearsal has no time set: 00:00).
+    private static Dictionary<string, object> RehearsalJson(DateTime value, bool cancelled, string place, string comment)
     {
         Dictionary<string, object> row = new Dictionary<string, object>();
-        row["date"] = date;
+        row["date"] = FormatDate(value);
+        row["time"] = value.TimeOfDay == TimeSpan.Zero ? null : value.ToString("HH:mm", CultureInfo.InvariantCulture);
+        row["cancelled"] = cancelled;
+        row["place"] = place;
         row["comment"] = comment;
         return row;
     }
@@ -509,6 +541,22 @@ public class ChoirApi : IHttpHandler
     private static bool IsValidSearch(string text)
     {
         return text.Length <= MaxNameLength && SearchPattern.IsMatch(text);
+    }
+
+    // Both expect a normalized, non-empty value.
+    private static bool IsValidEmail(string text)
+    {
+        return text.Length <= MaxEmailLength && EmailPattern.IsMatch(text);
+    }
+
+    private static bool IsValidPhone(string text)
+    {
+        if (text.Length > MaxPhoneLength || !PhonePattern.IsMatch(text))
+        {
+            return false;
+        }
+        int digits = Regex.Replace(text, "[^0-9]", "").Length;
+        return digits >= 6 && digits <= 15;
     }
 
     private static string CutOrNull(string value, int maxLength)

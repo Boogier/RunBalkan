@@ -14,13 +14,27 @@ function createRow(rehearsal) {
     row.className = 'choir-rehearsal';
     const date = document.createElement('div');
     date.className = 'choir-rehearsal-date';
-    date.textContent = capitalize(formatIsoDate(rehearsal.date, lang, DATE_OPTIONS));
+    const dateText = capitalize(formatIsoDate(rehearsal.date, lang, DATE_OPTIONS));
+    // The time is missing while the rehearsal has none set yet.
+    date.textContent = rehearsal.time ? `${dateText}, ${rehearsal.time}` : dateText;
     row.appendChild(date);
+    if (rehearsal.cancelled) {
+        const cancelled = document.createElement('div');
+        cancelled.className = 'choir-rehearsal-cancelled';
+        cancelled.textContent = t(lang, 'cancelled');
+        row.appendChild(cancelled);
+    }
     if (rehearsal.comment) {
         const comment = document.createElement('div');
         comment.className = 'choir-comment';
         comment.textContent = rehearsal.comment;
         row.appendChild(comment);
+    }
+    if (rehearsal.place) {
+        const place = document.createElement('div');
+        place.className = 'choir-rehearsal-place';
+        place.textContent = rehearsal.place;
+        row.appendChild(place);
     }
     return row;
 }

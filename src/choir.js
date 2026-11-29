@@ -3,14 +3,19 @@ import {
     VOICES,
     attendanceView,
     belgradeTodayIso,
+    isValidEmail,
     isValidName,
+    isValidPhone,
     isValidSearch,
     memberName,
     normalizeName,
+    rehearsalStatus,
     t,
 } from './choirLogic';
 import {capitalize, formatIsoDate, getJson, postForm, setupLanguage, showMessage} from './choirPage';
 
+// The "Mark another person" button is hidden for now; set to true to bring it back.
+const SHOW_MARK_ANOTHER = false;
 const SEARCH_DELAY_MS = 250;
 // Suggestions appear once at least one of the name fields has this many characters.
 const MIN_SEARCH_LENGTH = 2;
@@ -19,6 +24,7 @@ const DATE_OPTIONS = {weekday: 'long', day: 'numeric', month: 'long', year: 'num
 const els = {
     date: document.getElementById('choir-date'),
     status: document.getElementById('choir-status'),
+    place: document.getElementById('choir-place'),
     comment: document.getElementById('choir-comment'),
     main: document.getElementById('choir-main'),
 };
@@ -137,18 +143,20 @@ function renderGreet() {
 function renderAlreadyMarked() {
     els.main.appendChild(createElement('p', 'choir-hello', t(lang, 'hello', {name: memberName(today.member)})));
     els.main.appendChild(createElement('p', 'choir-thanks', t(lang, thanksKey || 'alreadyMarked')));
-    els.main.appendChild(createButton(t(lang, 'markAnother'), 'choir-secondary', onMarkAnother));
+    if (SHOW_MARK_ANOTHER) {
+        els.main.appendChild(createButton(t(lang, 'markAnother'), 'choir-secondary', onMarkAnother));
+    }
 }
 
-function createField(labelKey) {
+function createField(labelKey, {type = 'text', maxLength = 50, autocomplete = 'off', errorKey = 'latinOnly'} = {}) {
     const label = createElement('label', 'choir-field');
     label.appendChild(createElement('span', 'choir-label', t(lang, labelKey)));
     const input = createElement('input');
-    input.type = 'text';
-    input.maxLength = 50;
-    input.autocomplete = 'off';
+    input.type = type;
+    input.maxLength = maxLength;
+    input.autocomplete = autocomplete;
     label.appendChild(input);
-    const error = createElement('p', 'choir-error', t(lang, 'latinOnly'));
+    const error = createElement('p', 'choir-error', t(lang, errorKey));
     error.hidden = true;
     return {label, input, error};
 }
@@ -172,14 +180,27 @@ function formValues(form) {
         first: normalizeName(form.firstField.input.value),
         last: normalizeName(form.lastField.input.value),
         voice: form.voice.value,
+        email: normalizeName(form.emailField.input.value),
+        phone: normalizeName(form.phoneField.input.value),
     };
 }
 
 function updateFormState(form) {
     const values = formValues(form);
+    // E-mail and phone are optional: only a filled in value is checked.
+    const emailOk = !values.email || isValidEmail(values.email);
+    const phoneOk = !values.phone || isValidPhone(values.phone);
     form.firstField.error.hidden = !values.first || isValidSearch(values.first);
     form.lastField.error.hidden = !values.last || isValidSearch(values.last);
-    form.submit.disabled = !(isValidName(values.first) && isValidName(values.last) && values.voice);
+    form.emailField.error.hidden = emailOk;
+    form.phoneField.error.hidden = phoneOk;
+    form.submit.disabled = !(
+        isValidName(values.first) &&
+        isValidName(values.last) &&
+        values.voice &&
+        emailOk &&
+        phoneOk
+    );
 }
 
 function selectMember(button, id) {
@@ -289,7 +310,13 @@ function onRegisterSubmit(submitEvent, form) {
     }
     const values = formValues(form);
     form.submit.disabled = true;
-    postForm('members', {firstName: values.first, lastName: values.last, voice: values.voice})
+    postForm('members', {
+        firstName: values.first,
+        lastName: values.last,
+        voice: values.voice,
+        email: values.email,
+        phone: values.phone,
+    })
         .then((result) => {
             if (result.status === 200 && result.data && result.data.id) {
                 expectMember = true;
@@ -309,6 +336,18 @@ function renderRegister() {
         firstField: createField('firstName'),
         lastField: createField('lastName'),
         voice: createVoiceSelect(),
+        emailField: createField('email', {
+            type: 'email',
+            maxLength: 254,
+            autocomplete: 'email',
+            errorKey: 'emailInvalid',
+        }),
+        phoneField: createField('phone', {
+            type: 'tel',
+            maxLength: 32,
+            autocomplete: 'tel',
+            errorKey: 'phoneInvalid',
+        }),
         suggestions: createElement('div', 'choir-suggestions'),
         anchor: null,
         submit: createElement('button', 'choir-primary', t(lang, 'continue')),
@@ -327,7 +366,15 @@ function renderRegister() {
     for (const part of parts) {
         element.appendChild(part);
     }
-    for (const part of [form.voice, form.submit]) {
+    const rest = [
+        form.voice,
+        form.emailField.label,
+        form.emailField.error,
+        form.phoneField.label,
+        form.phoneField.error,
+        form.submit,
+    ];
+    for (const part of rest) {
         element.appendChild(part);
     }
     element.addEventListener('focusin', (focusEvent) => onFormFocusIn(form, focusEvent));
@@ -342,10 +389,17 @@ function renderRegister() {
 }
 
 function renderStatus() {
-    els.status.textContent = t(lang, today.rehearsal ? 'rehearsalToday' : 'noRehearsalToday');
+    const rehearsal = rehearsalStatus(today.rehearsal);
+    els.status.textContent = t(lang, rehearsal.key, rehearsal.params);
+    els.status.classList.toggle('choir-status-cancelled', rehearsal.key === 'rehearsalCancelled');
+    const place = today.rehearsal && today.rehearsal.place;
+    els.place.textContent = place || '';
+    els.place.hidden = !place;
     const comment = today.rehearsal && today.rehearsal.comment;
     els.comment.textContent = comment || '';
     els.comment.hidden = !comment;
+    els.comment.classList.toggle('choir-block-end', Boolean(comment) && !place);
+    els.place.classList.toggle('choir-block-end', Boolean(place));
 }
 
 function renderCookiesLost() {
@@ -374,6 +428,11 @@ function renderToday() {
 
 function clearTexts() {
     els.status.textContent = '';
+    els.status.classList.remove('choir-status-cancelled');
+    els.place.textContent = '';
+    els.place.hidden = true;
+    els.place.classList.remove('choir-block-end');
+    els.comment.classList.remove('choir-block-end');
     els.comment.textContent = '';
     els.comment.hidden = true;
 }

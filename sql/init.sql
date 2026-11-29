@@ -32,6 +32,8 @@ create table choir.Members (
     FirstName nvarchar(50) collate Latin1_General_100_CI_AS not null,
     LastName nvarchar(50) collate Latin1_General_100_CI_AS not null,
     Voice tinyint not null constraint CK_choir_Members_Voice check (Voice between 1 and 4),
+    Email nvarchar(254) null,
+    Phone nvarchar(32) null,
     CreatedAt datetime2(0) not null constraint DF_choir_Members_CreatedAt default sysutcdatetime()
 )
 create unique index UX_choir_Members_Name on choir.Members (LastName, FirstName)
@@ -46,9 +48,9 @@ create unique index UX_choir_Devices_DeviceKey on choir.Devices (DeviceKey)
 
 create table choir.Attendance (
     Id int identity(1, 1) not null constraint PK_choir_Attendance primary key,
-    RehearsalId int not null constraint FK_choir_Attendance_Rehearsals references choir.Rehearsals (Id),
-    MemberId int not null constraint FK_choir_Attendance_Members references choir.Members (Id),
-    DeviceId int not null constraint FK_choir_Attendance_Devices references choir.Devices (Id),
+    RehearsalId int not null constraint FK_choir_Attendance_Rehearsals references choir.Rehearsals (Id) on delete cascade,
+    MemberId int not null constraint FK_choir_Attendance_Members references choir.Members (Id) on delete cascade,
+    DeviceId int not null constraint FK_choir_Attendance_Devices references choir.Devices (Id) on delete cascade,
     IpAddress varchar(45) null,
     CreatedAt datetime2(0) not null constraint DF_choir_Attendance_CreatedAt default sysutcdatetime()
 )
@@ -97,7 +99,9 @@ GO
 create procedure choir.sp_AddMember
     @FirstName nvarchar(50),
     @LastName nvarchar(50),
-    @Voice tinyint
+    @Voice tinyint,
+    @Email nvarchar(254) = null,
+    @Phone nvarchar(32) = null
 as
 begin
     set nocount on
@@ -113,8 +117,15 @@ begin
 
     if @Id is null
     begin
-        insert choir.Members (FirstName, LastName, Voice) values (@FirstName, @LastName, @Voice)
+        insert choir.Members (FirstName, LastName, Voice, Email, Phone) values (@FirstName, @LastName, @Voice, @Email, @Phone)
         set @Id = scope_identity()
+    end
+    else
+    begin
+        -- The endpoint is open: contacts of an existing member are only filled in when empty, never overwritten.
+        update choir.Members
+        set Email = coalesce(Email, @Email), Phone = coalesce(Phone, @Phone)
+        where Id = @Id and ((Email is null and @Email is not null) or (Phone is null and @Phone is not null))
     end
 
     commit

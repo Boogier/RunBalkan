@@ -11,6 +11,10 @@ const MAX_NAME_LENGTH = 50;
 const LATIN_LETTER = 'A-Za-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u024F';
 const NAME_PATTERN = new RegExp(`^[${LATIN_LETTER}]+(?:[ '-][${LATIN_LETTER}]+)*$`, 'u');
 const SEARCH_PATTERN = new RegExp(`^[${LATIN_LETTER} '-]*$`, 'u');
+const MAX_EMAIL_LENGTH = 254;
+const MAX_PHONE_LENGTH = 32;
+const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/u;
+const PHONE_PATTERN = /^\+?[0-9 ()./-]+$/u;
 
 const STRINGS = {
     titleAttendance: {
@@ -42,10 +46,29 @@ const STRINGS = {
     },
     noRehearsalToday: {en: 'No rehearsal today', sr: 'Danas nema probe', ru: 'Сегодня репетиции нет'},
     rehearsalToday: {en: 'Rehearsal today', sr: 'Danas je proba', ru: 'Сегодня репетиция'},
+    rehearsalTodayAt: {
+        en: 'Rehearsal today at {time}',
+        sr: 'Danas je proba u {time}',
+        ru: 'Сегодня репетиция в {time}',
+    },
+    rehearsalCancelled: {
+        en: "Today's rehearsal is cancelled",
+        sr: 'Današnja proba je otkazana',
+        ru: 'Сегодняшняя репетиция отменена',
+    },
+    cancelled: {en: 'Cancelled', sr: 'Otkazano', ru: 'Отменена'},
     firstName: {en: 'First name', sr: 'Ime', ru: 'Имя'},
     lastName: {en: 'Last name', sr: 'Prezime', ru: 'Фамилия'},
     voice: {en: 'Voice', sr: 'Glas', ru: 'Голос'},
     chooseVoice: {en: 'Choose a voice', sr: 'Izaberite glas', ru: 'Выберите голос'},
+    email: {en: 'E-mail (optional)', sr: 'E-pošta (nije obavezno)', ru: 'E-mail (необязательно)'},
+    phone: {en: 'Phone (optional)', sr: 'Telefon (nije obavezno)', ru: 'Телефон (необязательно)'},
+    emailInvalid: {en: 'Enter a valid e-mail', sr: 'Unesite ispravnu e-poštu', ru: 'Введите корректный e-mail'},
+    phoneInvalid: {
+        en: 'Enter a valid phone number, 6 to 15 digits',
+        sr: 'Unesite ispravan broj telefona, 6 do 15 cifara',
+        ru: 'Введите корректный номер телефона, от 6 до 15 цифр',
+    },
     latinOnly: {en: 'Latin letters only', sr: 'Samo latinična slova', ru: 'Только латинские буквы'},
     isThisYou: {en: 'Is this you?', sr: 'Da li ste ovo vi?', ru: 'Это вы?'},
     continue: {en: 'Continue', sr: 'Nastavi', ru: 'Продолжить'},
@@ -121,6 +144,19 @@ function isValidSearch(text) {
     return text.length <= MAX_NAME_LENGTH && SEARCH_PATTERN.test(text);
 }
 
+// E-mail and phone are optional in the form: the form skips empty values, these checks expect a non-empty one.
+function isValidEmail(text) {
+    return text.length <= MAX_EMAIL_LENGTH && EMAIL_PATTERN.test(text);
+}
+
+function isValidPhone(text) {
+    if (text.length > MAX_PHONE_LENGTH || !PHONE_PATTERN.test(text)) {
+        return false;
+    }
+    const digits = text.replace(/\D/gu, '').length;
+    return digits >= 6 && digits <= 15;
+}
+
 function memberName(member) {
     return `${member.firstName} ${member.lastName}`;
 }
@@ -130,8 +166,20 @@ function belgradeTodayIso(now) {
     return now.toLocaleDateString('sv-SE', {timeZone: TIME_ZONE});
 }
 
+// Text above the check-in: no rehearsal, cancelled, or rehearsal today (with the start time when it is set).
+function rehearsalStatus(rehearsal) {
+    if (!rehearsal) {
+        return {key: 'noRehearsalToday'};
+    }
+    if (rehearsal.cancelled) {
+        return {key: 'rehearsalCancelled'};
+    }
+    return rehearsal.time ? {key: 'rehearsalTodayAt', params: {time: rehearsal.time}} : {key: 'rehearsalToday'};
+}
+
 function attendanceView(today, expectMember) {
-    if (!today.rehearsal) {
+    // Nothing to mark on a day without a rehearsal or with a cancelled one.
+    if (!today.rehearsal || today.rehearsal.cancelled) {
         return 'noRehearsal';
     }
     if (!today.member) {
@@ -172,11 +220,14 @@ export {
     belgradeTodayIso,
     buildSummary,
     detectLanguage,
+    isValidEmail,
     isValidName,
+    isValidPhone,
     isValidSearch,
     isoToUtcDate,
     memberName,
     normalizeName,
     parseLangHash,
+    rehearsalStatus,
     t,
 };

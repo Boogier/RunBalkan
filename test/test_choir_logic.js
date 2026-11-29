@@ -2,10 +2,13 @@ import {
     attendanceView,
     belgradeTodayIso,
     buildSummary,
+    isValidEmail,
     isValidName,
+    isValidPhone,
     isValidSearch,
     normalizeName,
     parseLangHash,
+    rehearsalStatus,
     t,
 } from '~/choirLogic';
 
@@ -62,6 +65,39 @@ test('rejects Cyrillic and LIKE wildcards', () => {
     }
 });
 
+suite('choir - isValidEmail');
+
+test('accepts ordinary addresses', () => {
+    for (const text of ['ivan@example.com', 'a.b+c@mail.example.rs', 'x@y.z']) {
+        assert.isTrue(isValidEmail(text), text);
+    }
+});
+
+test('rejects addresses without a domain, with spaces or with two @', () => {
+    for (const text of ['', 'ivan', 'ivan@example', '@example.com', 'iv an@example.com', 'a@b@example.com']) {
+        assert.isFalse(isValidEmail(text), text);
+    }
+});
+
+test('rejects more than 254 characters', () => {
+    assert.isTrue(isValidEmail(`${'a'.repeat(240)}@example.com`));
+    assert.isFalse(isValidEmail(`${'a'.repeat(250)}@example.com`));
+});
+
+suite('choir - isValidPhone');
+
+test('accepts international and local formats', () => {
+    for (const text of ['+381 64 123 4567', '064/123-4567', '(011) 123 456', '+38164.123.4567']) {
+        assert.isTrue(isValidPhone(text), text);
+    }
+});
+
+test('rejects letters, too few or too many digits and a misplaced plus', () => {
+    for (const text of ['', '064 abc 4567', '12345', '1234567890123456', '064+123456', 'x']) {
+        assert.isFalse(isValidPhone(text), text);
+    }
+});
+
 suite('choir - attendanceView');
 
 test('picks the view from the answer of the server', () => {
@@ -78,6 +114,32 @@ test('reports a lost cookie when a member was expected but the answer has none',
     const member = {id: 1, firstName: 'Ivan', lastName: 'Petrov', voice: 3};
     assert.equal(attendanceView({rehearsal, member: null, attended: false}, true), 'cookiesLost');
     assert.equal(attendanceView({rehearsal, member, attended: false}, true), 'greet');
+});
+
+test('offers no check-in for a cancelled rehearsal, even to a stranger', () => {
+    const rehearsal = {date: '2026-11-28', time: '19:30', cancelled: true, comment: null};
+    const member = {id: 1, firstName: 'Ivan', lastName: 'Petrov', voice: 3};
+    assert.equal(attendanceView({rehearsal, member: null, attended: false}), 'noRehearsal');
+    assert.equal(attendanceView({rehearsal, member, attended: false}), 'noRehearsal');
+    assert.equal(attendanceView({rehearsal: {...rehearsal, cancelled: false}, member, attended: false}), 'greet');
+});
+
+suite('choir - rehearsalStatus');
+
+test('tells no rehearsal, cancelled, with time and without time apart', () => {
+    assert.deepEqual(rehearsalStatus(null), {key: 'noRehearsalToday'});
+    assert.deepEqual(rehearsalStatus({time: '19:30', cancelled: true}), {key: 'rehearsalCancelled'});
+    assert.deepEqual(rehearsalStatus({time: '19:30', cancelled: false}), {
+        key: 'rehearsalTodayAt',
+        params: {time: '19:30'},
+    });
+    assert.deepEqual(rehearsalStatus({time: null, cancelled: false}), {key: 'rehearsalToday'});
+});
+
+test('puts the time into the text in every language', () => {
+    for (const lang of ['en', 'sr', 'ru']) {
+        assert.include(t(lang, 'rehearsalTodayAt', {time: '19:30'}), '19:30');
+    }
 });
 
 suite('choir - buildSummary');
