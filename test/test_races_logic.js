@@ -101,6 +101,13 @@ test('race with distances 5 and 50', () => {
     assert.isTrue(matchesFilters(competition, emptyState({distance: '42.2-'}), TODAY));
     assert.isFalse(matchesFilters(competition, emptyState({distance: '21.1-42.2'}), TODAY));
 });
+test('description-only distance (rogaine hours) never matches a km range', () => {
+    const competition = race({distances: [{km: null, description: '6 hours'}]});
+    for (const range of ['0-10', '10-21.1', '21.1-42.2', '42.2-']) {
+        assert.isFalse(matchesFilters(competition, emptyState({distance: range}), TODAY));
+    }
+    assert.isTrue(matchesFilters(competition, emptyState(), TODAY));
+});
 test('no distances fails a distance filter but passes without it', () => {
     const competition = race({distances: []});
     assert.isFalse(matchesFilters(competition, emptyState({distance: '0-10'}), TODAY));
@@ -169,7 +176,31 @@ test('km without trailing zeros, gain with a plus sign', () => {
     ]);
 });
 
+test('description replaces km and gain', () => {
+    const parts = formatDistances([
+        {km: 10, elevationGainM: 400, description: ' 2 laps '},
+        {km: null, elevationGainM: null, description: '6 hours'},
+        {km: 5, elevationGainM: null, description: ''},
+    ]);
+    assert.deepEqual(parts, [{description: '2 laps'}, {description: '6 hours'}, {km: '5', gain: ''}]);
+});
+test('distance without km and without description is dropped', () => {
+    assert.deepEqual(formatDistances([{km: null, elevationGainM: null, description: null}]), []);
+});
+
 suite('races - groupDistanceLines');
+test('each description gets its own line and breaks a run of plain distances', () => {
+    assert.deepEqual(
+        groupDistanceLines([
+            {km: '5', gain: ''},
+            {description: '6 hours'},
+            {km: '10', gain: ''},
+            {km: '21', gain: ''},
+            {description: '12 hours'},
+        ]),
+        [{kms: ['5'], gain: ''}, {description: '6 hours'}, {kms: ['10', '21'], gain: ''}, {description: '12 hours'}]
+    );
+});
 test('empty input', () => {
     assert.deepEqual(groupDistanceLines([]), []);
 });

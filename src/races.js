@@ -368,6 +368,11 @@ function createDistancesCell(competition) {
     for (const line of groupDistanceLines(formatDistances(competition.distances))) {
         const lineEl = document.createElement('div');
         lineEl.className = 'race-distance-line';
+        if (line.description) {
+            lineEl.textContent = line.description;
+            cell.appendChild(lineEl);
+            continue;
+        }
         lineEl.textContent = `${line.kms.join(', ')} ${t(lang, 'km')}`;
         if (line.gain) {
             const gain = document.createElement('small');

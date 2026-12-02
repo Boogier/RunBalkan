@@ -216,7 +216,10 @@ function matchesDistance(competition, distanceKey) {
     if (!range) {
         return true;
     }
-    return (competition.distances || []).some((d) => inDistanceRange(Number(d.km), range));
+    // A distance without kilometres (a rogaine in hours) never matches a kilometre range.
+    return (competition.distances || []).some(
+        (d) => d.km !== null && d.km !== undefined && inDistanceRange(Number(d.km), range)
+    );
 }
 
 function matchesFilters(competition, state, todayIso) {
@@ -246,23 +249,39 @@ function formatKm(km) {
 }
 
 // Parts like {km: '12', gain: '+400'}; the view joins them and appends the unit once at the end.
+// A distance with a description (a rogaine: '6 hours') is just {description}: the text replaces km and gain.
 function formatGain(elevationGainM) {
     return elevationGainM === null || elevationGainM === undefined ? '' : `+${elevationGainM}`;
 }
 
 function formatDistances(distances) {
-    return (distances || []).map((distance) => ({
-        km: formatKm(distance.km),
-        gain: formatGain(distance.elevationGainM),
-    }));
+    return (distances || [])
+        .map((distance) => {
+            const description = (distance.description || '').trim();
+            if (description) {
+                return {description};
+            }
+            if (distance.km === null || distance.km === undefined) {
+                return null;
+            }
+            return {
+                km: formatKm(distance.km),
+                gain: formatGain(distance.elevationGainM),
+            };
+        })
+        .filter(Boolean);
 }
 
-// Each distance with a gain gets its own line; consecutive distances without a gain share one line.
+// Each distance with a description or a gain gets its own line; consecutive plain distances share one line.
 function groupDistanceLines(parts) {
     const lines = [];
     for (const part of parts) {
+        if (part.description) {
+            lines.push({description: part.description});
+            continue;
+        }
         const last = lines[lines.length - 1];
-        if (!part.gain && last && !last.gain) {
+        if (!part.gain && last && last.kms && !last.gain) {
             last.kms.push(part.km);
         } else {
             lines.push({kms: [part.km], gain: part.gain});
