@@ -232,6 +232,14 @@
     color: #333;
 }
 
+.race-badge--rogaine {
+    background-color: #8e44ad;
+}
+
+.race-badge--orienteering {
+    background-color: #c0392b;
+}
+
 .race-badge--other {
     background-color: transparent;
     color: #000;

@@ -67,6 +67,16 @@ test('several types round trip', () => {
     assert.deepEqual(parsed.types, ['Trail', 'OCR']);
     assert.equal(serializeHash(parsed), 't=Trail,OCR');
 });
+test('rogaine type round trips', () => {
+    const parsed = parseHash('t=Rogaine,Trail');
+    assert.deepEqual(parsed.types, ['Rogaine', 'Trail']);
+    assert.equal(serializeHash(parsed), 't=Rogaine,Trail');
+});
+test('orienteering type round trips', () => {
+    const parsed = parseHash('t=Orienteering,Rogaine');
+    assert.deepEqual(parsed.types, ['Orienteering', 'Rogaine']);
+    assert.equal(serializeHash(parsed), 't=Orienteering,Rogaine');
+});
 test('invalid and duplicate types are dropped', () => {
     assert.deepEqual(parseHash('t=Trail,Road,,Trail,ocr,OCR').types, ['Trail', 'OCR']);
 });

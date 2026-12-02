@@ -2,7 +2,7 @@
 
 import {LANGUAGES, LOCALES, fillPlaceholders, isoToUtcDate} from './pageLogic';
 
-const TYPES = ['Trail', 'Asphalt', 'OCR', 'Other'];
+const TYPES = ['Trail', 'Asphalt', 'OCR', 'Rogaine', 'Orienteering', 'Other'];
 
 const DISTANCE_RANGES = [
     {key: '0-10', min: 0, max: 10},
@@ -92,6 +92,8 @@ const STRINGS = {
     typeTrail: {en: 'Trail', sr: 'Trail', ru: 'Трейл'},
     typeAsphalt: {en: 'Asphalt', sr: 'Asfalt', ru: 'Асфальт'},
     typeOCR: {en: 'OCR', sr: 'OCR', ru: 'OCR'},
+    typeRogaine: {en: 'Rogaine', sr: 'Rogejning', ru: 'Рогейн'},
+    typeOrienteering: {en: 'Orienteering', sr: 'Orijentiring', ru: 'Ориентирование'},
     typeOther: {en: 'Other', sr: 'Ostalo', ru: 'Другое'},
 };
 
