@@ -1,7 +1,7 @@
 import config from '~/config';
 
 import './races.css';
-import {HTML_LANG, LOCALES, detectLanguage, isoToUtcDate} from './pageLogic';
+import {HTML_LANG, LOCALES, isoToUtcDate} from './pageLogic';
 import {flagUrl} from './racesFlags';
 import {
     DISTANCE_LABEL_KEYS,
@@ -23,7 +23,6 @@ import {
 
 // The competitions endpoint lives alongside the rest of the Balkan backend.
 const API_URL = `${new URL(config.balkanServerUrl, window.location.origin).href}competitions`;
-const LANG_STORAGE_KEY = 'runBalkanRacesLang';
 const TIME_ZONE = 'Europe/Belgrade';
 const LINK_ORDER = ['website', 'facebook', 'instagram', 'email'];
 
@@ -65,7 +64,6 @@ const els = {
     count: document.getElementById('races-count'),
     list: document.getElementById('races-list'),
     updated: document.getElementById('races-updated'),
-    langSwitch: document.getElementById('lang-switch'),
 };
 
 let competitions = [];
@@ -91,22 +89,8 @@ function capitalize(s) {
     return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-function readStoredLang() {
-    try {
-        const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
-        return stored && LOCALES[stored] ? stored : null;
-    } catch (e) {
-        return null;
-    }
-}
-
-function storeLang(value) {
-    try {
-        window.localStorage.setItem(LANG_STORAGE_KEY, value);
-    } catch (e) {
-        // Storage may be unavailable (private mode); the language still works for this page view.
-    }
-}
+// The language is one for the whole site: the menu (public/site-menu.js) owns it and announces its changes.
+const siteMenu = window.RunBalkanSiteMenu;
 
 function countryLabel(code, fallbackName) {
     if (typeof Intl.DisplayNames === 'function') {
@@ -245,14 +229,6 @@ function applyStaticTexts() {
     setOptionText(els.distance, '', t(lang, 'anyDistance'));
     for (const range of DISTANCE_RANGES) {
         setOptionText(els.distance, range.key, t(lang, DISTANCE_LABEL_KEYS[range.key]));
-    }
-}
-
-function applyLangButtons() {
-    for (const button of els.langSwitch.querySelectorAll('button[data-lang]')) {
-        const active = button.dataset.lang === lang;
-        button.setAttribute('aria-pressed', String(active));
-        button.classList.toggle('is-active', active);
     }
 }
 
@@ -477,15 +453,16 @@ function applyLanguage() {
     document.documentElement.lang = HTML_LANG[lang];
     document.title = t(lang, 'pageTitle');
     applyStaticTexts();
-    applyLangButtons();
     buildCountryOptions();
     applyUpdated();
     render();
 }
 
-function setLanguage(newLang) {
-    lang = newLang;
-    storeLang(newLang);
+function onSiteLangChange(langEvent) {
+    if (langEvent.detail.lang === lang) {
+        return;
+    }
+    lang = langEvent.detail.lang;
     updateHash();
     applyLanguage();
 }
@@ -665,6 +642,9 @@ function onHashChange() {
     const langChanged = newLang !== lang;
     lang = newLang;
     state = parsed;
+    if (langChanged) {
+        siteMenu.setLang(lang, {persist: false});
+    }
     ensureData();
     if (langChanged) {
         applyLanguage();
@@ -675,15 +655,12 @@ function onHashChange() {
     writeControls();
 }
 
-function onLangClick(clickEvent) {
-    const button = clickEvent.target.closest('button[data-lang]');
-    if (button) {
-        setLanguage(button.dataset.lang);
-    }
-}
-
 function start() {
-    lang = state.lang || readStoredLang() || detectLanguage(window.navigator.languages);
+    if (state.lang) {
+        // A language in the link is shown, but does not replace the visitor's own choice.
+        siteMenu.setLang(state.lang, {persist: false});
+    }
+    lang = siteMenu.getLang();
     applyLanguage();
     writeControls();
 
@@ -698,7 +675,7 @@ function start() {
     document.addEventListener('keydown', onDocumentKeydown);
     els.search.addEventListener('input', onFiltersChanged);
     els.reset.addEventListener('click', onResetClick);
-    els.langSwitch.addEventListener('click', onLangClick);
+    window.addEventListener(siteMenu.LANG_EVENT, onSiteLangChange);
     window.addEventListener('hashchange', onHashChange);
 
     ensureData();

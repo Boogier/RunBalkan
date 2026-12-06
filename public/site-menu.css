@@ -1,0 +1,135 @@
+nav.site-menu {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin-bottom: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: normal;
+}
+
+nav.site-menu .site-menu-links {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    min-width: 0;
+}
+
+nav.site-menu a {
+    padding: 0;
+    color: #0066cc;
+    text-decoration: none;
+}
+
+nav.site-menu a:hover {
+    color: #004499;
+    text-decoration: underline;
+}
+
+nav.site-menu a[aria-current='page'] {
+    color: #333;
+    cursor: default;
+    text-decoration: none;
+}
+
+/* The same menu as a control on the map page */
+.leaflet-control-container .leaflet-control-caption nav.site-menu {
+    margin: 0;
+    padding: 4px 8px;
+    /* a phone screen minus the zoom control: the links wrap, the languages stay right */
+    max-width: calc(100vw - 60px);
+}
+
+.leaflet-control-container .leaflet-control-caption nav.site-menu a {
+    padding: 0;
+}
+
+.leaflet-control-container .leaflet-control-caption nav.site-menu a:hover {
+    text-decoration: underline;
+}
+
+.leaflet-control-container .leaflet-control-caption nav.site-menu a[aria-current='page'] {
+    text-decoration: none;
+}
+
+/* The fold button; shown only on a phone, where the menu is folded to one line (☰ and the languages) */
+nav.site-menu .site-menu-toggle {
+    display: none;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    line-height: 1;
+    color: #0066cc;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    nav.site-menu {
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    nav.site-menu .site-menu-toggle {
+        display: block;
+        font-size: 22px;
+    }
+
+    nav.site-menu .site-menu-links {
+        display: none;
+        order: 3;
+        flex-basis: 100%;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 4px;
+    }
+
+    nav.site-menu.is-open .site-menu-links {
+        display: flex;
+    }
+}
+
+/* Language switch inside the menu */
+nav.site-menu .site-menu-lang {
+    flex: none;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+nav.site-menu .site-menu-lang button {
+    margin: 0 4px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: #0066cc;
+    cursor: pointer;
+}
+
+nav.site-menu .site-menu-lang button:hover {
+    color: #004499;
+    text-decoration: underline;
+}
+
+nav.site-menu .site-menu-lang button.is-active {
+    color: #333;
+    cursor: default;
+    text-decoration: none;
+}
+
+/* Texts written in all languages: <p data-l="en">, <p data-l="sr">, <p data-l="ru">.
+   Without a known language (no script) the English ones are shown. */
+[data-l] {
+    display: none;
+}
+
+html[lang='sr'] [data-l='sr'],
+html[lang='ru'] [data-l='ru'],
+html:not([lang='sr'], [lang='ru']) [data-l='en'] {
+    display: revert;
+}

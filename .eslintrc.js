@@ -34,6 +34,22 @@ module.exports = {
                 RELEASE_VER: true,
             },
         },
+        /* classic browser scripts of the static pages (not bundled, so no modules) */
+        {
+            files: './public/site-menu.js',
+            env: {
+                browser: true,
+                es2020: true,
+            },
+            parserOptions: {
+                ecmaVersion: 2020,
+                sourceType: 'script',
+            },
+            rules: {
+                'strict': 'off',
+                'import/no-unused-modules': 'off',
+            },
+        },
         /* web application legacy code*/
         {
             files: legacyFiles,

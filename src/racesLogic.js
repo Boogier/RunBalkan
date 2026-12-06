@@ -51,8 +51,6 @@ const STRINGS = {
         sr: 'Trke na Balkanu i u okolini',
         ru: 'Беговые соревнования на Балканах и рядом',
     },
-    backToMap: {en: '← Back to map', sr: '← Nazad na mapu', ru: '← Назад к карте'},
-    language: {en: 'Language', sr: 'Jezik', ru: 'Язык'},
     updated: {en: 'Updated {date}', sr: 'Ažurirano {date}', ru: 'Обновлено {date}'},
     allCountries: {en: 'All countries', sr: 'Sve zemlje', ru: 'Все страны'},
     allTypes: {en: 'All types', sr: 'Svi tipovi', ru: 'Все типы'},

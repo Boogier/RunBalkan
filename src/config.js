@@ -5,12 +5,8 @@ const balkanServerUrl = NODE_ENV === 'production'
         : '/runbalkan/';
 
 const config = {
-    caption: `
-        <a href="about.html" target="_self">About</a> |
-        <a href="races.html" target="_self">Running events in Balkans and near</a> |
-        <a href="events.html" target="_self">Kulturni događaji u Beogradu</a> |
-        <a href="https://t.me/boogier">Contact</a> |
-        <a href="donate.html" target="_self">Donate</a>`,
+    // filled by /site-menu.js, see App.js
+    caption: '<nav id="site-menu" class="site-menu"></nav>',
     defaultLocation: [44.50, 20.31],
     defaultZoom: 9,
     googleApiUrl: `https://maps.googleapis.com/maps/api/js?v=3&key=${secrets.google}`,

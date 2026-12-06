@@ -8,23 +8,12 @@
     <title>Running events in the Balkans — Run-Balkan</title>
     <meta name="description" content="Calendar of trail, road, OCR, rogaine and orienteering running events in Serbia and the Balkans.">
 
+    <script src="/site-menu.js"></script>
     <script src="/yandex-metrika.js"></script>
 
 </head>
 <body class="races-page">
-    <div class="races-top">
-        <a href="/" class="back-link" data-i18n="backToMap">← Back to map</a>
-        <div class="races-top-right">
-            <nav id="lang-switch" class="races-lang" data-i18n-aria="language" aria-label="Language">
-                <button type="button" data-lang="en">EN</button>
-                <span>·</span>
-                <button type="button" data-lang="sr">SR</button>
-                <span>·</span>
-                <button type="button" data-lang="ru">RU</button>
-            </nav>
-            <div id="races-updated" class="races-updated"></div>
-        </div>
-    </div>
+    <nav id="site-menu" class="site-menu"></nav>
 
     <h1 data-i18n="heading">Running events in the Balkans and near</h1>
 
@@ -54,7 +43,10 @@
         <button id="filter-reset" type="button" class="filter-reset" data-i18n="resetFilters" disabled>Reset filters</button>
     </div>
 
-    <div id="races-count" class="races-count"></div>
+    <div class="races-meta">
+        <div id="races-count" class="races-count"></div>
+        <div id="races-updated" class="races-updated"></div>
+    </div>
 
     <div id="races-list" class="races-list">
         <p class="races-message" data-i18n="loading">Loading…</p>

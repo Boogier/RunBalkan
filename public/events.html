@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sr">
+<html lang="sr" data-title-en="Run-Balkan: Cultural events in Belgrade" data-title-sr="Run-Balkan: Kulturni događaji u Beogradu" data-title-ru="Run-Balkan: Культурные события в Белграде">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
@@ -7,6 +7,11 @@
     <link rel="stylesheet" href="pages.css">
     <title>Run-Balkan: Kulturni događaji u Beogradu</title>
     <style>
+        /* Wider than the default 800px of pages.css for the picture column, narrower than the races table */
+        .events-page {
+            max-width: 850px;
+        }
+
         .events-toolbar {
             display: flex;
             flex-wrap: wrap;
@@ -124,23 +129,24 @@
         }
     </style>
 
+    <script src="/site-menu.js"></script>
     <script src="/yandex-metrika.js"></script>
 
 </head>
-<body>
-    <a href="/" class="back-link">← Na mapu Run-Balkan</a>
+<body class="events-page">
+    <nav id="site-menu" class="site-menu"></nav>
 
-    <h1>Kulturni događaji u Beogradu</h1>
+    <h1 id="heading">Kulturni događaji u Beogradu</h1>
 
     <div class="events-toolbar">
         <select id="typeFilter" aria-label="Tip događaja">
-            <option value="">Svi tipovi</option>
+            <option id="allTypes" value="">Svi tipovi</option>
         </select>
         <input id="textFilter" type="search" placeholder="Pretraži po naslovu ili mestu" aria-label="Pretraga">
         <span id="updatedAt" class="events-updated"></span>
     </div>
 
-    <div id="events"><p class="events-message">Učitavanje…</p></div>
+    <div id="events"></div>
 
     <footer>
         <p>&copy; Boogier 2026</p>
@@ -150,12 +156,68 @@
         (function () {
             'use strict';
 
-            var LOCALE = 'sr-Latn-RS';
+            var siteMenu = window.RunBalkanSiteMenu;
+            var LOCALES = {en: 'en-GB', sr: 'sr-Latn-RS', ru: 'ru-RU'};
+            var STRINGS = {
+                heading: {
+                    en: 'Cultural events in Belgrade',
+                    sr: 'Kulturni događaji u Beogradu',
+                    ru: 'Культурные события в Белграде',
+                },
+                typeLabel: {en: 'Event type', sr: 'Tip događaja', ru: 'Тип события'},
+                allTypes: {en: 'All types', sr: 'Svi tipovi', ru: 'Все типы'},
+                search: {
+                    en: 'Search by title or place',
+                    sr: 'Pretraži po naslovu ili mestu',
+                    ru: 'Поиск по названию или месту',
+                },
+                searchLabel: {en: 'Search', sr: 'Pretraga', ru: 'Поиск'},
+                loading: {en: 'Loading…', sr: 'Učitavanje…', ru: 'Загрузка…'},
+                updated: {en: 'Updated: ', sr: 'Ažurirano: ', ru: 'Обновлено: '},
+                needsCheck: {en: 'Needs checking', sr: 'Potrebna provera', ru: 'Нужна проверка'},
+                needsCheckHint: {
+                    en: 'Contact the event organizers to check that it is still on',
+                    sr: 'Kontaktirajte organizatore događaja da biste proverili da li je još aktuelan',
+                    ru: 'Свяжитесь с организаторами, чтобы уточнить, актуально ли событие',
+                },
+                source: {en: 'Source: ', sr: 'Izvor: ', ru: 'Источник: '},
+                nothing: {en: 'No events found.', sr: 'Nema pronađenih događaja.', ru: 'События не найдены.'},
+                loadError: {
+                    en: 'Unable to load the events. Please try again later.',
+                    sr: 'Nije moguće učitati događaje. Pokušajte ponovo kasnije.',
+                    ru: 'Не удалось загрузить события. Попробуйте позже.',
+                },
+            };
+            // Event types come from the data in Serbian; the Serbian text is the type itself.
+            // An unknown type is shown as it is.
+            var TYPE_LABELS = {
+                Predstava: {en: 'Performance', ru: 'Спектакль'},
+                Koncert: {en: 'Concert', ru: 'Концерт'},
+                Balet: {en: 'Ballet', ru: 'Балет'},
+                Opera: {en: 'Opera', ru: 'Опера'},
+                'Pozorište': {en: 'Theatre', ru: 'Театр'},
+            };
+            var lang = siteMenu.getLang();
+            var types = [];
+            var loaded = false;
+            var loadFailed = false;
+            var updatedValue = null;
+            var heading = document.getElementById('heading');
+            var allTypesOption = document.getElementById('allTypes');
             var container = document.getElementById('events');
             var typeFilter = document.getElementById('typeFilter');
             var textFilter = document.getElementById('textFilter');
             var updatedAt = document.getElementById('updatedAt');
             var events = [];
+
+            function tr(key) {
+                return STRINGS[key][lang];
+            }
+
+            function typeLabel(type) {
+                var labels = TYPE_LABELS[type];
+                return (labels && labels[lang]) || type;
+            }
 
             function el(tag, className, text) {
                 var node = document.createElement(tag);
@@ -185,7 +247,7 @@
             function formatDay(day) {
                 var p = day.split('-');
                 var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
-                var text = d.toLocaleDateString(LOCALE, {
+                var text = d.toLocaleDateString(LOCALES[lang], {
                     weekday: 'long',
                     day: 'numeric',
                     month: 'long',
@@ -234,13 +296,13 @@
                 if (time) {
                     meta.appendChild(el('span', 'event-time', time));
                 }
-                var rest = [ev.place, ev.type].filter(Boolean).join(' · ');
+                var rest = [ev.place, typeLabel(ev.type)].filter(Boolean).join(' · ');
                 if (rest) {
                     meta.appendChild(document.createTextNode((time ? ' · ' : '') + rest));
                 }
                 if (ev.needsConfirmation === true) {
-                    var status = el('span', 'event-status', 'Potrebna provera');
-                    status.title = 'Kontaktirajte organizatore događaja da biste proverili da li je još aktuelan';
+                    var status = el('span', 'event-status', tr('needsCheck'));
+                    status.title = tr('needsCheckHint');
                     meta.appendChild(status);
                 }
                 body.appendChild(meta);
@@ -249,7 +311,7 @@
                     body.appendChild(el('p', 'event-description', ev.description));
                 }
                 if (ev.source) {
-                    body.appendChild(el('div', 'event-source', 'Izvor: ' + ev.source));
+                    body.appendChild(el('div', 'event-source', tr('source') + ev.source));
                 }
 
                 row.appendChild(body);
@@ -283,7 +345,7 @@
                 if (shown) {
                     container.appendChild(fragment);
                 } else {
-                    container.appendChild(el('p', 'events-message', 'Nema pronađenih događaja.'));
+                    container.appendChild(el('p', 'events-message', tr('nothing')));
                 }
             }
 
@@ -302,33 +364,80 @@
                         return (a.ev.date < b.ev.date ? -1 : a.ev.date > b.ev.date ? 1 : 0);
                     });
 
-                var types = [];
                 events.forEach(function (item) {
                     if (item.ev.type && types.indexOf(item.ev.type) === -1) {
                         types.push(item.ev.type);
                     }
                 });
-                types.sort().forEach(function (t) {
-                    var option = el('option', null, t);
-                    option.value = t;
-                    typeFilter.appendChild(option);
-                });
 
                 if (data && data.UpdatedAt) {
                     var updated = new Date(data.UpdatedAt);
                     if (!isNaN(updated)) {
-                        updatedAt.textContent = 'Ažurirano: ' + updated.toLocaleString(LOCALE, {
-                            dateStyle: 'medium',
-                            timeStyle: 'short',
-                        });
+                        updatedValue = updated;
                     }
                 }
 
-                render();
+                loaded = true;
+                applyTexts();
             }
+
+            // The options keep the type from the data as the value; the text and the order follow the language.
+            function buildTypeOptions() {
+                var selected = typeFilter.value;
+                while (typeFilter.options.length > 1) {
+                    typeFilter.remove(1);
+                }
+                types.slice().sort(function (a, b) {
+                    return typeLabel(a).localeCompare(typeLabel(b), LOCALES[lang]);
+                }).forEach(function (type) {
+                    var option = el('option', null, typeLabel(type));
+                    option.value = type;
+                    typeFilter.appendChild(option);
+                });
+                typeFilter.value = selected;
+            }
+
+            function renderUpdated() {
+                updatedAt.textContent = updatedValue
+                    ? tr('updated') + updatedValue.toLocaleString(LOCALES[lang], {
+                        dateStyle: 'medium',
+                        timeStyle: 'short',
+                    })
+                    : '';
+            }
+
+            function showMessage(key) {
+                container.textContent = '';
+                container.appendChild(el('p', 'events-message', tr(key)));
+            }
+
+            // Texts drawn by script follow the site language.
+            function applyTexts() {
+                heading.textContent = tr('heading');
+                typeFilter.setAttribute('aria-label', tr('typeLabel'));
+                allTypesOption.textContent = tr('allTypes');
+                buildTypeOptions();
+                textFilter.placeholder = tr('search');
+                textFilter.setAttribute('aria-label', tr('searchLabel'));
+                renderUpdated();
+                if (loaded) {
+                    render();
+                } else if (loadFailed) {
+                    showMessage('loadError');
+                } else {
+                    showMessage('loading');
+                }
+            }
+
+            window.addEventListener(siteMenu.LANG_EVENT, function (langEvent) {
+                lang = langEvent.detail.lang;
+                applyTexts();
+            });
 
             typeFilter.addEventListener('change', render);
             textFilter.addEventListener('input', render);
+
+            applyTexts();
 
             fetch('/Events.json', {cache: 'no-cache'})
                 .then(function (response) {
@@ -339,8 +448,8 @@
                 })
                 .then(init)
                 .catch(function () {
-                    container.textContent = '';
-                    container.appendChild(el('p', 'events-message', 'Nije moguće učitati događaje. Pokušajte ponovo kasnije.'));
+                    loadFailed = true;
+                    showMessage('loadError');
                 });
         })();
     </script>

@@ -93,10 +93,13 @@ function setUp() { // eslint-disable-line complexity
     });
 
 
-    new L.Control.Caption(config.caption, {
+    const siteMenuControl = new L.Control.Caption(config.caption, {
             position: 'topleft'
         }
     ).addTo(map);
+    // Clicks on the language buttons must not reach the map (a double click zooms it)
+    L.DomEvent.disableClickPropagation(siteMenuControl.getContainer());
+    window.RunBalkanSiteMenu.mount(document.getElementById('site-menu'));
 
     new ZoomDisplay().addTo(map);
 
