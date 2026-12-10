@@ -209,6 +209,29 @@
             var textFilter = document.getElementById('textFilter');
             var updatedAt = document.getElementById('updatedAt');
             var events = [];
+            // Filter state lives in the URL hash: #t=<type>&q=<text>
+            var selectedType = '';
+
+            function readHash() {
+                var params = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+                selectedType = params.get('t') || '';
+                textFilter.value = params.get('q') || '';
+            }
+
+            function writeHash() {
+                var params = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+                var query = textFilter.value.trim();
+                [['t', selectedType], ['q', query]].forEach(function (pair) {
+                    if (pair[1]) {
+                        params.set(pair[0], pair[1]);
+                    } else {
+                        params.delete(pair[0]);
+                    }
+                });
+                var hash = params.toString();
+                // replaceState: typing must not fill the browser history and fires no hashchange
+                history.replaceState(null, '', window.location.pathname + window.location.search + (hash ? '#' + hash : ''));
+            }
 
             function tr(key) {
                 return STRINGS[key][lang];
@@ -319,6 +342,7 @@
             }
 
             function render() {
+                // An unknown type (from an old link) selects nothing and filters nothing.
                 var type = typeFilter.value;
                 var query = textFilter.value.trim().toLowerCase();
                 var lastDay = null;
@@ -383,7 +407,6 @@
 
             // The options keep the type from the data as the value; the text and the order follow the language.
             function buildTypeOptions() {
-                var selected = typeFilter.value;
                 while (typeFilter.options.length > 1) {
                     typeFilter.remove(1);
                 }
@@ -394,7 +417,7 @@
                     option.value = type;
                     typeFilter.appendChild(option);
                 });
-                typeFilter.value = selected;
+                typeFilter.value = selectedType;
             }
 
             function renderUpdated() {
@@ -434,9 +457,22 @@
                 applyTexts();
             });
 
-            typeFilter.addEventListener('change', render);
-            textFilter.addEventListener('input', render);
+            typeFilter.addEventListener('change', function () {
+                selectedType = typeFilter.value;
+                writeHash();
+                render();
+            });
+            textFilter.addEventListener('input', function () {
+                writeHash();
+                render();
+            });
+            window.addEventListener('hashchange', function () {
+                readHash();
+                typeFilter.value = selectedType;
+                render();
+            });
 
+            readHash();
             applyTexts();
 
             fetch('/Events.json', {cache: 'no-cache'})
