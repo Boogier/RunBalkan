@@ -1,6 +1,6 @@
 'use strict';
 
-// Starts IIS Express (serves public/ with choir-api.ashx on port 8092) and then the webpack dev server.
+// Starts IIS Express (serves public/ with choir-api.ashx and races-api.ashx on port 8092) and then the webpack dev server.
 // IIS Express is stopped together with the dev server.
 // Override the IIS Express location with the IISEXPRESS_PATH environment variable.
 
@@ -30,7 +30,7 @@ iis.on('error', (err) => {
 iis.on('exit', (code) => {
     if (!shuttingDown) {
         // most likely the port is already taken by another IIS Express instance
-        console.warn(`IIS Express exited (code ${code}). Choir API on port ${iisPort} may be unavailable.`);
+        console.warn(`IIS Express exited (code ${code}). Choir and races APIs on port ${iisPort} may be unavailable.`);
     }
 });
 

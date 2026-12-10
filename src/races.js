@@ -1,5 +1,3 @@
-import config from '~/config';
-
 import './races.css';
 import {HTML_LANG, LOCALES, isoToUtcDate} from './pageLogic';
 import {flagUrl} from './racesFlags';
@@ -21,8 +19,8 @@ import {
     t,
 } from './racesLogic';
 
-// The competitions endpoint lives alongside the rest of the Balkan backend.
-const API_URL = `${new URL(config.balkanServerUrl, window.location.origin).href}competitions`;
+// Same path in dev (webpack proxy to IIS Express) and production (public/races-api.ashx on this origin).
+const API_URL = new URL('/races-api.ashx/competitions', window.location.origin).href;
 const TIME_ZONE = 'Europe/Belgrade';
 const LINK_ORDER = ['website', 'facebook', 'instagram', 'email'];
 

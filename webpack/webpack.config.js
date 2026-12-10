@@ -237,8 +237,12 @@ module.exports = {
 			changeOrigin: true,
 			// changeOrigin makes the API see localhost; a phone's LAN Origin would then fail its same-site check.
 			onProxyReq: (proxyReq) => proxyReq.removeHeader('origin')
+		  },
+		  "/races-api.ashx": {
+			target: "http://localhost:8092", // IIS Express serving public/ (races API)
+			changeOrigin: true
 		  }
-		}    
+		}
 	},
 
     entry: {
