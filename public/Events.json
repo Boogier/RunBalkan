@@ -1,1603 +1,20 @@
 {
-  "UpdatedAt": "2026-11-29T15:07:10+01:00",
+  "UpdatedAt": "2026-12-12T17:54:42+01:00",
   "Events": [
     {
-      "date": "2026-11-29",
-      "type": "Koncert",
-      "title": "Napalm Death",
-      "place": "Zappa Barka",
-      "description": "Жанр: metal. С участием: Master, Brat, Goatburner",
-      "source": "Songkick",
-      "url": "https://www.songkick.com/concerts/43479598-napalm-death-at-zappa-barka",
-      "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/191492/huge_avatar",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-29T11:00",
-      "type": "Koncert",
-      "title": "БЕОГРАДСКЕ ПРОМЕНАДЕ",
-      "place": "Велика дворана",
-      "description": "Хорови Camerata Sonora & Беохорус и оркестар. Организатор: Центар за музику. УЛАЗ СЛОБОДАН",
-      "source": "Kolarac",
-      "url": "https://www.kolarac.rs/koncerti/beogradske-promenade-29-11-2026-u-11-velika-dvorana/",
-      "imageUrl": "https://www.kolarac.rs/wp-content/uploads/2026/11/promenada29-2-1080x1080.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-29T18:00",
-      "type": "Žurka",
-      "title": "Karaoke Bingo | Саундтреки",
-      "place": "Ирландский паб \"Harat’s pub\"",
-      "description": "29 ноября играем Karaoke Bingo под песни из фильмов, сериалов и мультфильмов. Собрали знакомые саундтреки на русском и английском, которым хочется подпевать всем залом. У каждого игрока своя карточка с названиями песен. Когда звучит трек, ищешь его на своей карточке и отмечаешь, если он там есть…",
-      "source": "Qtickets",
-      "url": "https://belgrad.qtickets.events/274521-karaoke-bingo-saundtreki",
-      "imageUrl": "https://cdn.qtickets.tech/thumbs/635479_360_0_0_0_auto_90_45f6f635.webp",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-29T19:00",
-      "type": "Opera",
-      "title": "Травијата",
-      "place": "Narodno pozorište, Велика сцена",
-      "description": "опера Ђузепа Вердија",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/travijata",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/42/home/travijata1.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-29T19:30",
-      "type": "Predstava",
-      "title": "Sa druge strane jastuka",
-      "place": "Pozorište na Terazijama, Velika scena",
-      "description": "Mjuzikl u režiji Juga Radivojevića",
-      "source": "Pozorište na Terazijama",
-      "url": "https://pozoristeterazije.com/predstave/Sa%20druge%20strane%20jastuka",
-      "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2020/09/sa-druge-strane-jastuka-plakat-600x857.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-29T19:30",
-      "type": "Predstava",
-      "title": "Udovica živog čoveka",
-      "place": "Zvezdara teatar, Scena `Bata Stojković`",
-      "description": "Dušan Kovačević",
-      "source": "Zvezdara teatar",
-      "url": "https://zvezdarateatar.rs/predstava/udovica-zivog-coveka/30/",
-      "imageUrl": "https://zvezdarateatar.rs/images/show/30/90/400x300/dsc05327-79867.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-29T20:00",
-      "type": "Koncert",
-      "title": "Bajaga & Instruktori",
-      "place": "Sava Centar - Plava dvorana",
-      "description": "",
-      "source": "tickets.rs",
-      "url": "https://tickets.rs/event/bajaga_instruktori_29303",
-      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/e279c53a-2826-4282-9ce0-91a787ae2deb___640x360.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-29T20:00",
-      "type": "Koncert",
-      "title": "Betoven projekat Muzikon orkestra",
-      "place": "Kolarčeva zadužbina",
-      "description": "Starogodišnji koncert Muzikona na Kolarcu — umetnost, mladi i zajednica. Kamerni orkestar Muzikon održaće 29. novembra u Kolarčevoj zadužbini svoj Starogodišnji koncert, kojim će obeležiti završetak još jedne godine Betoven projekta 2023–2027 i najaviti njegovu veliku završnicu u godini kada se…",
-      "source": "tickets.rs",
-      "url": "https://tickets.rs/event/betoven_projekat_muzikon_orkestra_30010",
-      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/17153ba2-ae3e-400a-a6cd-165c8b19b785___640x360.jpeg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-29T20:00",
-      "type": "Koncert",
-      "title": "Jakov Jozinović - Ja za čuda letim",
-      "place": "Beogradska Arena",
-      "description": "“Poštovani kupci,. Kupljene ulaznice važiće za novi termin. Ukoliko vam novi termin ne bude odgovarao, informacije o proceduri i uslovima povraćaja novca možete zatražiti putem: kontakt@tickets.rs. Hvala vam na strpljenju, razumevanju i ukazanom poverenju.”. Ako vam novi termin ne odgovara, povrat…",
-      "source": "tickets.rs",
-      "url": "https://tickets.rs/event/jakov_jozinovic_ja_za_cuda_letim_26889",
-      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/d8797cee-f2cc-4140-b1c2-5c62c0c290fa___640x360.jpeg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-29T20:00",
-      "type": "Predstava",
-      "title": "Narodni poslanik",
-      "place": "JDP, Scena `Ljuba Tadić`",
-      "description": "engleski titl. Branislav Nušić. Režija: Vito Taufer. Igraju: Dragan Mićanović, Sloboda Mićalović, Srđan Timarov, Miodrag Dragičević, Nataša Ninković, Aleksandar Đurica, Branko Vidaković, Marta Bogosavljević, Goran Šušljik, Zoran Cvijanović, Lazar Nikolić, Lazar Đukić",
-      "source": "JDP",
-      "url": "https://www.jdp.rs/performance/narodni-poslanik/%20%20%20",
-      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2025/11/Narodni-Latinica-385x535.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-29T20:00",
-      "type": "Predstava",
-      "title": "Oda radosti",
-      "place": "Atelje 212, Scena Mira Trailović",
-      "description": "F. Šili",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/predstave/oda-radosti/",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2026/01/09-1.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-29T20:00",
-      "type": "Koncert",
-      "title": "Toody Cole and her Band with Jenny Don't And The Spurs",
-      "place": "Zappa Baza",
-      "description": "Dead Moon su bili kultni garaž rok trio iz Portlanda u Oregonu. Toody Cole osnovala je bend sa svojim suprugom Fredom 1987. Objavili su više od 10 studijskih, nekoliko albuma uživo i par kompilacija. Prestali su sa radom 2006. Dead Moon su sve albume snimili u mono tehnici i u cugu, uživo, nije…",
-      "source": "tickets.rs",
-      "url": "https://tickets.rs/event/toody_cole_and_her_band_with_jenny_dont_and_the_spurs_26641",
-      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/fd7d9e91-49ce-4c2d-9369-9439e50f0112___640x360.jpeg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-29T20:00",
-      "type": "Predstava",
-      "title": "Voz",
-      "place": "Zvezdara teatar, Nova Scena",
-      "description": "Kormak Makarti",
-      "source": "Zvezdara teatar",
-      "url": "https://zvezdarateatar.rs/predstava/voz/21/",
-      "imageUrl": "https://zvezdarateatar.rs/images/show/21/90/400x300/voz_vukelic-3-45900.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-29T20:30",
-      "type": "Predstava",
-      "title": "Ceo život za godinu dana",
-      "place": "Atelje 212, Scena Petar Kralj",
-      "description": "V. Davidović; N. Plavanjac (po motivima TV serije Ace Popovića)",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/predstave/ceo-zivot-za-godinu-dana/",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2026/09/34.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-29T20:30",
-      "type": "Predstava",
-      "title": "Disko svinje",
-      "place": "JDP, Studio Ćirilov",
-      "description": "Enda Volš. Režija: Simo Đukić. Igraju: Veljko Stevanović, Sara Simović",
-      "source": "JDP",
-      "url": "https://www.jdp.rs/performance/disko-svinje/",
-      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2023/12/Disko-svinje-Latinica-mali_page-0001-385x535.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-29T20:30",
-      "type": "Predstava",
-      "title": "Уображени болесник",
-      "place": "Narodno pozorište, Сцена „Раша Плаовић”",
-      "description": "комедија Ж. Б. П. Молијера",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/uobrazeni-bolesnik",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/8236/home/baner_uobrazeni.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-29T21:00",
-      "type": "Koncert",
-      "title": "BUČ KESIDI",
-      "place": "Karmakoma club",
-      "description": "",
-      "source": "tickets.rs",
-      "url": "https://tickets.rs/event/buc_kesidi_29680",
-      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/4d516f50-a777-4b5b-8f8e-2fd5edba7c54___640x360.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-30T16:00",
-      "type": "Koncert",
-      "title": "Koncerti: OPERA MEĐU LJUDIMA i SRPSKO MUZIČKO NASLEĐE",
-      "place": "DOB//Klub",
-      "description": "U ponedeljak, 30. novembra 2026. godine, u Klubu Doma omladine Beograda biće održana dva koncertna programa posvećena lepoti operske umetnosti i bogatstvu srpskog muzičkog stvaralaštva: „Opera među ljudima – putujuća scena opere“ i „Srpsko muzičko nasleđe – koncertna antologija“. Ulaz na oba…",
-      "source": "Dom omladine",
-      "url": "https://domomladine.org/koncerti/koncerti-opera-medu-ljudima-i-srpsko-muzicko-naslede/",
-      "imageUrl": "https://domomladine.org/wp-content/uploads/2026/11/IMG_9448-765x1024.jpeg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-30T19:00",
-      "type": "Balet",
-      "title": "Крцко Орашчић",
-      "place": "Narodno pozorište, Велика сцена",
-      "description": "балет П. И. Чајковског",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/krcko-orascic",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7443/home/krcko_novi_baner.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-30T19:30",
-      "type": "Predstava",
-      "title": "Festival folklora - DEVET VELIČANSTVENIH",
-      "place": "Pozorište na Terazijama, Velika scena",
-      "description": "",
-      "source": "Pozorište na Terazijama",
-      "url": "https://bilet.pozoristeterazije.com/repertoar.php",
-      "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2026/11/9-velicanstvenih-scaled.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-30T19:30",
-      "type": "Predstava",
-      "title": "Kus petlić",
-      "place": "BDP, Velika scena \"Olivera i Rade\"",
-      "description": "",
-      "source": "BDP",
-      "url": "https://www.bdp.rs/predstave/kus-petlic",
-      "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/695eea779a8105afc3073876_KUS%20PETLIC%202.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-30T20:00",
-      "type": "Predstava",
-      "title": "Ivan Cankar – SLUGE",
-      "place": "KPGT",
-      "description": "YUFEST 2025. Ivan Cankar. SLUGE. reditelj: Vanja Vodeničarević. igraju: Srbija: Stanko Bogojević – Stanko glumac / Župnik. Aleksandra Rukavina – Saška glumica / Kovač. Jovan Petrović – reditelj. Crna Gora: Lana Djuričković – Lana , glumica / Kovačeva žena. Makedonija: Marko Mladenovik – Jerman…",
-      "source": "KPGT",
-      "url": "https://kpgtyu.com/events/milos-crnjanski-dnevnik-o-carnojevicu-premijera-418-167-265-793-264-396-733-556-690/",
-      "imageUrl": "https://kpgtyu.com/wp-content/uploads/2025/08/sluge.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-30T20:00",
-      "type": "Predstava",
-      "title": "Knjiga o milutinu",
-      "place": "Zvezdara teatar, Nova Scena",
-      "description": "Danko Popović",
-      "source": "Zvezdara teatar",
-      "url": "https://zvezdarateatar.rs/predstava/knjiga-o-milutinu-deo-prvi/10/",
-      "imageUrl": "https://zvezdarateatar.rs/images/show/10/90/400x300/dsc01632-95723.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-30T20:00",
-      "type": "Predstava",
-      "title": "Limeni doboš",
-      "place": "JDP, Scena `Ljuba Tadić`",
-      "description": "Po motivima romana Gintera Grasa. Režija: Vasil Hristov. Igraju: Miodrag Dragičević, Jovana Belović, Marko Janketić, Joakim Tasić, Iva Manojlović, Lazar Đukić, Tamara Šustić, Teodor Vinčić",
-      "source": "JDP",
-      "url": "https://www.jdp.rs/performance/limeni-dobos/",
-      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2023/11/Limeni-dobos-NOVI-LAT_page-0001-scaled.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-30T20:00",
-      "type": "Predstava",
-      "title": "Obraćanje naciji",
-      "place": "Atelje 212, Scena Mira Trailović",
-      "description": "A. Čelestini",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/repertoar/obracanje-naciji/",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2023/05/09-1.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-30T20:00",
-      "type": "Koncert",
-      "title": "Концерт националног ансамбла \"КОЛО\"",
-      "place": "CzK Vlada Divljan",
-      "description": "",
-      "source": "tickets.rs",
-      "url": "https://tickets.rs/event/___29744",
-      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/ef97a1dc-bca2-4867-a99a-ae5641dcc055___640x360.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-30T20:30",
-      "type": "Predstava",
-      "title": "Čista kuća",
-      "place": "Atelje 212, Scena Petar Kralj",
-      "description": "S. Rul",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/repertoar/cista-kuca/",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2022/10/09.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-30T20:30",
-      "type": "Koncert",
-      "title": "Magla bend",
-      "place": "Sava Centar - Plava dvorana",
-      "description": "Foto: Stefan Đaković. Vizual: agencija Vrisak",
-      "source": "tickets.rs",
-      "url": "https://tickets.rs/event/magla_bend_28865",
-      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/11e0abb2-8e74-4b00-a519-aa6b29105459___640x360.jpeg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-11-30T20:30",
-      "type": "Predstava",
-      "title": "Ситнице које живот значе",
-      "place": "Narodno pozorište, Сцена „Раша Плаовић”",
-      "description": "драматизација Ђорђа Косића по роману Лоренца Маронеа",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/sitnice-koje-zivot-znace",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7527/home/sitnice_baner.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-01T19:00",
-      "type": "Koncert",
-      "title": "The Ocean",
-      "place": "Zappa Barka",
-      "description": "Жанр: metal. С участием: Psychonaut (be), The Devil's Trade",
-      "source": "Songkick",
-      "url": "https://www.songkick.com/concerts/43273457-ocean-at-zappa-barka",
-      "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/331451/huge_avatar",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-01T19:00",
-      "type": "Opera",
-      "title": "Кармен",
-      "place": "Narodno pozorište, Велика сцена",
-      "description": "опера Жоржа Бизеа",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/karmen",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/30/home/karmen_baner.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-01T19:30",
-      "type": "Predstava",
-      "title": "Kus petlić",
-      "place": "BDP, Velika scena \"Olivera i Rade\"",
-      "description": "Premijera",
-      "source": "BDP",
-      "url": "https://www.bdp.rs/predstave/kus-petlic",
-      "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/695eea779a8105afc3073876_KUS%20PETLIC%202.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-01T19:30",
-      "type": "Predstava",
-      "title": "Profesionalac",
-      "place": "Zvezdara teatar, Scena `Bata Stojković`",
-      "description": "Dušan Kovačević. ОТКУПЉЕНА",
-      "source": "Zvezdara teatar",
-      "url": "https://zvezdarateatar.rs/predstava/profesionalac/53/",
-      "imageUrl": "https://zvezdarateatar.rs/images/show/53/90/400x300/dsc00048-66204.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-01T20:00",
-      "type": "Predstava",
-      "title": "Garderober",
-      "place": "JDP, Scena `Ljuba Tadić`",
-      "description": "OTKUPLJENA PREDSTAVA. Ronald Harvud. Režija: Paolo Mađeli. Igraju: Voja Brajović, Sloboda Mićalović, Branka Petrić, Miki Manojlović, Marta Bogosavljević, Miloš Samolov, Nikola Rakočević, Simo Đukić, Rade Stojiljković/Andrija Urošević, Nemanja Aćimović",
-      "source": "JDP",
-      "url": "https://www.jdp.rs/en/performance/the-dresser/",
-      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2026/04/Garderober-Latinica-scaled.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-01T20:00",
-      "type": "Predstava",
-      "title": "Korporativna bajka",
-      "place": "Atelje 212, Scena Mira Trailović",
-      "description": "V. Mićunović, S. Obradović",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/predstave/korporativna-bajka/",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2026/05/33.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-01T20:00",
-      "type": "Koncert",
-      "title": "PROSIDBA - MEDVED",
-      "place": "Jevrejski kulturni centar",
-      "description": "Anton Pavlovič Čehov. Smešne ljubavne priče. igraju: PRODIDBA. Anja Josifovski. Ivan Jevtović. Branislav Zeremski. MEDVED. Sara Cizelj. Ivan Jevtović. režija: Stefan Sablić. kostim i scenografija: Boris Čakširan. \"Prosidba\" i \"Medved\" jednočinke Antona Pavloviča Čehova donose nam likove koji su…",
-      "source": "tickets.rs",
-      "url": "https://tickets.rs/event/prosidba_medved_29638",
-      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/263f2c64-767b-48bb-b07e-cc5c0764bbde___640x360.jpeg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-01T20:00",
-      "type": "Predstava",
-      "title": "Tri sestre – Anton Pavlovič Čehov",
-      "place": "KPGT",
-      "description": "TRI SESTRE A.P. Čehov. Opšti komad ruske književnosti, pozorišta i civilizacije, Tri sestre Antona Pavloviča Čehova na sceni KPGT-a Tavan Jovanović, u režiji Ljubiše Ristića. Devojke koje čeznu za Moskvom i oficiri koji ih napuštaju i odlaze na front jesu sudbinska konstanta čehovljevske i svake…",
-      "source": "KPGT",
-      "url": "https://kpgtyu.com/events/tri-sestre-od-antona-pavlovica-cehova-729/",
-      "imageUrl": "https://kpgtyu.com/wp-content/uploads/2023/01/1680431933571427.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-01T20:30",
-      "type": "Predstava",
-      "title": "Покондирена тиква",
-      "place": "Narodno pozorište, Сцена „Раша Плаовић”",
-      "description": "комедија Јована Стерије Поповића",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/pokondirena-tikva-1",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7543/home/pokondirena_baner.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-02",
-      "type": "Koncert",
-      "title": "Milanče Radosavljević",
-      "place": "Sportska hala \"ČAIR\"",
-      "description": "Saopštenje organizatora prenosimo u celosti: Zdravlje našeg dragog Milančeta sada je na prvom mestu, a želja svih nas jeste da pred nišku publiku izađe spreman za veče puno pesme, emocija i zajedničkih uspomena. Znamo sa koliko ste ljubavi iščekivali ovaj susret i zahvaljujemo vam na razumevanju…",
-      "source": "tickets.rs",
-      "url": "https://tickets.rs/event/milance_radosavljevic_28485",
-      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/6a05822f-01ff-4b7a-b257-d934e8ac2d18___640x360.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-02T19:00",
-      "type": "Balet",
-      "title": "Крцко Орашчић",
-      "place": "Narodno pozorište, Велика сцена",
-      "description": "балет П. И. Чајковског",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/krcko-orascic",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7443/home/krcko_novi_baner.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-02T20:00",
-      "type": "Predstava",
-      "title": "Bela Garda – Mihail Bulgakov",
-      "place": "KPGT",
-      "description": "BELA GARDA Mihail Bulgakov. Josif Visarionovič Staljin je komad BELA GARDA gledao 20 puta, tada pod izmenjenim naslovom ,,Dani Turbinovih“. Mihail Bulgakov je dramu o opkoljenom Kijevu morao više puta da prerađuje po nalogu cenzora. Decembar 1918. Kijev je uklješten između belogardejaca i…",
-      "source": "KPGT",
-      "url": "https://kpgtyu.com/events/bela-garda-mihail-bulgakov-549/",
-      "imageUrl": "https://kpgtyu.com/wp-content/uploads/2024/04/Bela-garda.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-02T20:00",
-      "type": "Predstava",
-      "title": "Knjiga o milutinu",
-      "place": "Zvezdara teatar, Nova Scena",
-      "description": "Danko Popović",
-      "source": "Zvezdara teatar",
-      "url": "https://zvezdarateatar.rs/predstava/knjiga-o-milutinu-deo-prvi/10/",
-      "imageUrl": "https://zvezdarateatar.rs/images/show/10/90/400x300/dsc01632-95723.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-02T20:00",
-      "type": "Predstava",
-      "title": "Moje pozorište",
-      "place": "Atelje 212, Scena Mira Trailović",
-      "description": "Autorski projekat Borisa Liješevića",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/predstave/moje-pozoriste/",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2025/05/23-scaled.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-02T20:00",
-      "type": "Predstava",
-      "title": "Prljave ruke (CZK Tivat)",
-      "place": "BDP, Mala scena \"Pepi\"",
-      "description": "RUTA",
-      "source": "BDP",
-      "url": "https://www.bdp.rs/predstave/prljave-ruke-czk-tivat",
-      "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/6afaae3a1229e8bdb955646a_praljave-ruke-06-26-317.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-02T20:00",
-      "type": "Koncert",
-      "title": "YANIV OVADIA - Zvuci Orijenta",
-      "place": "Jevrejski kulturni centar",
-      "description": "YANIV OVADIA - Muzičko putovanje kroz tradiciju Bliskog istoka. Iz Jerusalima u Beograd i Novi Sad stiže Yaniv Ovadia, izuzetni pevač i multiinstrumentalista, čija muzika spaja živopisne ritmove i melodije kurdske i bliskoistočne tradicije, drevne jevrejske duhovne pesme (pijutim) i savremeni world…",
-      "source": "tickets.rs",
-      "url": "https://tickets.rs/event/yaniv_ovadia_zvuci_orijenta_29777",
-      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/48636559-bd9e-4200-addc-35f8f7ada9fe___640x360.jpeg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-02T20:00",
-      "type": "Koncert",
-      "title": "Финале Четвртог меморијалног такмичења АНДРИЈА ЧИКИЋ 2026.",
-      "place": "Коларац",
-      "description": "",
-      "source": "Kolarac",
-      "url": "https://www.kolarac.rs/vesti/finale-cetvrtog-memorijalnog-takmicenja-andrija-cikic-2026-2-12-2026-u-20/",
-      "imageUrl": "https://www.kolarac.rs/wp-content/uploads/2026/11/FINALE-2026.-1080x1080.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-02T20:30",
-      "type": "Predstava",
-      "title": "Није смрт бицикло (да ти га украду)",
-      "place": "Narodno pozorište, Сцена „Раша Плаовић”",
-      "description": "драма Биљане Србљановић",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/nije-smrt-biciklo-da-ti-ga-ukradu",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7545/home/biciklo_baner.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-03T17:00",
-      "type": "Predstava",
-      "title": "Čovek u moru (MGL)",
-      "place": "BDP, Mala scena \"Pepi\"",
-      "description": "MonoRUTA",
-      "source": "BDP",
-      "url": "https://www.bdp.rs/predstave/covek-u-moru-mgl",
-      "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/6aedada6c8884ab2cf1acfc7_Covek%20u%20moru%202.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-03T19:00",
-      "type": "Balet",
-      "title": "Крцко Орашчић",
-      "place": "Narodno pozorište, Велика сцена",
-      "description": "балет П. И. Чајковског",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/krcko-orascic",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7443/home/krcko_novi_baner.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-03T19:00",
-      "type": "Koncert",
-      "title": "Самое большое простое число",
-      "place": "Zappa Barka",
-      "description": "",
-      "source": "Songkick",
-      "url": "https://www.songkick.com/concerts/43300634-samoie-bolshoie-prostoie-chislo-at-zappa-barka",
-      "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/2451461/huge_avatar",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-03T19:30",
-      "type": "Predstava",
-      "title": "Mister dolar",
-      "place": "Pozorište na Terazijama, Velika scena",
-      "description": "Mjuzikl u adaptaciji i režiji Vladimira Lazića",
-      "source": "Pozorište na Terazijama",
-      "url": "https://pozoristeterazije.com/predstave/mister-dolar/",
-      "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2018/12/dolaronline.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-03T19:30",
-      "type": "Predstava",
-      "title": "Nora (MGL)",
-      "place": "BDP, Velika scena \"Olivera i Rade\"",
-      "description": "RUTA",
-      "source": "BDP",
-      "url": "https://www.bdp.rs/predstave/besi-mgl",
-      "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/6accca2a2294003c8997a799_Nora_2000x1250px_foto-Peter-Giodani_4315__ScaleMaxWidthWzE5MTld.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-03T20:00",
-      "type": "Predstava",
-      "title": "Branko Ćopić – OSMA OFANZIVA",
-      "place": "KPGT",
-      "description": "OSMA OFANZIVA. Izraz je uveo u jugoslovensku književnost Branko Ćopić, imenujući tako svoj roman iz 1950. godine. Za razliku od prvih sedam neprijateljskih ofanziva u Narodnooslobodilačkoj borbi, kroz koje su prošli krajiški ratnici, partizani, ova osma nije bila vojna. Junaci romana, nakon pobede…",
-      "source": "KPGT",
-      "url": "https://kpgtyu.com/events/milos-crnjanski-dnevnik-o-carnojevicu-premijera-418-167-265-793-264-526/",
-      "imageUrl": "https://kpgtyu.com/wp-content/uploads/2025/08/Osma-ofanziva.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-03T20:00",
-      "type": "Predstava",
-      "title": "Gladni duhovi",
-      "place": "Atelje 212, Scena Mira Trailović",
-      "description": "K. Keli",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/predstave/gladni-duhovi-consumed/",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2026/09/34-1.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-03T20:00",
-      "type": "Predstava",
-      "title": "Voz",
-      "place": "Zvezdara teatar, Nova Scena",
-      "description": "Kormak Makarti",
-      "source": "Zvezdara teatar",
-      "url": "https://zvezdarateatar.rs/predstava/voz/21/",
-      "imageUrl": "https://zvezdarateatar.rs/images/show/21/90/400x300/voz_vukelic-3-45900.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-03T20:00",
-      "type": "Koncert",
-      "title": "СБПЧ • Белград • Новый альбом и ваши любимые песни! 0+",
-      "place": "Zappa Barka",
-      "description": "СБПЧ — самая искренняя группа из тех, на чьих концертах так хочется танцевать. И самая танцевальная из тех, на чьих концертах вы точно будете смеяться и плакать. В ноябре СБПЧ привозят в Белград новый альбом, который обещает стать самым танцевальным в истории группы. Их концерты похожи одновременно…",
-      "source": "Qtickets",
-      "url": "https://belgrad.qtickets.events/238992-sbpch-novyy-albom",
-      "imageUrl": "https://cdn.qtickets.tech/thumbs/591695_360_0_0_0_auto_90_428f07c6.webp",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-03T20:30",
-      "type": "Predstava",
-      "title": "Beogradska trilogija",
-      "place": "JDP, Studio Ćirilov",
-      "description": "Biljana Srbljanović. Režija: Ivan Vanja Alač. Igraju: Ognjen Nikola Radulović, Miloš Macura, Lenka Petrović, Đorđe Mitrović, Nikolina Vujević",
-      "source": "JDP",
-      "url": "https://www.jdp.rs/performance/beogradska-trilogija/",
-      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2021/04/Beogradska-Trilogija-5-Latinica-1-385x535.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-03T20:30",
-      "type": "Predstava",
-      "title": "Ceo život za godinu dana",
-      "place": "Atelje 212, Scena Petar Kralj",
-      "description": "V. Davidović; N. Plavanjac (po motivima TV serije Ace Popovića)",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/predstave/ceo-zivot-za-godinu-dana/",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2026/09/34.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-03T20:30",
-      "type": "Predstava",
-      "title": "Госпођа Олга",
-      "place": "Narodno pozorište, Сцена „Раша Плаовић”",
-      "description": "драма Милутина Бојића",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/gospodja-olga",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/8286/home/gospodja_olga_baner.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-04T12:00",
-      "type": "Predstava",
-      "title": "Sebastiјаn Kavaca",
-      "place": "BDP, Velika scena \"Olivera i Rade\"",
-      "description": "Masterklas",
-      "source": "BDP",
-      "url": "https://www.bdp.rs/predstave/sebastian-kavaca",
-      "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/6b0988fc8610ceda18e7738b_1763743618_1724336088-SEBASTIAN_CA.format-jpeg.width-500.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-04T19:30",
-      "type": "Predstava",
-      "title": "Mamma mia!",
-      "place": "Pozorište na Terazijama, Velika scena",
-      "description": "Mjuzikl u režiji Juga Radivojevića",
-      "source": "Pozorište na Terazijama",
-      "url": "https://pozoristeterazije.com/predstave/mamma-mia/",
-      "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2018/09/Mamma-Mia.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-04T19:30",
-      "type": "Predstava",
-      "title": "Profesionalac",
-      "place": "Zvezdara teatar, Scena `Bata Stojković`",
-      "description": "Dušan Kovačević",
-      "source": "Zvezdara teatar",
-      "url": "https://zvezdarateatar.rs/predstava/profesionalac/53/",
-      "imageUrl": "https://zvezdarateatar.rs/images/show/53/90/400x300/dsc00048-66204.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-04T19:30",
-      "type": "Predstava",
-      "title": "Године врана",
-      "place": "Narodno pozorište, Велика сцена",
-      "description": "драма Синише Ковачевића",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/godine-vrana",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7522/home/godine_vrana_baner.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-04T20:00",
-      "type": "Koncert",
-      "title": "Amira Medunjanin",
-      "place": "Sava Centar - Plava dvorana",
-      "description": "Svetski priznata umetnica Amira Medunjanin održaće veliki beogradski koncert 4. decembra u Sava centru, u organizaciji producentske kuće Long Play. Vrsna interpretatorka sevdalinki i tradicionala sa prostora bivše Jugoslavije, na taj način, održava tradiciju nastupa u, po pravilu, dupke punoj…",
-      "source": "tickets.rs",
-      "url": "https://tickets.rs/event/amira_medunjanin_26279",
-      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/fb37e840-a67c-4754-9de9-a611fc00983b___640x360.jpeg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-04T20:00",
-      "type": "Predstava",
-      "title": "Kafa i cigarete - pozdrav iz beograda",
-      "place": "Atelje 212, Scena Mira Trailović",
-      "description": "M. Knežević",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/?repertoar=kafa-i-cigarete-pozdrav-iz-beograda-m-knezevic",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2019/11/FINAL-_193.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-04T20:00",
-      "type": "Predstava",
-      "title": "Sve predivne stvari",
-      "place": "BDP, Mala scena \"Pepi\"",
-      "description": "Premijera. MonoRUTA",
-      "source": "BDP",
-      "url": "https://www.bdp.rs/predstave/sve-predivne-stvari",
-      "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/6b05659e1445e253e2d46435_Sve%20predivne%20stvari-progon%20foto%20Dragana%20Udovicic%20(140).jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-04T20:00",
-      "type": "Predstava",
-      "title": "Sveti Georgije ubiva aždahu",
-      "place": "JDP, Scena `Ljuba Tadić`",
-      "description": "Dušan Kovačević. Režija: Milan Neskovic. Igraju: Nikola Rakočević, Jovana Belović, Milan Marić, Ognjen Nikola Radulović, Nebojša Ljubišić, Teodor Vinčić, Srđan Timarov, Aleksej Bjelogrlić, Joakim Tasić, Miloš Samolov, Zoran Cvijanović, Aleksandar Đurica, Anđelika Simić, Marko Janketić, Lazar Đukić…",
-      "source": "JDP",
-      "url": "https://www.jdp.rs/performance/sveti-georgije-ubiva-azdahu/",
-      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2024/11/Sveti-Georgie-Latinica_page-0001-385x535.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-04T20:00",
-      "type": "Predstava",
-      "title": "VOLGA UTIČE U KASPIJSKO MORE – Boris Piljnjak",
-      "place": "KPGT",
-      "description": "VOLGA UTIČE U KASPIJSKO MORE. Ja, Boris Piljnjak, rođen sam 11. oktobra 1894. u Možaisku u Rusiji. Od mojih dela mnogo mi je važnije ono što sada želim da kažem, i ja žrtvujem stari trud ako mi on pritiče u pomoć. Nije važno šta sam ja (i mi) učinio, važno je šta ću ja (i mi) učiniti, još je rano…",
-      "source": "KPGT",
-      "url": "https://kpgtyu.com/events/volga-utice-u-kaspijsko-more-515/",
-      "imageUrl": "https://kpgtyu.com/wp-content/uploads/2025/04/volga.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-04T20:00",
-      "type": "Koncert",
-      "title": "Блох, Малофејев, Савић",
-      "place": "Велика дворана Kоларчеве задужбине",
-      "description": "Диригент: Александер Блох. Солисти: Александeр Малофејев, клавир; Јован Савић, труба",
-      "source": "BGF",
-      "url": "https://www.bgf.rs/repertoar_cp/bloh-malofejev-savic/",
-      "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/sajt-baner-4.12-liniija.webp",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-04T20:30",
-      "type": "Predstava",
-      "title": "Ova će biti ista",
-      "place": "Atelje 212, Scena Petar Kralj",
-      "description": "S. Bajac",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/?repertoar=ova-ce-biti-ista-stasa-bajac-premijera&lang=lat",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2021/06/22.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-04T20:30",
-      "type": "Predstava",
-      "title": "Божји људи",
-      "place": "Narodno pozorište, Сцена „Раша Плаовић”",
-      "description": "по мотивима прозе Борисава Станковића",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/bozji-ljudi",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/8309/home/baner_blj.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-04T21:00",
-      "type": "Koncert",
-      "title": "STUTTGART ONLINE",
-      "place": "Zappa Baza",
-      "description": "Ulaznice za ovaj super garažni spektakl možete kupiti u pretprodaji po ceni od 2400din! Inače, grupa STUTTGART ONLINE postoji od 2006. godine, izdali su 3 albuma: Radost svakom domaćinstvu, Prava stvar i Štutgart na vezi. Njihovi singlovi i spotovi zauzimali su prva mesta svih relevantnih domaćih i…",
-      "source": "tickets.rs",
-      "url": "https://tickets.rs/event/stuttgart_online_28400",
-      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/7b2c7bef-4565-47a8-8b1d-9f03154c36d8___640x360.jpeg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T12:00",
-      "type": "Predstava",
-      "title": "Branislav Mićunović",
-      "place": "BDP, Mala scena \"Pepi\"",
-      "description": "Masterklas",
-      "source": "BDP",
-      "url": "https://www.bdp.rs/predstave/branislav-micunovic",
-      "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/6b098a040b0d3ca4b6056459_Branislav-Micunovic-1-foto-Radmila-Radosavljevic.webp",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T17:00",
-      "type": "Predstava",
-      "title": "The atelier of wonder",
-      "place": "Pozorište na Terazijama, Velika scena",
-      "description": "Royal Academy of Dance - ASD, Ballet School of Belgrade. Gostovanje",
-      "source": "Pozorište na Terazijama",
-      "url": "https://pozoristeterazije.com/the-atelier-of-wonder/",
-      "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2026/10/Ana-Dosen.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T18:00",
-      "type": "Predstava",
-      "title": "Džeki (Dramski teatar Skoplje)",
-      "place": "BDP, Mala scena \"Pepi\"",
-      "description": "MonoRUTA",
-      "source": "BDP",
-      "url": "https://www.bdp.rs/predstave/dzeki-dramski-teatar-skoplje",
-      "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/6aedb2549a7609a9c25816d6_Dzeki1.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T19:00",
-      "type": "Koncert",
-      "title": "Ductape",
-      "place": "klub under",
-      "description": "",
-      "source": "Songkick",
-      "url": "https://www.songkick.com/concerts/43357021-ductape-at-klub-under",
-      "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/4119256/huge_avatar",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T19:00",
-      "type": "Opera",
-      "title": "Севиљски берберин",
-      "place": "Narodno pozorište, Велика сцена",
-      "description": "опера Ђоакина Росинија",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/seviljski-berberin",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/39/home/seviljski_baner.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T19:30",
-      "type": "Predstava",
-      "title": "Buba u uhu (Dramski teatar Skoplje)",
-      "place": "BDP, Velika scena \"Olivera i Rade\"",
-      "description": "RUTA",
-      "source": "BDP",
-      "url": "https://www.bdp.rs/predstave/buba-u-uhu-dramski-teatar-skoplje",
-      "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/6a26858b5d249cf04796052e_IMG_3713-1-scaled.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T19:30",
-      "type": "Predstava",
-      "title": "Profesionalac",
-      "place": "Zvezdara teatar, Scena `Bata Stojković`",
-      "description": "Dušan Kovačević",
-      "source": "Zvezdara teatar",
-      "url": "https://zvezdarateatar.rs/predstava/profesionalac/53/",
-      "imageUrl": "https://zvezdarateatar.rs/images/show/53/90/400x300/dsc00048-66204.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T20:00",
-      "type": "Predstava",
-      "title": "A čime se ti baviš?",
-      "place": "Pozorište na Terazijama, Velika scena",
-      "description": "Plesna predstava u koreografiji Branka Mitrovića",
-      "source": "Pozorište na Terazijama",
-      "url": "https://pozoristeterazije.com/a-cime-se-ti-bavis/",
-      "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2024/10/a-cime-se-ti-bavis.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T20:00",
-      "type": "Predstava",
-      "title": "Akademija smeha",
-      "place": "Atelje 212, Scena Mira Trailović",
-      "description": "K. Mitani",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/repertoar/akademija-smeha/",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2023/06/24.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T20:00",
-      "type": "Predstava",
-      "title": "Bura – Vilijam Šekspir",
-      "place": "KPGT",
-      "description": "Viljem Šekspir – BURA. Reditelj: Vanja Vodeničarević. Asistent režije: Ana Cukić. Muzički saradnici: Bojana Račić, Sara Jović. Koreograf: Pedro Brindis. NOVA ATLANTIDA. Prospero — Slobodan Beštić. Miranda — Marija Nikitović / Dunja Stanković / Višnja Lukić. Kaliban — Dejana Džinić Topalović. Arijel…",
-      "source": "KPGT",
-      "url": "https://kpgtyu.com/events/germanija-smrt-u-berlinu-od-hajnera-milera-2-588-771-355-908-336-960-607-458-188/",
-      "imageUrl": "https://kpgtyu.com/wp-content/uploads/2026/08/37c7efa4-8602-4aaa-9a4b-9fc70ded949d.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T20:00",
-      "type": "Koncert",
-      "title": "Emeli Sandé",
-      "place": "Sava Centar - Plava dvorana",
-      "description": "",
-      "source": "tickets.rs",
-      "url": "https://tickets.rs/event/emeli_sande_23885",
-      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/b199eb5a-ad57-4534-8a8a-d1fa169db392___640x360.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T20:00",
-      "type": "Koncert",
-      "title": "Jura Stublić i Film",
-      "place": "Luka Beograd",
-      "description": "Jura Stublić i grupa Film održaće veliki koncert 5. decembra u Hangaru Luke Beograd, u organizaciji promoterske kuće Long Play. Legendarni muzičar se sa svojim bendom vraća u srpsku prestonicu posle skoro sedam godina. Publika će imati priliku da uživo čuje bezvremene hitove jednog od…",
-      "source": "tickets.rs",
-      "url": "https://tickets.rs/event/jura_stublic_i_film_28556",
-      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/30f0dc93-c4bb-4b72-ab04-85b8e8c70fb3___640x360.jpeg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T20:00",
-      "type": "Predstava",
-      "title": "Ričard Drugi",
-      "place": "JDP, Scena `Ljuba Tadić`",
-      "description": "Vilijam Šekspir. Režija: Boris Liješević. Igraju: Milan Marić, Vojin Ćetković, Igor Samobor, Aleksandar Đurica, Anđelika Simić, Sanja Marković, Aleksej Bjelogrlić, Danilo Milovanović",
-      "source": "JDP",
-      "url": "https://www.jdp.rs/performance/ricard-drugi/",
-      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2026/03/Ricard-drugi.-Latinica_page-0001-385x535.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T20:00",
-      "type": "Koncert",
-      "title": "Severina",
-      "place": "Arena Boris Trajkovski",
-      "description": "Ulaznice važe za novi datum i nije ih potrebno menjati. Za više informacija, molimo vas da pošaljete mail na: kontakt@tickets.rs",
-      "source": "tickets.rs",
-      "url": "https://tickets.rs/event/severina_25847",
-      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/1b7998ad-0a6d-4833-8c0f-9b229c23b9c0___640x360.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T20:00",
-      "type": "Koncert",
-      "title": "Strings&Stars",
-      "place": "Велика дворана",
-      "description": "ДЕТАЉНИЈЕ",
-      "source": "Kolarac",
-      "url": "https://www.kolarac.rs/koncerti/stringsstars5-12-2026-u-20velika-dvorana/",
-      "imageUrl": "https://www.kolarac.rs/wp-content/uploads/2026/11/StringsStars_2026_DIGITAL_1080x1350_Kolarac-1080x1080.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T20:00",
-      "type": "Koncert",
-      "title": "VIOLINISTA NA KROVU",
-      "place": "Jevrejski kulturni centar",
-      "description": "Priča o ljubavi, dirljivim rastancima i ljubavnim nesporazumima, a sve u vihoru jednog lošeg istorijskog momenta. Poznate muzičke numere izvode glumci, pevači i orkestar \"Shira Utfila\". U glavnoj ulozi: Nebojša Ljubišić. Igraju: Dragana Đukić, Ivan Jevtović, Branislava Podrumac, Miloš Vlalukin…",
-      "source": "tickets.rs",
-      "url": "https://tickets.rs/event/violinista_na_krovu_29639",
-      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/ff5350b4-0b58-44c3-a25b-d9d575e8984e___640x360.jpeg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T20:30",
-      "type": "Predstava",
-      "title": "Ovaj će biti drugačiji",
-      "place": "Atelje 212, Scena Petar Kralj",
-      "description": "S. Bajac",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/?repertoar=ovaj-ce-biti-drugaciji-stasa-bajac",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2019/11/07-2.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T20:30",
-      "type": "Predstava",
-      "title": "Preobražaj",
-      "place": "JDP, Studio Ćirilov",
-      "description": "Franc Kafka. Režija: Marko Torlaković. Igraju: Iva Manojlović, Marko Pavlovski, Stojša Oljačić, Sara Pavlović, Hristina Tatić",
-      "source": "JDP",
-      "url": "https://www.jdp.rs/performance/preobrazaj/",
-      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2024/10/Preobrazaj-Latinica_page-0001-818x1134.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T21:00",
-      "type": "Koncert",
-      "title": "BUČ KESIDI",
-      "place": "Kulturni centar Pančeva",
-      "description": "",
-      "source": "tickets.rs",
-      "url": "https://tickets.rs/event/buc_kesidi_29681",
-      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/680c1ebb-f09c-4a85-88c5-e27d7c122480___640x360.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T21:00",
-      "type": "Koncert",
-      "title": "Calibro 35",
-      "place": "KC GRAD",
-      "description": "Italijanski producent Tommaso Colliva (Muse, Franz Ferdinand, Arto Lindsay, Twilight Singers…) u leto 2007. okuplja ekipu zapaženih studijskih muzičara vođen idejom da formira instrumentalnu postavu koja će svirati muziku inspirisanu temama iz italijanskih krimi filmova iz 60-tih i 70-tih. Jam…",
-      "source": "tickets.rs",
-      "url": "https://tickets.rs/event/calibro_35_27492",
-      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/1242081e-995a-4ef2-ba6f-1b0e15272e8a___640x360.jpeg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T21:00",
-      "type": "Koncert",
-      "title": "PARTIBREJKERS",
-      "place": "Ladidadi New Tekstil",
-      "description": "",
-      "source": "tickets.rs",
-      "url": "https://tickets.rs/event/partibrejkers_29695",
-      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/3c8d813f-7e77-49e7-a7e7-aed8f44f62b0___640x360.jpeg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-05T21:00",
-      "type": "Koncert",
-      "title": "RAMBO AMADEUS",
-      "place": "Gradski kulturni centar Užice",
-      "description": "",
-      "source": "tickets.rs",
-      "url": "https://tickets.rs/event/rambo_amadeus_29670",
-      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/da06a341-a1bd-408a-b4df-c33d985614c1___640x360.jpeg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-06T18:00",
-      "type": "Predstava",
-      "title": "Štorija Bokezice (CZKT)",
-      "place": "BDP, Mala scena \"Pepi\"",
-      "description": "MonoRUTA",
-      "source": "BDP",
-      "url": "https://www.bdp.rs/predstave/storija-bokezice-czkt",
-      "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/6aedb3319f571baeb85e92cd_IMG_20261105_132439.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-06T19:30",
-      "type": "Predstava",
-      "title": "Balkan ekspres",
-      "place": "Pozorište na Terazijama, Velika scena",
-      "description": "Mjuzikl u režiji Darijana Mihajlovića",
-      "source": "Pozorište na Terazijama",
-      "url": "https://bilet.pozoristeterazije.com/repertoar.php",
-      "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2025/04/ikonica-za-najavu-predstave-balkan-ekspres.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-06T19:30",
-      "type": "Predstava",
-      "title": "Ljubavnice (Kamerni teatar 55)",
-      "place": "BDP, Velika scena \"Olivera i Rade\"",
-      "description": "RUTA",
-      "source": "BDP",
-      "url": "https://www.bdp.rs/predstave/ljubavnice-kamerni-teatar-55",
-      "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/6a26846d0814ef90338fccbe_470019341_917384930578873_3767479708590141445_n.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-06T19:30",
-      "type": "Predstava",
-      "title": "Велика драма",
-      "place": "Narodno pozorište, Велика сцена",
-      "description": "драма Синише Ковачевића",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/velika-drama",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/2/home/vd_baner.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-06T20:00",
-      "type": "Predstava",
-      "title": "BUBA U UHU – Žorž Fejdo",
-      "place": "KPGT",
-      "description": "BUBA U UHU Žorž Fejdo. Pre 53 godine, 7. juna 1971. održana je beogradska premijera Fejdoove „Bube u uhu“. Ova diplomska predstava Ljubiše Ristića zadržala se 44 godine na repertoaru Jugoslovenskog dramskog pozorišta, izvedena je preko 1600 puta i videlo je preko milion gledalaca. Nova – stara…",
-      "source": "KPGT",
-      "url": "https://kpgtyu.com/events/buba-u-uhu-kpgt-673-138-741/",
-      "imageUrl": "https://kpgtyu.com/wp-content/uploads/2024/03/buba-u-uhu.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-06T20:00",
-      "type": "Predstava",
-      "title": "Hotel Slobodan promet",
-      "place": "JDP, Scena `Ljuba Tadić`",
-      "description": "Žorž Fejdo. Režija: Boris Liješević. Igraju: Vojin Ćetković, Anđelika Simić, Srđan Timarov, Milena Vasić, Dragan Jovanović / Andrija Milošević, Bojan Dimitrijević, Milica Gojković / Marija Klanac, Miodrag Dragičević, Amar Ćorović / Ognjen Nikola Radulović, Marija Klanac / Marija Žeravica, Sanja…",
-      "source": "JDP",
-      "url": "https://www.jdp.rs/performance/hotel-slobodan-promet/",
-      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2019/05/PLAKAT-Hotel-Slobodan-promet-385x535.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-06T20:00",
-      "type": "Predstava",
-      "title": "Knjiga o milutinu",
-      "place": "Zvezdara teatar, Nova Scena",
-      "description": "Danko Popović",
-      "source": "Zvezdara teatar",
-      "url": "https://zvezdarateatar.rs/predstava/knjiga-o-milutinu-deo-prvi/10/",
-      "imageUrl": "https://zvezdarateatar.rs/images/show/10/90/400x300/dsc01632-95723.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-06T20:30",
-      "type": "Predstava",
-      "title": "Ceo život za godinu dana",
-      "place": "Atelje 212, Scena Petar Kralj",
-      "description": "V. Davidović; N. Plavanjac (po motivima TV serije Ace Popovića)",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/predstave/ceo-zivot-za-godinu-dana/",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2026/09/34.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-06T20:30",
-      "type": "Predstava",
-      "title": "MaMa",
-      "place": "JDP, Studio Ćirilov",
-      "description": "Maga Magazinović. Režija: Jelena Zablaćanski. Igraju: Jelena Zablaćanski",
-      "source": "JDP",
-      "url": "https://www.jdp.rs/performance/mama/",
-      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2026/09/MaMa-Latinica-scaled.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-06T20:30",
-      "type": "Predstava",
-      "title": "Покондирена тиква",
-      "place": "Narodno pozorište, Сцена „Раша Плаовић”",
-      "description": "комедија Јована Стерије Поповића",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/pokondirena-tikva-1",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7543/home/pokondirena_baner.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-07T18:00",
-      "type": "Predstava",
-      "title": "Zemlja vukova (Ulysses)",
-      "place": "BDP, Mala scena \"Pepi\"",
-      "description": "MonoRUTA",
-      "source": "BDP",
-      "url": "https://www.bdp.rs/predstave/zemlja-vukova-ulysses",
-      "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/6aedb48a47c58b5f6deb3640_Zemlja%20vukova%202.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-07T19:00",
-      "type": "Koncert",
-      "title": "W.A.S.P.",
-      "place": "Hangar",
-      "description": "Жанр: metal, rock",
-      "source": "Songkick",
-      "url": "https://www.songkick.com/concerts/43160599-wasp-at-hangar",
-      "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/483747/huge_avatar",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-07T19:30",
-      "type": "Predstava",
-      "title": "Festival folklora - DEVET VELIČANSTVENIH",
-      "place": "Pozorište na Terazijama, Velika scena",
-      "description": "",
-      "source": "Pozorište na Terazijama",
-      "url": "https://bilet.pozoristeterazije.com/repertoar.php",
-      "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2026/11/9-velicanstvenih-scaled.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-07T19:30",
-      "type": "Predstava",
-      "title": "Na čijoj strani (Kazalište Ulysses)",
-      "place": "BDP, Velika scena \"Olivera i Rade\"",
-      "description": "RUTA",
-      "source": "BDP",
-      "url": "https://www.bdp.rs/predstave/na-cijoj-strani-kazaliste-ulysses",
-      "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/6aedcec676464a85bf657770_FOTKA-ZA-WEB-PREDSTAVE-1.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-07T20:00",
-      "type": "Predstava",
-      "title": "LJUBAVNA PRIČA – Puriša Đorđević",
-      "place": "KPGT",
-      "description": "LJUBAVNA PRIČA Puriša Đorđević. LJUBAVNA PRIČA Puriše Đorđevića je predstava po romanu o tragikomičnoj sudbini jednog diplomate SFRJ neprevaziđenih šezdesetih godina. Zabrinut da može da bude doveden u situaciju da bude ucenjen zbog svoje seksualne orijentacije, te da nevoljno izda svoju zemlju –…",
-      "source": "KPGT",
-      "url": "https://kpgtyu.com/events/ljubavna-prica-kpgt-245/",
-      "imageUrl": "https://kpgtyu.com/wp-content/uploads/2024/04/ljubavna.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-07T20:00",
-      "type": "Predstava",
-      "title": "Obraćanje naciji",
-      "place": "Atelje 212, Scena Mira Trailović",
-      "description": "A. Čelestini",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/repertoar/obracanje-naciji/",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2023/05/09-1.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-07T20:30",
-      "type": "Predstava",
-      "title": "Konstelacije",
-      "place": "Atelje 212, Scena Petar Kralj",
-      "description": "N. Pejn",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/?repertoar=konstelacije-n-pejn",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2016/03/DSC_8111-copy.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-07T20:30",
-      "type": "Predstava",
-      "title": "Балкански шпијун",
-      "place": "Narodno pozorište, Сцена „Раша Плаовић”",
-      "description": "трагикомедија Душана Ковачевића",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/balkanski-spijun",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7497/home/balkanski_baner.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-08T19:00",
-      "type": "Opera",
-      "title": "Травијата",
-      "place": "Narodno pozorište, Велика сцена",
-      "description": "опера Ђузепа Вердија",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/travijata",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/42/home/travijata1.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-08T19:30",
-      "type": "Predstava",
-      "title": "Kus petlić",
-      "place": "BDP, Velika scena \"Olivera i Rade\"",
-      "description": "",
-      "source": "BDP",
-      "url": "https://www.bdp.rs/predstave/kus-petlic",
-      "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/695eea779a8105afc3073876_KUS%20PETLIC%202.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-08T20:00",
-      "type": "Predstava",
-      "title": "Germanija, smrt u Berlinu od Hajnera Milera",
-      "place": "KPGT",
-      "description": "GERMANIJA SMRT U BERLINU Hajner Miler. Ovako je to bilo: u Dubrovniku sedamdesetih, Hajner mi je uz „ukuhanu kod Manona“ ispričao. da nije imao ni četiri godine kada su njegovog oca Spartakovca, nemačkog komunistu, nacisti. uhapsili među prvima čim su došli na vlast i strpali ga, marta 1933., u…",
-      "source": "KPGT",
-      "url": "https://kpgtyu.com/events/germanija-smrt-u-berlinu-od-hajnera-milera-2-2/",
-      "imageUrl": "https://kpgtyu.com/wp-content/uploads/2022/06/Germanija.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-08T20:00",
-      "type": "Predstava",
-      "title": "Gospođica",
-      "place": "JDP, Scena `Ljuba Tadić`",
-      "description": "Ivo Andrić. Režija: Gorčin Stojanović. Igraju: Nataša Ninković, Vojislav Brajović, Marija Vicković, Srđan Timarov, Jasmina Avramović, Milan Marić/Lazar Đukić, Marko Baćović/Aleksandar Đurica, Vesna Stanković, Anđelika Simić/Nikolina Vujević, Stefan Bundalo / Ognjen Nikola Radulović, Dejan Dedić",
-      "source": "JDP",
-      "url": "https://www.jdp.rs/performance/gospodjica/",
-      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2019/05/PLAKAT-Gospodjica-385x535.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-08T20:00",
-      "type": "Predstava",
-      "title": "Oda radosti",
-      "place": "Atelje 212, Scena Mira Trailović",
-      "description": "F. Šili",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/predstave/oda-radosti/",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2026/01/09-1.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-08T20:30",
-      "type": "Predstava",
-      "title": "Čista kuća",
-      "place": "Atelje 212, Scena Petar Kralj",
-      "description": "S. Rul",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/repertoar/cista-kuca/",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2022/10/09.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-08T20:30",
-      "type": "Predstava",
-      "title": "Уцвељени",
-      "place": "Narodno pozorište, Сцена „Раша Плаовић”",
-      "description": "Бранислав Нушић / Ненад Тодоровић",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/ucveljeni",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/8329/home/ucveljeni_baner.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-09T19:00",
-      "type": "Balet",
-      "title": "Крцко Орашчић",
-      "place": "Narodno pozorište, Велика сцена",
-      "description": "балет П. И. Чајковског",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/krcko-orascic",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7443/home/krcko_novi_baner.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-09T19:30",
-      "type": "Predstava",
-      "title": "Fantom iz opere",
-      "place": "Pozorište na Terazijama, Velika scena",
-      "description": "Mjuzikl u režiji Juga Radivojevića",
-      "source": "Pozorište na Terazijama",
-      "url": "https://pozoristeterazije.com/predstave/fantom-iz-opere/",
-      "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2019/03/fantomonline.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-09T19:30",
-      "type": "Predstava",
-      "title": "Kus petlić",
-      "place": "BDP, Velika scena \"Olivera i Rade\"",
-      "description": "",
-      "source": "BDP",
-      "url": "https://www.bdp.rs/predstave/kus-petlic",
-      "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/695eea779a8105afc3073876_KUS%20PETLIC%202.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-09T19:30",
-      "type": "Predstava",
-      "title": "Sportsko srce",
-      "place": "Zvezdara teatar, Scena `Bata Stojković`",
-      "description": "Đorđe Milosavljević",
-      "source": "Zvezdara teatar",
-      "url": "https://zvezdarateatar.rs/predstava/sportsko-srce/23/",
-      "imageUrl": "https://zvezdarateatar.rs/images/show/23/90/1200x800/jak01842-63357.jpg?v=3",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-09T20:00",
-      "type": "Predstava",
-      "title": "DON HUAN – Peter Handke",
-      "place": "KPGT",
-      "description": "DON HUAN Peter Handke. Krajem oktobra u restoran u ruševinama manastira Port Rojal de Šan, malo izvan Pariza, otprilike tamo gde naš prijatelj Handke u stvarnom životu skuplja gljive i šumske bobice iza svoje kuće, stiže Don Huan bežeći od nekih ljutih motociklista. Njegova priča dvojici kuvara o…",
-      "source": "KPGT",
-      "url": "https://kpgtyu.com/events/don-huan-753-292-343/",
-      "imageUrl": "https://kpgtyu.com/wp-content/uploads/2024/08/don-huan.png",
-      "needsConfirmation": true
-    },
-    {
-      "date": "2026-12-09T20:00",
-      "type": "Koncert",
-      "title": "JEFF MILLS TOMORROW COMES THE HARVEST НА КОЛАРЦУ",
-      "place": "Коларац",
-      "description": "ФОМО ПРЕДСТАВЉА JEFF MILLS И TOMORROW COMES THE HARVEST НА КОЛАРЦУ ФОМО са посебним задовољством најављује ексклузивно београдско гостовање Јеф Милса, најзначајније и најутицајније име светске електронске сцене, који ће на сцени Коларца представити пројекат „Tomorrow Comes the Harvest“, јединствени…",
-      "source": "Kolarac",
-      "url": "https://www.kolarac.rs/koncerti/jeff-mills-i-tomorrow-comes-the-harvest-na-kolarcu-9-12-2026-u-20/",
-      "imageUrl": "https://www.kolarac.rs/wp-content/uploads/2026/11/IMG_3715-1080x1080.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-09T20:30",
-      "type": "Predstava",
-      "title": "Наш разред",
-      "place": "Narodno pozorište, Сцена „Раша Плаовић”",
-      "description": "драма Тадеуша Слобођанека",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/nas-razred",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7534/home/nas_razred_baner.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-10",
-      "type": "Koncert",
-      "title": "The KVB",
-      "place": "Zappa Barka",
-      "description": "",
-      "source": "Songkick",
-      "url": "https://www.songkick.com/concerts/43446154-kvb-at-zappa-barka",
-      "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/402740/huge_avatar",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-10T19:00",
-      "type": "Balet",
-      "title": "Крцко Орашчић",
-      "place": "Narodno pozorište, Велика сцена",
-      "description": "балет П. И. Чајковског",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/krcko-orascic",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7443/home/krcko_novi_baner.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-10T19:30",
-      "type": "Predstava",
-      "title": "Mamma mia!",
-      "place": "Pozorište na Terazijama, Velika scena",
-      "description": "Mjuzikl u režiji Juga Radivojevića",
-      "source": "Pozorište na Terazijama",
-      "url": "https://pozoristeterazije.com/predstave/mamma-mia/",
-      "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2018/09/Mamma-Mia.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-10T20:00",
-      "type": "Predstava",
-      "title": "Kroćenje goropadi – Vilijam Šekspir",
-      "place": "KPGT",
-      "description": "KROĆENJE GOROPADI. režija: Vanja Vodeničarević. asistenti režije: Ðorðe Galić, Dejana Džinić Topalović, Jovan Petrović. DOM KULTURE FEKETIĆ. Tobož uprava — Obrad Radulović. Uprava — Radiša Vučković. Mala glumica, njegova unuka — Višnja Lukić. Glumac iz Mađarske, Ištvan — Đorđe Galić. Špijunka iz…",
-      "source": "KPGT",
-      "url": "https://kpgtyu.com/events/germanija-smrt-u-berlinu-od-hajnera-milera-2-588-771-355-908-336-960-607-492-616-504-299-216-403-932-720-598-950-978-275/",
-      "imageUrl": "https://kpgtyu.com/wp-content/uploads/2026/08/SF20.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-10T20:00",
-      "type": "Predstava",
-      "title": "Otac",
-      "place": "Atelje 212, Scena Mira Trailović",
-      "description": "F. Zeler",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/predstave/otac/",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2023/03/08.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-10T20:00",
-      "type": "Predstava",
-      "title": "Razvojni put Bore šnajdera",
-      "place": "JDP, Scena `Ljuba Tadić`",
-      "description": "Aleksandar Popović. Režija: Egon Savin. Igraju: Nenad Jezdić, Irfan Mensur, Branislav Lečić/Lazar Đukić, Radovan Vujović, Nebojša Milovanović, Ognjen Nikola Radulović, Branka Šelić, Tamara Dragičević / Milena Živanović, Milica Gojković / Marija Klanac, Đorđe Pantović, Lazar Đukić/Đorđe Pantović…",
-      "source": "JDP",
-      "url": "https://www.jdp.rs/performance/razvojni-put-bore-snajdera/",
-      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2023/02/Razvojni-put-Bore-Snajdera-latinica-385x535.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-10T20:00",
-      "type": "Pozorište",
-      "title": "ОЛОВО и ЗОЛОТО",
-      "place": "Театр 78",
-      "description": "... В годы кризисов, которых в истории и дореволюционной России, а позже и в Советском так сказать Союзе, было много, действовало распоряжение правительства, согласно которому покрытие куполов церквей осуществлялась не сусальным (тонколистовым), а муссивным золотом. То есть вообще не золотом, а…",
-      "source": "Qtickets",
-      "url": "https://belgrad.qtickets.events/278421-olovo-i-zoloto",
-      "imageUrl": "https://cdn.qtickets.tech/thumbs/642780_360_0_0_0_auto_90_f16ca7e4.webp",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-10T20:30",
-      "type": "Predstava",
-      "title": "Ceo život za godinu dana",
-      "place": "Atelje 212, Scena Petar Kralj",
-      "description": "V. Davidović; N. Plavanjac (po motivima TV serije Ace Popovića)",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/predstave/ceo-zivot-za-godinu-dana/",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2026/09/34.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-10T20:30",
-      "type": "Predstava",
-      "title": "Slika Dorijana Greja",
-      "place": "JDP, Studio Ćirilov",
-      "description": "Oskar Vajld. Režija: Nataša Radulović. Igraju: Joakim Tasić, Srđan Timarov, Stefan Jevtović, Jana Nenadović, Vesna Čipčić, Teodor Vinčić",
-      "source": "JDP",
-      "url": "https://www.jdp.rs/performance/slika-dorijana-greja/",
-      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2025/09/Slika-Dorijana-Greja-latinica-scaled.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-10T20:30",
-      "type": "Predstava",
-      "title": "Рибарске свађе",
-      "place": "Narodno pozorište, Сцена „Раша Плаовић”",
-      "description": "комедија Карла Голдонија",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/ribarske-svadje-1",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7536/home/ribarske_svadje_plakat_sajt.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-11T19:30",
-      "type": "Predstava",
-      "title": "Flashdance",
-      "place": "Pozorište na Terazijama, Velika scena",
-      "description": "Mjuzikl u režiji Vladana Đurkovića",
-      "source": "Pozorište na Terazijama",
-      "url": "https://pozoristeterazije.com/predstave/fles-dens/",
-      "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2021/11/flashdance-slicica-za-sajt-smanjena.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-11T19:30",
-      "type": "Predstava",
-      "title": "Kus petlić",
-      "place": "BDP, Velika scena \"Olivera i Rade\"",
-      "description": "",
-      "source": "BDP",
-      "url": "https://www.bdp.rs/predstave/kus-petlic",
-      "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/695eea779a8105afc3073876_KUS%20PETLIC%202.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-11T19:30",
-      "type": "Predstava",
-      "title": "Нора - луткина кућа",
-      "place": "Narodno pozorište, Велика сцена",
-      "description": "драма Хенрика Ибзена",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/nora-lutkina-kuca",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7518/home/nora_baner.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-11T20:00",
-      "type": "Predstava",
-      "title": "Oda radosti",
-      "place": "Atelje 212, Scena Mira Trailović",
-      "description": "F. Šili",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/predstave/oda-radosti/",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2026/01/09-1.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-11T20:00",
-      "type": "Predstava",
-      "title": "Ričard Drugi",
-      "place": "JDP, Scena `Ljuba Tadić`",
-      "description": "Vilijam Šekspir. Režija: Boris Liješević. Igraju: Milan Marić, Vojin Ćetković, Igor Samobor, Aleksandar Đurica, Anđelika Simić, Sanja Marković, Aleksej Bjelogrlić, Danilo Milovanović",
-      "source": "JDP",
-      "url": "https://www.jdp.rs/performance/ricard-drugi/",
-      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2026/03/Ricard-drugi.-Latinica_page-0001-385x535.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-11T20:00",
-      "type": "Predstava",
-      "title": "Romeo i Julija – Vilijam Šekspir",
-      "place": "KPGT",
-      "description": "",
-      "source": "KPGT",
-      "url": "https://kpgtyu.com/events/germanija-smrt-u-berlinu-od-hajnera-milera-2-588-771-355-908-336-960-607-492-616-504-299-216-403-932-720-598-262-751-678/",
-      "imageUrl": "https://kpgtyu.com/wp-content/uploads/2026/08/SF20.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-11T20:00",
-      "type": "Koncert",
-      "title": "Кочановски и Падмор",
-      "place": "Велика дворана Kоларчеве задужбине",
-      "description": "Диригент: Станислав Кочановски. Солиста: Марк Падмор, тенор",
-      "source": "BGF",
-      "url": "https://www.bgf.rs/repertoar_cp/kochanovski-i-padmor/",
-      "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/glavni-baner-bez-teksta.webp",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-11T20:30",
-      "type": "Predstava",
-      "title": "Gubitnik",
-      "place": "JDP, Studio Ćirilov",
-      "description": "Tomas Bernhard / Aleksandar Sergejevič Puškin. Režija: Nataša Radulović. Igraju: Teodor Vinčić, Joakim Tasić, Stojša Oljačić, Lenka Petrović",
-      "source": "JDP",
-      "url": "https://www.jdp.rs/performance/gubitnik/",
-      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2023/04/Gubitnik-platak-lat-385x535.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-11T20:30",
-      "type": "Predstava",
-      "title": "Režim isceljenja",
-      "place": "Atelje 212, Scena Petar Kralj",
-      "description": "T. Šljivar",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/predstave/rezim-isceljenja/",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2025/10/13-scaled.jpg",
-      "needsConfirmation": false
-    },
-    {
       "date": "2026-12-12",
+      "type": "Koncert",
+      "title": "DETE 90ih",
+      "place": "Dvorana Apolo",
+      "description": "O novom datumu održavanja događaja obavestićemo vas naknadno. Za više informacija poslati email na adresu: kontakt@tickets.rs. *\uD835\uDE1B\uD835\uDE2A\uD835\uDE24\uD835\uDE2C\uD835\uDE26\uD835\uDE35 \uD835\uDE1D\uD835\uDE2A\uD835\uDE34\uD835\uDE2A\uD835\uDE30\uD835\uDE2F \uD835\uDE25.\uD835\uDE30.\uD835\uDE30. \uD835\uDE2F\uD835\uDE2A\uD835\uDE2B\uD835\uDE26 \uD835\uDE30\uD835\uDE33\uD835\uDE28\uD835\uDE22\uD835\uDE2F\uD835\uDE2A\uD835\uDE3B\uD835\uDE22\uD835\uDE35\uD835\uDE30\uD835\uDE33 \uD835\uDE25\uD835\uDE30\uD835\uDE28\uD835\uDE22đ\uD835\uDE22\uD835\uDE2B\uD835\uDE22 \uD835\uDE2F\uD835\uDE2A\uD835\uDE35\uD835\uDE2A \uD835\uDE25\uD835\uDE30\uD835\uDE2F\uD835\uDE30\uD835\uDE34\uD835\uDE2A \uD835\uDE30\uD835\uDE25\uD835\uDE2D\uD835\uDE36\uD835\uDE2C\uD835\uDE26 \uD835\uDE30 \uD835\uDE2F\uD835\uDE2B\uD835\uDE26\uD835\uDE28\uD835\uDE30\uD835\uDE37\uD835\uDE30\uD835\uDE2E \uD835\uDE30\uD835\uDE25\uD835\uDE33ž\uD835\uDE22\uD835\uDE37\uD835\uDE22\uD835\uDE2F\uD835\uDE2B\uD835\uDE36…",
+      "source": "tickets.rs",
+      "url": "https://tickets.rs/event/dete_90ih_29693",
+      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/266ba6d0-beeb-450f-9367-f86a745e6212___640x360.jpeg",
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-12T19:00",
       "type": "Koncert",
       "title": "Božićni koncert - Singers United",
       "place": "Katedrala Uznesenja Blažene Djevice Marije Hadži Melentijeva 75",
@@ -1605,62 +22,20 @@
       "source": "Dodatni događaji",
       "url": "https://iicbelgrado.esteri.it/sr/gli_eventi/calendario/zimski-koncert-medunarodnog-hora-singers-united/",
       "imageUrl": "https://iicbelgrado.esteri.it/wp-content/uploads/2026/11/locandina-coro-2026.jpeg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-12T19:00",
-      "type": "Opera",
-      "title": "Севиљски берберин",
-      "place": "Narodno pozorište, Велика сцена",
-      "description": "опера Ђоакина Росинија",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/seviljski-berberin",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/39/home/seviljski_baner.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-12T19:30",
-      "type": "Predstava",
-      "title": "Kus petlić",
-      "place": "BDP, Velika scena \"Olivera i Rade\"",
-      "description": "",
-      "source": "BDP",
-      "url": "https://www.bdp.rs/predstave/kus-petlic",
-      "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/695eea779a8105afc3073876_KUS%20PETLIC%202.png",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-12T19:30",
-      "type": "Predstava",
-      "title": "Žene na ivici nervnog sloma",
-      "place": "Pozorište na Terazijama, Velika scena",
-      "description": "Mjuzikl u režiji Nebojše Bradića",
-      "source": "Pozorište na Terazijama",
-      "url": "https://pozoristeterazije.com/predstave/zene-na-ivici-nervnog-sloma/",
-      "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2023/10/vece-mjuzikla_-instagram-post.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-12T20:00",
-      "type": "Predstava",
-      "title": "Đavo bi ga znao",
-      "place": "Zvezdara teatar, Nova Scena",
-      "description": "Milan Ružić. премијера",
-      "source": "Zvezdara teatar",
-      "url": "https://zvezdarateatar.rs/predstava/avo-bi-ga-znao/56/",
-      "imageUrl": "https://bilet.zvezdarateatar.rs/img/starry.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": true
     },
     {
       "date": "2026-12-12T20:00",
       "type": "Koncert",
-      "title": "Koncert: INFEST – ANGER STILL REMAINS",
-      "place": "DOB//Klub",
-      "description": "Dve decenije nakon objavljivanja svog debitantskog albuma „Anger Will Remain“, INFEST obeležava ovaj jubilej koncertom u Beogradu! Veče posvećeno sirovoj energiji, beskompromisnom zvuku i ekstremnoj muzici, uz gostovanje bendova Oathbringer iz Kragujevca i Sunovrat iz Beograda.",
-      "source": "Dom omladine",
-      "url": "https://domomladine.org/koncerti/koncert-infest-anger-still-remains/",
-      "imageUrl": "https://domomladine.org/wp-content/uploads/2026/10/1080x1080-1024x1024.png",
-      "needsConfirmation": false
+      "title": "BUZZCOCKS",
+      "place": "Zappa Baza",
+      "description": "Za više informacija poslati email na adresu: kontakt@tickets.rs. *\uD835\uDE1B\uD835\uDE2A\uD835\uDE24\uD835\uDE2C\uD835\uDE26\uD835\uDE35 \uD835\uDE1D\uD835\uDE2A\uD835\uDE34\uD835\uDE2A\uD835\uDE30\uD835\uDE2F \uD835\uDE25.\uD835\uDE30.\uD835\uDE30. \uD835\uDE2F\uD835\uDE2A\uD835\uDE2B\uD835\uDE26 \uD835\uDE30\uD835\uDE33\uD835\uDE28\uD835\uDE22\uD835\uDE2F\uD835\uDE2A\uD835\uDE3B\uD835\uDE22\uD835\uDE35\uD835\uDE30\uD835\uDE33 \uD835\uDE25\uD835\uDE30\uD835\uDE28\uD835\uDE22đ\uD835\uDE22\uD835\uDE2B\uD835\uDE22 \uD835\uDE2F\uD835\uDE2A\uD835\uDE35\uD835\uDE2A \uD835\uDE25\uD835\uDE30\uD835\uDE2F\uD835\uDE30\uD835\uDE34\uD835\uDE2A \uD835\uDE30\uD835\uDE25\uD835\uDE2D\uD835\uDE36\uD835\uDE2C\uD835\uDE26 \uD835\uDE30 \uD835\uDE2F\uD835\uDE2B\uD835\uDE26\uD835\uDE28\uD835\uDE30\uD835\uDE37\uD835\uDE30\uD835\uDE2E \uD835\uDE30\uD835\uDE25\uD835\uDE33ž\uD835\uDE22\uD835\uDE37\uD835\uDE22\uD835\uDE2F\uD835\uDE2B\uD835\uDE36, \uD835\uDE30\uD835\uDE25\uD835\uDE2D\uD835\uDE22\uD835\uDE28\uD835\uDE22\uD835\uDE2F\uD835\uDE2B\uD835\uDE36 \uD835\uDE2A\uD835\uDE2D\uD835\uDE2A \uD835\uDE30\uD835\uDE35\uD835\uDE2C\uD835\uDE22\uD835\uDE3B\uD835\uDE2A\uD835\uDE37\uD835\uDE22\uD835\uDE2F\uD835\uDE2B\uD835\uDE36. \uD835\uDE1B\uD835\uDE2A\uD835\uDE24\uD835\uDE2C\uD835\uDE26\uD835\uDE35…",
+      "source": "tickets.rs",
+      "url": "https://tickets.rs/event/buzzcocks_27783",
+      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/eaa2cf8b-92be-49ab-b7d8-8a3e5331001c___640x360.jpeg",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-12T20:00",
@@ -1671,62 +46,44 @@
       "source": "KPGT",
       "url": "https://kpgtyu.com/events/price-iz-odese-898/",
       "imageUrl": "https://kpgtyu.com/wp-content/uploads/2025/03/price-iy-odese-1.png",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-12T20:00",
-      "type": "Predstava",
-      "title": "Rolerkoster",
-      "place": "Atelje 212, Scena Mira Trailović",
-      "description": "J. Kajgo",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/repertoar/rolerkoster-2/",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2022/03/Dara.jpg",
-      "needsConfirmation": false
+      "type": "Koncert",
+      "title": "White Christmas",
+      "place": "Velika dvorana",
+      "description": "",
+      "source": "Kolarac",
+      "url": "https://www.kolarac.rs/koncerti/white-christmas/",
+      "imageUrl": "https://www.kolarac.rs/wp-content/uploads/WhatsApp-Image-2026-12-02-at-16.56.59.jpegjgfnb.jpeg",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-12T20:00",
-      "type": "Predstava",
-      "title": "Vrat od stakla",
-      "place": "JDP, Scena `Ljuba Tadić`",
-      "description": "Biljana Srbljanovic. Režija: Jagoš Marković. Igraju: Jelisaveta Sablić, Vesna Trivalić, Anita Mančić, Milica Gojković / Jovana Belović, Dragan Mićanović, Irfan Mensur, Marko Janketić, Slobodan Tešić, Lazar Đukić (*Bojan Lazarov), Miloš Samolov, Ana Radović",
-      "source": "JDP",
-      "url": "https://www.jdp.rs/performance/vrat-od-stakla/",
-      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2019/05/PLAKAT-Vrat-od-stakla-385x535.jpg",
-      "needsConfirmation": false
+      "type": "Koncert",
+      "title": "ŽELJKO SAMARDŽIĆ",
+      "place": "Sava centar - Plava dvorana",
+      "description": "Za više informacija poslati email na adresu: kontakt@tickets.rs. *\uD835\uDE1B\uD835\uDE2A\uD835\uDE24\uD835\uDE2C\uD835\uDE26\uD835\uDE35 \uD835\uDE1D\uD835\uDE2A\uD835\uDE34\uD835\uDE2A\uD835\uDE30\uD835\uDE2F \uD835\uDE25.\uD835\uDE30.\uD835\uDE30. \uD835\uDE2F\uD835\uDE2A\uD835\uDE2B\uD835\uDE26 \uD835\uDE30\uD835\uDE33\uD835\uDE28\uD835\uDE22\uD835\uDE2F\uD835\uDE2A\uD835\uDE3B\uD835\uDE22\uD835\uDE35\uD835\uDE30\uD835\uDE33 \uD835\uDE25\uD835\uDE30\uD835\uDE28\uD835\uDE22đ\uD835\uDE22\uD835\uDE2B\uD835\uDE22 \uD835\uDE2F\uD835\uDE2A\uD835\uDE35\uD835\uDE2A \uD835\uDE25\uD835\uDE30\uD835\uDE2F\uD835\uDE30\uD835\uDE34\uD835\uDE2A \uD835\uDE30\uD835\uDE25\uD835\uDE2D\uD835\uDE36\uD835\uDE2C\uD835\uDE26 \uD835\uDE30 \uD835\uDE2F\uD835\uDE2B\uD835\uDE26\uD835\uDE28\uD835\uDE30\uD835\uDE37\uD835\uDE30\uD835\uDE2E \uD835\uDE30\uD835\uDE25\uD835\uDE33ž\uD835\uDE22\uD835\uDE37\uD835\uDE22\uD835\uDE2F\uD835\uDE2B\uD835\uDE36, \uD835\uDE30\uD835\uDE25\uD835\uDE2D\uD835\uDE22\uD835\uDE28\uD835\uDE22\uD835\uDE2F\uD835\uDE2B\uD835\uDE36 \uD835\uDE2A\uD835\uDE2D\uD835\uDE2A \uD835\uDE30\uD835\uDE35\uD835\uDE2C\uD835\uDE22\uD835\uDE3B\uD835\uDE2A\uD835\uDE37\uD835\uDE22\uD835\uDE2F\uD835\uDE2B\uD835\uDE36. \uD835\uDE1B\uD835\uDE2A\uD835\uDE24\uD835\uDE2C\uD835\uDE26\uD835\uDE35…",
+      "source": "tickets.rs",
+      "url": "https://tickets.rs/event/zeljko_samardzic_26455",
+      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/fec2c259-2e36-4ab6-9345-d475de432f4f___640x360.jpeg",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
-      "date": "2026-12-12T20:30",
-      "type": "Predstava",
-      "title": "Akademija smeha",
-      "place": "Atelje 212, Scena Petar Kralj",
-      "description": "K. Mitani",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/repertoar/akademija-smeha/",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2023/06/24.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-12T20:30",
-      "type": "Predstava",
-      "title": "Moj muž",
-      "place": "JDP, Studio Ćirilov",
-      "description": "Rumena Bužarovska. Režija: Jovana Tomić. Igraju: Sanja Marković, Jovana Belović",
-      "source": "JDP",
-      "url": "https://www.jdp.rs/rs/performance/%D0%BA%D0%B0%D1%81%D0%BF%D0%B0%D1%80-2/",
-      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2021/02/Moj-muz-Latinica-818x1134.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-12T20:30",
-      "type": "Predstava",
-      "title": "Царство мрака",
-      "place": "Narodno pozorište, Сцена „Раша Плаовић”",
-      "description": "драма Лава Николајевича Толстоја",
-      "source": "Narodno pozorište",
-      "url": "https://www.narodnopozoriste.rs/predstave/carstvo-mraka",
-      "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7480/home/carstvo_mraka_baner_sajt.jpg",
-      "needsConfirmation": false
+      "date": "2026-12-12T22:00",
+      "type": "Koncert",
+      "title": "GOBLINI",
+      "place": "Nova Zappa Barka",
+      "description": "Za više informacija poslati email na adresu: kontakt@tickets.rs. *\uD835\uDE1B\uD835\uDE2A\uD835\uDE24\uD835\uDE2C\uD835\uDE26\uD835\uDE35 \uD835\uDE1D\uD835\uDE2A\uD835\uDE34\uD835\uDE2A\uD835\uDE30\uD835\uDE2F \uD835\uDE25.\uD835\uDE30.\uD835\uDE30. \uD835\uDE2F\uD835\uDE2A\uD835\uDE2B\uD835\uDE26 \uD835\uDE30\uD835\uDE33\uD835\uDE28\uD835\uDE22\uD835\uDE2F\uD835\uDE2A\uD835\uDE3B\uD835\uDE22\uD835\uDE35\uD835\uDE30\uD835\uDE33 \uD835\uDE25\uD835\uDE30\uD835\uDE28\uD835\uDE22đ\uD835\uDE22\uD835\uDE2B\uD835\uDE22 \uD835\uDE2F\uD835\uDE2A\uD835\uDE35\uD835\uDE2A \uD835\uDE25\uD835\uDE30\uD835\uDE2F\uD835\uDE30\uD835\uDE34\uD835\uDE2A \uD835\uDE30\uD835\uDE25\uD835\uDE2D\uD835\uDE36\uD835\uDE2C\uD835\uDE26 \uD835\uDE30 \uD835\uDE2F\uD835\uDE2B\uD835\uDE26\uD835\uDE28\uD835\uDE30\uD835\uDE37\uD835\uDE30\uD835\uDE2E \uD835\uDE30\uD835\uDE25\uD835\uDE33ž\uD835\uDE22\uD835\uDE37\uD835\uDE22\uD835\uDE2F\uD835\uDE2B\uD835\uDE36, \uD835\uDE30\uD835\uDE25\uD835\uDE2D\uD835\uDE22\uD835\uDE28\uD835\uDE22\uD835\uDE2F\uD835\uDE2B\uD835\uDE36 \uD835\uDE2A\uD835\uDE2D\uD835\uDE2A \uD835\uDE30\uD835\uDE35\uD835\uDE2C\uD835\uDE22\uD835\uDE3B\uD835\uDE2A\uD835\uDE37\uD835\uDE22\uD835\uDE2F\uD835\uDE2B\uD835\uDE36. \uD835\uDE1B\uD835\uDE2A\uD835\uDE24\uD835\uDE2C\uD835\uDE26\uD835\uDE35…",
+      "source": "tickets.rs",
+      "url": "https://tickets.rs/event/goblini_29288",
+      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/605d10af-093c-4394-a610-60782572c804___640x360.jpeg",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-12T23:00",
@@ -1737,7 +94,8 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43505727-elena-kitic-at-club-plitvice",
       "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/9580874/huge_avatar",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-13",
@@ -1746,20 +104,10 @@
       "place": "St. Mary's Anglican Church, Македонска улица 23, Београд",
       "description": "",
       "source": "Dodatni događaji",
-      "url": "https://docs.google.com/spreadsheets/d/10rPj8hNVv3zBhszcogxeJz4vh_TcLMOIMUhUI65hdoQ/edit#gid=0&range=A3",
+      "url": "",
       "imageUrl": "",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-13T19:30",
-      "type": "Predstava",
-      "title": "Bajka o pozorištu",
-      "place": "Zvezdara teatar, Scena `Bata Stojković`",
-      "description": "Vladimir Đurđević",
-      "source": "Zvezdara teatar",
-      "url": "https://zvezdarateatar.rs/predstava/bajka-o-pozoristu/20/",
-      "imageUrl": "https://zvezdarateatar.rs/images/show/20/90/400x300/jak06527-99717.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": true
     },
     {
       "date": "2026-12-13T19:30",
@@ -1770,7 +118,8 @@
       "source": "Pozorište na Terazijama",
       "url": "https://pozoristeterazije.com/predstave/cigani-lete-u-nebo/",
       "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2021/12/cigani-lete-u-nebo.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-13T19:30",
@@ -1780,8 +129,9 @@
       "description": "",
       "source": "BDP",
       "url": "https://www.bdp.rs/predstave/kus-petlic",
-      "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/695eea779a8105afc3073876_KUS%20PETLIC%202.png",
-      "needsConfirmation": false
+      "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/6b0ebea1b479ef8eca1e555b_Kus%20petlic%20foto%20Dragana%20Udovicic%20(15).jpg",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-13T19:30",
@@ -1792,7 +142,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/martin-udio",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/8327/home/martin_baner.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-13T20:00",
@@ -1803,18 +154,44 @@
       "source": "KPGT",
       "url": "https://kpgtyu.com/events/germanija-smrt-u-berlinu-od-hajnera-milera-2-588-771-355-908-336-960-607-492-998-202-357/",
       "imageUrl": "https://kpgtyu.com/wp-content/uploads/2026/08/SF20.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-13T20:00",
-      "type": "Predstava",
-      "title": "Korporativna bajka",
-      "place": "Atelje 212, Scena Mira Trailović",
-      "description": "V. Mićunović, S. Obradović",
-      "source": "Atelje 212",
-      "url": "https://atelje212.rs/predstave/korporativna-bajka/",
-      "imageUrl": "https://atelje212.rs/wp-content/uploads/2026/05/33.jpg",
-      "needsConfirmation": false
+      "type": "Koncert",
+      "title": "Koncert KIKA",
+      "place": "Zappa Baza",
+      "description": "KIKA 13. decembra u Zappa Bazi. Kristina Jovanović KIKA predstaviće beogradskoj publici muziku sa novog izdanja „Tvoja“, koje povezuje dva poglavlja i donosi neke od najintimnijih pesama do sada. Kristina Jovanović KIKA sa svojim bendom nastupiće u nedelju, 13. decembra, u Zappa Bazi, gde će…",
+      "source": "tickets.rs",
+      "url": "https://tickets.rs/event/kika_29162",
+      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/6080e846-ebb2-4614-8c05-118286cf5bbe___640x360.jpeg",
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-13T20:00",
+      "type": "Koncert",
+      "title": "Milanče Radosavljević",
+      "place": "Hala \"Zorka\"",
+      "description": "Uputstva za povrat novca: Ulaznice kupljene online - novac će automatski biti vraćen na račun kupca. Ulaznice kupljene na Ticket Vision blagajnama i prodajnim mestima - povrat sredstava ostvaruju na prodajnom mestu gde su ulaznice kupljene. Za više informacija poslati email na adresu…",
+      "source": "tickets.rs",
+      "url": "https://tickets.rs/event/milance_radosavljevic_29581",
+      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/e3e626ba-9a0e-4b4e-82d1-7ea491ef3fff___640x360.jpeg",
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-13T20:00",
+      "type": "Koncert",
+      "title": "Nikolaj Kuznjecov, klavir",
+      "place": "Velika dvorana",
+      "description": "",
+      "source": "Kolarac",
+      "url": "https://www.kolarac.rs/koncerti/nikolaj-kuznjecov-klavir/",
+      "imageUrl": "https://www.kolarac.rs/wp-content/uploads/Nikolaj-Kuznjecov-Kalendar.png",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-13T20:00",
@@ -1825,29 +202,8 @@
       "source": "JDP",
       "url": "https://www.jdp.rs/performance/putujuce-pozoriste-sopalovic/",
       "imageUrl": "https://www.jdp.rs/wp-content/uploads/2020/02/Putujuce...Latinica-NEW-2_page-0001-385x535.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-13T20:00",
-      "type": "Predstava",
-      "title": "Voz",
-      "place": "Zvezdara teatar, Nova Scena",
-      "description": "Kormak Makarti",
-      "source": "Zvezdara teatar",
-      "url": "https://zvezdarateatar.rs/predstava/voz/21/",
-      "imageUrl": "https://zvezdarateatar.rs/images/show/21/90/400x300/voz_vukelic-3-45900.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-13T20:00",
-      "type": "Koncert",
-      "title": "Николај Кузњецов, клавир",
-      "place": "Велика дворана",
-      "description": "ПРОГРАМ. Улазнице: 2.500, 2.900 и 3.500 дин.",
-      "source": "Kolarac",
-      "url": "https://www.kolarac.rs/koncerti/nikolaj-kuznjecov-klavir-13-12-2026-u-20-velika-dvorana/",
-      "imageUrl": "https://www.kolarac.rs/wp-content/uploads/2026/09/1920x1080-2-1080x1080.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-13T20:30",
@@ -1858,7 +214,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/?repertoar=ovaj-ce-biti-drugaciji-stasa-bajac",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2019/11/07-2.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-13T20:30",
@@ -1869,7 +226,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/dostojevski-moj-zivot",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/8263/home/dostojevski_baner.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-14T19:30",
@@ -1880,18 +238,8 @@
       "source": "Pozorište na Terazijama",
       "url": "https://bilet.pozoristeterazije.com/repertoar.php",
       "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2026/11/9-velicanstvenih-scaled.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-14T19:30",
-      "type": "Predstava",
-      "title": "Ljubav u savamali",
-      "place": "Zvezdara teatar, Scena `Bata Stojković`",
-      "description": "Ivan M. Lalić",
-      "source": "Zvezdara teatar",
-      "url": "https://zvezdarateatar.rs/predstava/ljubav-u-savamali/14/",
-      "imageUrl": "https://zvezdarateatar.rs/images/show/14/90/400x300/pbl_2198-43434.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-14T19:30",
@@ -1902,7 +250,8 @@
       "source": "BDP",
       "url": "https://www.bdp.rs/predstave/vise-od-igre-1-2-3-deo",
       "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/6833176837531bc850530ef1_drugi%20progon%20(106).JPG",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-14T20:00",
@@ -1913,18 +262,8 @@
       "source": "JDP",
       "url": "https://www.jdp.rs/en/performance/the-dresser/",
       "imageUrl": "https://www.jdp.rs/wp-content/uploads/2026/04/Garderober-Latinica-scaled.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-14T20:00",
-      "type": "Predstava",
-      "title": "Knjiga o milutinu",
-      "place": "Zvezdara teatar, Nova Scena",
-      "description": "Danko Popović",
-      "source": "Zvezdara teatar",
-      "url": "https://zvezdarateatar.rs/predstava/knjiga-o-milutinu-deo-prvi/10/",
-      "imageUrl": "https://zvezdarateatar.rs/images/show/10/90/400x300/dsc01632-95723.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-14T20:00",
@@ -1935,7 +274,20 @@
       "source": "KPGT",
       "url": "https://kpgtyu.com/events/milos-crnjanski-dnevnik-o-carnojevicu-premijera-418-167-939/",
       "imageUrl": "https://kpgtyu.com/wp-content/uploads/2025/08/dnevnik-o-carnojevicu-1920x1080-1.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-14T20:00",
+      "type": "Koncert",
+      "title": "ŽELJKO SAMARDŽIĆ",
+      "place": "Sava centar - Plava dvorana",
+      "description": "Za više informacija poslati email na adresu: kontakt@tickets.rs. *\uD835\uDE1B\uD835\uDE2A\uD835\uDE24\uD835\uDE2C\uD835\uDE26\uD835\uDE35 \uD835\uDE1D\uD835\uDE2A\uD835\uDE34\uD835\uDE2A\uD835\uDE30\uD835\uDE2F \uD835\uDE25.\uD835\uDE30.\uD835\uDE30. \uD835\uDE2F\uD835\uDE2A\uD835\uDE2B\uD835\uDE26 \uD835\uDE30\uD835\uDE33\uD835\uDE28\uD835\uDE22\uD835\uDE2F\uD835\uDE2A\uD835\uDE3B\uD835\uDE22\uD835\uDE35\uD835\uDE30\uD835\uDE33 \uD835\uDE25\uD835\uDE30\uD835\uDE28\uD835\uDE22đ\uD835\uDE22\uD835\uDE2B\uD835\uDE22 \uD835\uDE2F\uD835\uDE2A\uD835\uDE35\uD835\uDE2A \uD835\uDE25\uD835\uDE30\uD835\uDE2F\uD835\uDE30\uD835\uDE34\uD835\uDE2A \uD835\uDE30\uD835\uDE25\uD835\uDE2D\uD835\uDE36\uD835\uDE2C\uD835\uDE26 \uD835\uDE30 \uD835\uDE2F\uD835\uDE2B\uD835\uDE26\uD835\uDE28\uD835\uDE30\uD835\uDE37\uD835\uDE30\uD835\uDE2E \uD835\uDE30\uD835\uDE25\uD835\uDE33ž\uD835\uDE22\uD835\uDE37\uD835\uDE22\uD835\uDE2F\uD835\uDE2B\uD835\uDE36, \uD835\uDE30\uD835\uDE25\uD835\uDE2D\uD835\uDE22\uD835\uDE28\uD835\uDE22\uD835\uDE2F\uD835\uDE2B\uD835\uDE36 \uD835\uDE2A\uD835\uDE2D\uD835\uDE2A \uD835\uDE30\uD835\uDE35\uD835\uDE2C\uD835\uDE22\uD835\uDE3B\uD835\uDE2A\uD835\uDE37\uD835\uDE22\uD835\uDE2F\uD835\uDE2B\uD835\uDE36. \uD835\uDE1B\uD835\uDE2A\uD835\uDE24\uD835\uDE2C\uD835\uDE26\uD835\uDE35…",
+      "source": "tickets.rs",
+      "url": "https://tickets.rs/event/zeljko_samardzic_28753",
+      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/67a538af-d67d-4453-923a-e6bbee764d09___640x360.jpeg",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-14T20:30",
@@ -1946,7 +298,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/?repertoar=rezim-ljubavi-tanja-sljivar",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2019/11/01-1.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-14T20:30",
@@ -1957,18 +310,20 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/sumnjivo-lice-4",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/8321/home/sumnjivo_baner.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
-      "date": "2026-12-15",
+      "date": "2026-12-15T19:00",
       "type": "Koncert",
       "title": "Božićni koncert - International Belgrade Singers",
       "place": "Позориште на Теразијама, Теразије 29, Београд, Сербия",
       "description": "Humanitarni koncert \"Winter light\" O horu: Prvi međunarodni amaterski hor u Srbiji (osnovan 2012. godine kao neprofitna/humanitarna organizacija), okuplja oko 80–90+ pevača, a vodi ga dirigentkinja Olga Biserčić.",
       "source": "Dodatni događaji",
       "url": "https://www.instagram.com/ibs_choir/",
-      "imageUrl": "https://scontent.fbeg7-2.fna.fbcdn.net/v/t39.30808-6/926504693_1574183498078164_4295392667534420618_n.jpg?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s1080x1350&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=aa7b47&_nc_ohc=a1tU_pkGs8cQ7kNvwH3MPCa&_nc_oc=AdqvYA9MG9NS5S-Fm9ulhBYDAkxy8qB6dmRIuIciVe8dCpWnG1EWEnwUfZKXFyIU7Ow&_nc_zt=23&_nc_ht=scontent.fbeg7-2.fna&_nc_gid=fz4LpxR8zku-_Jr03w6tgg&_nc_ss=7b3a8&oh=00_AQWLqq1SRpzXtidsMnxHplwi0Qg17WwZaIyRl6yNF6A9PA&oe=6B120C07",
-      "needsConfirmation": false
+      "imageUrl": "https://iorient.ru/download/ibs/Winter-Light-IBS-concert.jpg",
+      "needsConfirmation": false,
+      "cancelled": true
     },
     {
       "date": "2026-12-15T19:00",
@@ -1979,7 +334,8 @@
       "source": "Pozorište na Terazijama",
       "url": "https://bilet.pozoristeterazije.com/repertoar.php",
       "imageUrl": "",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-15T19:30",
@@ -1990,7 +346,8 @@
       "source": "BDP",
       "url": "https://www.bdp.rs/predstave/svaka-ptica-svome-jatu",
       "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/67ebb0e40530c52c7c0d2030_DSC09594.avif",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-15T20:00",
@@ -2001,7 +358,8 @@
       "source": "JDP",
       "url": "https://www.jdp.rs/performance/mihael-kolhas/",
       "imageUrl": "https://www.jdp.rs/wp-content/uploads/2024/03/Mihael-Kolhas-Latinica_page-0001-1-385x535.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-15T20:00",
@@ -2012,7 +370,8 @@
       "source": "KPGT",
       "url": "https://kpgtyu.com/events/milos-crnjanski-dnevnik-o-carnojevicu-premijera-418-167-265-793-264-396-733-588-771-320/",
       "imageUrl": "https://kpgtyu.com/wp-content/uploads/2025/09/leda.png",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-15T20:00",
@@ -2023,18 +382,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/predstave/oda-radosti/",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2026/01/09-1.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-15T20:00",
-      "type": "Predstava",
-      "title": "Pasivno pušenje",
-      "place": "Zvezdara teatar, Nova Scena",
-      "description": "Nebojša Romčević",
-      "source": "Zvezdara teatar",
-      "url": "https://zvezdarateatar.rs/predstava/pasivno-pusenje/18/",
-      "imageUrl": "https://zvezdarateatar.rs/images/show/18/90/400x300/pasivno-pusenje-sarme-12902.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-15T20:30",
@@ -2045,7 +394,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/repertoar/cista-kuca/",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2022/10/09.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-15T20:30",
@@ -2056,7 +406,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/zenski-orkestar",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/91/home/112003.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-16T19:00",
@@ -2067,7 +418,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/pepeljuga",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/36/home/pepeljuga_sajt.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-16T19:30",
@@ -2078,7 +430,8 @@
       "source": "Zvezdara teatar",
       "url": "https://zvezdarateatar.rs/predstava/profesionalac/53/",
       "imageUrl": "https://zvezdarateatar.rs/images/show/53/90/400x300/dsc00048-66204.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-16T19:30",
@@ -2089,7 +442,8 @@
       "source": "Pozorište na Terazijama",
       "url": "https://pozoristeterazije.com/predstave/Sa%20druge%20strane%20jastuka",
       "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2020/09/sa-druge-strane-jastuka-plakat-600x857.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-16T19:30",
@@ -2100,7 +454,20 @@
       "source": "BDP",
       "url": "https://www.bdp.rs/predstave/sarlota-castelli",
       "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/6784fabb4e1c5a2d543cab9f_Sarlota%20Kasteli%20progon%20foto%20Dragana%20Udovicic.avif",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-16T20:00",
+      "type": "Koncert",
+      "title": "BOBAN RAJOVIĆ",
+      "place": "Sava Centar",
+      "description": "Nakon što je tokom 2025. godine obeležio veliki jubilej – 25 godina uspešne karijere, Boban Rajović godinu za pamćenje zaokružuje najavom svog prvog velikog solističkog koncerta u Beogradu, koji će biti održan 16. decembra u Sava Centar, u čuvenoj Plavoj dvorani. Koncert će predstavljati poseban…",
+      "source": "tickets.rs",
+      "url": "https://tickets.rs/event/boban_rajovic_26898",
+      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/2dbae637-ee53-4872-9174-72dbcf946eed___640x360.jpeg",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-16T20:00",
@@ -2111,7 +478,8 @@
       "source": "KPGT",
       "url": "https://kpgtyu.com/events/dama-sa-psetancetom-od-a-p-cehova-348/",
       "imageUrl": "https://kpgtyu.com/wp-content/uploads/2023/05/Dama-sa-psetancetom.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-16T20:00",
@@ -2121,8 +489,45 @@
       "description": "Milan Ružić",
       "source": "Zvezdara teatar",
       "url": "https://zvezdarateatar.rs/predstava/avo-bi-ga-znao/56/",
-      "imageUrl": "https://bilet.zvezdarateatar.rs/img/starry.jpg",
-      "needsConfirmation": false
+      "imageUrl": "https://zvezdarateatar.rs/images/show/56/90/600x400/jak02151-25361.jpg?v=3",
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-16T20:00",
+      "type": "Koncert",
+      "title": "Dodatni Božićni koncert - International Belgrade Singers",
+      "place": "Palata Nauke, Kralja Milana 11, Beograd",
+      "description": "Humanitarni koncert \"Winter light\" O horu: Prvi međunarodni amaterski hor u Srbiji (osnovan 2012. godine kao neprofitna/humanitarna organizacija), okuplja oko 80–90+ pevača, a vodi ga dirigentkinja Olga Biserčić.",
+      "source": "Dodatni događaji",
+      "url": "https://www.instagram.com/ibs_choir/",
+      "imageUrl": "https://iorient.ru/download/ibs/Winter-Light-IBS-concert.jpg",
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-16T20:00",
+      "type": "Koncert",
+      "title": "Edvard Grig vokalni ansambl – Božićni Triptih",
+      "place": "Velika dvorana",
+      "description": "",
+      "source": "Kolarac",
+      "url": "https://www.kolarac.rs/koncerti/edvard-grig-vokalni-ansambl-bozicni-triptih/",
+      "imageUrl": "https://www.kolarac.rs/wp-content/uploads/VA-Edvard-Grig-Kalendar.png",
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-16T20:00",
+      "type": "Koncert",
+      "title": "Koncert \"Nostalgično putovanje\" Frano Lasić uz ansambl \"Scalini Acoustic\"",
+      "place": "Dorćol Platz",
+      "description": "Za više informacija poslati email na adresu: kontakt@tickets.rs. *\uD835\uDE1B\uD835\uDE2A\uD835\uDE24\uD835\uDE2C\uD835\uDE26\uD835\uDE35 \uD835\uDE1D\uD835\uDE2A\uD835\uDE34\uD835\uDE2A\uD835\uDE30\uD835\uDE2F \uD835\uDE25.\uD835\uDE30.\uD835\uDE30. \uD835\uDE2F\uD835\uDE2A\uD835\uDE2B\uD835\uDE26 \uD835\uDE30\uD835\uDE33\uD835\uDE28\uD835\uDE22\uD835\uDE2F\uD835\uDE2A\uD835\uDE3B\uD835\uDE22\uD835\uDE35\uD835\uDE30\uD835\uDE33 \uD835\uDE25\uD835\uDE30\uD835\uDE28\uD835\uDE22đ\uD835\uDE22\uD835\uDE2B\uD835\uDE22 \uD835\uDE2F\uD835\uDE2A\uD835\uDE35\uD835\uDE2A \uD835\uDE25\uD835\uDE30\uD835\uDE2F\uD835\uDE30\uD835\uDE34\uD835\uDE2A \uD835\uDE30\uD835\uDE25\uD835\uDE2D\uD835\uDE36\uD835\uDE2C\uD835\uDE26 \uD835\uDE30 \uD835\uDE2F\uD835\uDE2B\uD835\uDE26\uD835\uDE28\uD835\uDE30\uD835\uDE37\uD835\uDE30\uD835\uDE2E \uD835\uDE30\uD835\uDE25\uD835\uDE33ž\uD835\uDE22\uD835\uDE37\uD835\uDE22\uD835\uDE2F\uD835\uDE2B\uD835\uDE36, \uD835\uDE30\uD835\uDE25\uD835\uDE2D\uD835\uDE22\uD835\uDE28\uD835\uDE22\uD835\uDE2F\uD835\uDE2B\uD835\uDE36 \uD835\uDE2A\uD835\uDE2D\uD835\uDE2A \uD835\uDE30\uD835\uDE35\uD835\uDE2C\uD835\uDE22\uD835\uDE3B\uD835\uDE2A\uD835\uDE37\uD835\uDE22\uD835\uDE2F\uD835\uDE2B\uD835\uDE36. \uD835\uDE1B\uD835\uDE2A\uD835\uDE24\uD835\uDE2C\uD835\uDE26\uD835\uDE35…",
+      "source": "tickets.rs",
+      "url": "https://tickets.rs/event/koncert_nostalgicno_putovanje_frano_lasic_uz_ansambl_scalini_acoustic_29782",
+      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/4a14ec53-a022-4cca-aa5e-0441fdee592f___640x360.png",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-16T20:00",
@@ -2133,18 +538,20 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/predstave/oda-radosti/",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2026/01/09-1.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-16T20:00",
       "type": "Koncert",
-      "title": "Вокални ансамбл ЕДВАРД ГРИГ",
-      "place": "Велика дворана",
-      "description": "Божићни триптих. Улазнице: 2.200, 3.000 дин.",
-      "source": "Kolarac",
-      "url": "https://www.kolarac.rs/koncerti/ansambl-edvard-grig-16-12-2026-u-20-velika-dvorana/",
-      "imageUrl": "https://www.kolarac.rs/wp-content/uploads/2026/09/Edvard-Grig-SAJT-Kolarac-1280x1280.jpg",
-      "needsConfirmation": false
+      "title": "SMAK",
+      "place": "Beogradska Arena",
+      "description": "„Susret generacija“ – koncert koji spaja prošlost, sadašnjost i budućnost rokenrola. Jedan od najznačajnijih bendova u istoriji domaće rok muzike ponovo će izaći pred publiku kako bi priredio veče za pamćenje, okupljajući nekoliko generacija ljubitelja vrhunske muzike pod istim krovom. Koncert…",
+      "source": "tickets.rs",
+      "url": "https://tickets.rs/event/smak_27406",
+      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/53ae3f42-95f3-4c78-b0e5-1fa8b25cd86d___640x360.jpeg",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-16T20:30",
@@ -2155,7 +562,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/?repertoar=cekaonica-b-lijesevic-b-dimitrijevic&lang=lat",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2019/11/DSC4964.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-16T20:30",
@@ -2166,7 +574,32 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/hasanaginica",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/17/home/hasanaginica_baner.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-16T22:00",
+      "type": "Koncert",
+      "title": "KATARINA ŽIVKOVIĆ",
+      "place": "Nacionalna klasa",
+      "description": "Katarina Živković u svojim pesmama spaja pop i folk, od klupskog hita „Ludo srce“ do ljubavne pesme „Da mi je“. Na decembarskom koncertu u Nacionalnoj Klasi publika će moći da je čuje izbliza i zapeva s njom. Nacionalna Klasa, Ušće 11, Novi Beograd. Cena ulaznice je 1.500 RSD. Ulaz 25+ · Elegant…",
+      "source": "tickets.rs",
+      "url": "https://tickets.rs/event/katarina_zivkovic_30084",
+      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/7784764c-c8fe-4148-9a1c-deddeb99b747___640x360.jpeg",
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-17T17:00",
+      "type": "Koncert",
+      "title": "Novogodišnji koncert za decu - Lilo ,Stič i Deda Mraz",
+      "place": "HKC \"Bunjevačko kolo\"",
+      "description": "NOVOGODIŠNJA PREDSTAVA ZA DECU. LILO, STIČ I DEDA MRAZ. Vesela novogodišnja muzička avantura za najmlađe. Lilo i Stič pripremaju nezaboravnu novogodišnju zabavu dok iščekuju dolazak Deda Mraza. Uz pesmu, igru i mnogo smeha, pridružuje im se i Sneško Belić, a zajedno sa decom stvaraju pravu…",
+      "source": "tickets.rs",
+      "url": "https://tickets.rs/event/novogodisnji_koncert_za_decu_lilo_stic_i_deda_mraz_30109",
+      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/f94d621b-91b2-42be-87eb-2aa624ca6b97___640x360.jpeg",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-17T19:00",
@@ -2177,7 +610,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/pepeljuga",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/36/home/pepeljuga_sajt.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-17T19:30",
@@ -2188,7 +622,8 @@
       "source": "BDP",
       "url": "https://www.bdp.rs/predstave/1984",
       "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/65688deb91c42972389de82a_1985.avif",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-17T19:30",
@@ -2199,7 +634,8 @@
       "source": "Pozorište na Terazijama",
       "url": "https://pozoristeterazije.com/predstave/brodvejske-vragolije/",
       "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2019/09/Webp.net-resizeimage.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-17T20:00",
@@ -2209,8 +645,9 @@
       "description": "Milan Ružić",
       "source": "Zvezdara teatar",
       "url": "https://zvezdarateatar.rs/predstava/avo-bi-ga-znao/56/",
-      "imageUrl": "https://bilet.zvezdarateatar.rs/img/starry.jpg",
-      "needsConfirmation": false
+      "imageUrl": "https://zvezdarateatar.rs/images/show/56/90/600x400/jak02151-25361.jpg?v=3",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-17T20:00",
@@ -2221,7 +658,8 @@
       "source": "KPGT",
       "url": "https://kpgtyu.com/events/germanija-smrt-u-berlinu-od-hajnera-milera-2-588-771-355-908-440/",
       "imageUrl": "https://kpgtyu.com/wp-content/uploads/2026/08/SF20.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-17T20:00",
@@ -2232,7 +670,44 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/predstave/moje-pozoriste/",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2025/05/23-scaled.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-17T20:00",
+      "type": "Koncert",
+      "title": "TIJANA BOGIĆEVIĆ",
+      "place": "Sava Centar",
+      "description": "Godinu za nama obeležili su veliki uspesi – nagrada za Pesmu godine za hit „Zovi me kad ti se plače“, kao i nova pesma „Lek za bol“, koja je već pronašla put do srca publike. Publiku očekuje veče ispunjeno vrhunskom muzikom i snažnim emocijama, uz najveće hitove „Hajde onda ništa“, „Tražim“…",
+      "source": "tickets.rs",
+      "url": "https://tickets.rs/event/tijana_bogicevic_27498",
+      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/743d2305-193e-45fe-9064-8c853f06bd9b___640x360.png",
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-17T20:00",
+      "type": "Koncert",
+      "title": "Zdravko Čolić tribute show by Emil Fetanović",
+      "place": "Restoran Master",
+      "description": "",
+      "source": "tickets.rs",
+      "url": "https://tickets.rs/event/zdravko_colic_tribute_show_by_emil_fetanovic_29758",
+      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/9edd16a4-091b-488c-b3c1-a529762dca3b___640x360.png",
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-17T20:00",
+      "type": "Koncert",
+      "title": "ZOSTER",
+      "place": "Nova Zappa Barka",
+      "description": "Grupa Zoster 17. decembra na Zappa Barci. Popularna regionalna grupa Zoster održaće koncert 17. decembra na Zappa Barci u Beogradu, u organizaciji producentske kuće Long Play. Zoster se tako još jednom vraća pred beogradsku publiku, samo nekoliko meseci posle dva zapažena nastupa u srpskoj…",
+      "source": "tickets.rs",
+      "url": "https://tickets.rs/event/zoster_28752",
+      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/9416c286-3102-4c70-83f2-54901a01ff33___640x360.jpeg",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-17T20:30",
@@ -2243,7 +718,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/repertoar/posaditi-drvo/",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2022/06/08-scaled.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-17T20:30",
@@ -2254,7 +730,20 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/sumnjivo-lice-4",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/8321/home/sumnjivo_baner.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-17T21:00",
+      "type": "Koncert",
+      "title": "BILAL",
+      "place": "Klub Bluz i Pivo",
+      "description": "Neo-soul velikan Bilal premijerno stiže u Beograd! Jedan od najvažnijih glasova savremenog neo-soula, R&B-ja i jazza, američki kantautor Bilal, premijerno će nastupiti u Beogradu. U četvrtak, 17. decembra od 21h, Bilal stiže u Bluz i Pivo na ekskluzivan koncert u intimnom klupskom ambijentu. Bilal…",
+      "source": "tickets.rs",
+      "url": "https://tickets.rs/event/bilal_27772",
+      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/f558323e-5a73-4952-a42a-45bb9d2a42ac___640x360.jpeg",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-18T19:00",
@@ -2265,7 +754,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/krcko-orascic",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7443/home/krcko_novi_baner.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-18T19:30",
@@ -2276,7 +766,8 @@
       "source": "BDP",
       "url": "https://www.bdp.rs/predstave/pra-faust",
       "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/651bf24e0579c550c284b23a_pra-faust.avif",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-18T19:30",
@@ -2287,7 +778,8 @@
       "source": "Pozorište na Terazijama",
       "url": "https://pozoristeterazije.com/predstave/mamma-mia/",
       "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2018/09/Mamma-Mia.png",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-18T19:30",
@@ -2298,7 +790,8 @@
       "source": "Zvezdara teatar",
       "url": "https://zvezdarateatar.rs/predstava/udovica-zivog-coveka/30/",
       "imageUrl": "https://zvezdarateatar.rs/images/show/30/90/400x300/dsc05327-79867.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-18T20:00",
@@ -2309,7 +802,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/predstave/gladni-duhovi-consumed/",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2026/09/34-1.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-18T20:00",
@@ -2320,7 +814,8 @@
       "source": "KPGT",
       "url": "https://kpgtyu.com/events/germanija-smrt-u-berlinu-od-hajnera-milera-2-588-771-355-908-336-960-607-492-616-504-299-216-825/",
       "imageUrl": "https://kpgtyu.com/wp-content/uploads/2026/08/SF20.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-18T20:00",
@@ -2331,7 +826,20 @@
       "source": "Zvezdara teatar",
       "url": "https://zvezdarateatar.rs/predstava/voz/21/",
       "imageUrl": "https://zvezdarateatar.rs/images/show/21/90/400x300/voz_vukelic-3-45900.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-18T20:00",
+      "type": "Koncert",
+      "title": "ZOSTER",
+      "place": "Nova Zappa Barka",
+      "description": "Grupa Zoster 18. decembra na Zappa Barci. Popularna regionalna grupa Zoster održaće koncert 18. decembra na Zappa Barci u Beogradu, u organizaciji producentske kuće Long Play. Zoster se tako još jednom vraća pred beogradsku publiku, samo nekoliko meseci posle dva zapažena nastupa u srpskoj…",
+      "source": "tickets.rs",
+      "url": "https://tickets.rs/event/zoster_30118",
+      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/55afe7c7-5411-4e2d-b77b-eb9044bab421___640x360.jpeg",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-18T20:00",
@@ -2341,8 +849,9 @@
       "description": "Диригент: Елијас Гранди. Солиста: Клара-Јуми Канг, виолина",
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/grandi-i-kang/",
-      "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/glavni-baner-bez-teksta.webp",
-      "needsConfirmation": false
+      "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/baner-2-18.12-new.webp",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-18T20:30",
@@ -2353,7 +862,20 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/?repertoar=ova-ce-biti-ista-stasa-bajac-premijera&lang=lat",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2021/06/22.png",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-18T21:00",
+      "type": "Koncert",
+      "title": "CD Ministar i Neukrotiva grupa ljudi",
+      "place": "Omladinski centar CK13",
+      "description": "CD Ministar (Saša Furunović, Popečitelji, Fitnes) dolazi u Novi Sad sa svojim kontraministarstvom u trenutnom punom sastavu. Bend sa svojom prepoznatljivom energijom ove jeseni donosi bučnu sliku trenutka i oslobađa nakupljenu energiju na turneji na kojoj je pre Novog Sada posetio Beograd, Niš…",
+      "source": "tickets.rs",
+      "url": "https://tickets.rs/event/cd_ministar_i_neukrotiva_grupa_ljudi_29754",
+      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/137e78d7-f99b-4c08-b5a4-885bce781393___640x360.jpeg",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-19",
@@ -2364,7 +886,8 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43498017-silicone-soul-at-kult",
       "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/484942/huge_avatar",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-19T20:00",
@@ -2375,7 +898,32 @@
       "source": "BDP",
       "url": "https://www.bdp.rs/predstave/gidionov-cvor",
       "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/67d020d028893765a6dd8b78_DSC02492.avif",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-19T20:00",
+      "type": "Koncert",
+      "title": "LALALAR",
+      "place": "Nova Zappa Barka",
+      "description": "",
+      "source": "tickets.rs",
+      "url": "https://tickets.rs/event/lalalar_28353",
+      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/4dd46987-bed2-48ec-af4b-b40dec189d0e___640x360.png",
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-20T14:00",
+      "type": "Koncert",
+      "title": "Dečji koncert: Televizijska muzička čarolija (20.12.2026.)",
+      "place": "Velika dvorana",
+      "description": "",
+      "source": "Kolarac",
+      "url": "https://www.kolarac.rs/koncerti/decji-koncert-televizijska-muzicka-carolija-20-12-2026/",
+      "imageUrl": "https://www.kolarac.rs/wp-content/uploads/Carobna-Frula-Kalendar-1.png",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-20T19:30",
@@ -2386,7 +934,8 @@
       "source": "BDP",
       "url": "https://www.bdp.rs/predstave/bogojavljenska-noc",
       "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/6a071b945735c60498c422a2_SAVE_20260515_151022.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-20T19:30",
@@ -2397,7 +946,8 @@
       "source": "Pozorište na Terazijama",
       "url": "https://pozoristeterazije.com/predstave/mister-dolar/",
       "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2018/12/dolaronline.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-20T19:30",
@@ -2408,7 +958,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/urnebesna-tragedija",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7533/home/urnebesna_baner.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-20T20:00",
@@ -2419,7 +970,20 @@
       "source": "Zvezdara teatar",
       "url": "https://zvezdarateatar.rs/predstava/knjiga-o-milutinu-deo-prvi/10/",
       "imageUrl": "https://zvezdarateatar.rs/images/show/10/90/400x300/dsc01632-95723.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-20T20:00",
+      "type": "Koncert",
+      "title": "Nazareth",
+      "place": "mts dvorana",
+      "description": "Uputstva za povrat novca: Ulaznice kupljene online - novac će automatski biti vraćen na račun kupca. Ulaznice kupljene na Ticket Vision blagajnama i prodajnim mestima - povrat sredstava ostvaruju na prodajnom mestu gde su ulaznice kupljene. Za više informacija poslati email na adresu…",
+      "source": "tickets.rs",
+      "url": "https://tickets.rs/event/nazareth_27615",
+      "imageUrl": "https://assets.tickets.rs/123abc321/0/Images/8b501a8f-205a-47da-abf0-cad4888ce720___640x360.jpeg",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-20T20:00",
@@ -2430,7 +994,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/repertoar/rolerkoster-2/",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2022/03/Dara.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-20T20:30",
@@ -2441,7 +1006,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/?repertoar=strujosek-a-radivojevic",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2019/11/FINAL-DSC_3592-q.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-21T19:30",
@@ -2452,7 +1018,8 @@
       "source": "Zvezdara teatar",
       "url": "https://zvezdarateatar.rs/predstava/cehovljeva-soba-sezona-1/54/",
       "imageUrl": "https://zvezdarateatar.rs/images/show/54/90/600x400/cehovljeva-soba-1-76512.jpg?v=3",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-21T19:30",
@@ -2463,7 +1030,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/ozaloscena-porodica",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7489/home/ozaloscena_baner.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-21T20:00",
@@ -2474,18 +1042,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/repertoar/rolerkoster-2/",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2022/03/Dara.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-21T20:00",
-      "type": "Koncert",
-      "title": "ГУНХИЛД КАРЛИНГ",
-      "place": "Велика дворана",
-      "description": "Улазнице: 3.400, 4.200 дин.",
-      "source": "Kolarac",
-      "url": "https://www.kolarac.rs/koncerti/gunhild-karling-21-12-2026-u-20-velika-dvorana/",
-      "imageUrl": "https://www.kolarac.rs/wp-content/uploads/2026/09/Gunhild-Carling-Kolarac-SAJT-e1789578802377-450x450.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-21T20:30",
@@ -2496,7 +1054,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/?repertoar=strujosek-a-radivojevic",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2019/11/FINAL-DSC_3592-q.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-22T19:00",
@@ -2507,7 +1066,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/pepeljuga",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/36/home/pepeljuga_sajt.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-22T19:30",
@@ -2518,7 +1078,20 @@
       "source": "BDP",
       "url": "https://www.bdp.rs/predstave/crno-zlato-3",
       "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/69b16c3f12a560519fdf837e_DSC00652_resized%20-%20Copy.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-22T19:30",
+      "type": "Predstava",
+      "title": "Moje pozorište",
+      "place": "Atelje 212, Atelje 212 Gostuje",
+      "description": "Autorski projekat Borisa Liješevića. Festival Nušićevi dani, Centar za kulturu, Smederevo",
+      "source": "Atelje 212",
+      "url": "https://atelje212.rs/predstave/moje-pozoriste/",
+      "imageUrl": "https://atelje212.rs/wp-content/uploads/2025/05/23-scaled.jpg",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-22T19:30",
@@ -2529,7 +1102,20 @@
       "source": "Pozorište na Terazijama",
       "url": "https://pozoristeterazije.com/predstave/zona-zamfirova/",
       "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2019/03/ZonaManeonline.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-22T20:00",
+      "type": "Koncert",
+      "title": "Gunhild Karling",
+      "place": "Velika dvorana",
+      "description": "",
+      "source": "Kolarac",
+      "url": "https://www.kolarac.rs/koncerti/gunhild-karling-22-dec/",
+      "imageUrl": "https://www.kolarac.rs/wp-content/uploads/Jazz-Swing-Carling-Kalendar-1.png",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-22T20:00",
@@ -2540,18 +1126,8 @@
       "source": "Zvezdara teatar",
       "url": "https://zvezdarateatar.rs/predstava/voz/21/",
       "imageUrl": "https://zvezdarateatar.rs/images/show/21/90/400x300/voz_vukelic-3-45900.jpg",
-      "needsConfirmation": false
-    },
-    {
-      "date": "2026-12-22T20:00",
-      "type": "Koncert",
-      "title": "ГУНХИЛД КАРЛИНГ",
-      "place": "Велика дворана",
-      "description": "Улазнице: 3.400, 4.200 дин.",
-      "source": "Kolarac",
-      "url": "https://www.kolarac.rs/koncerti/gunhild-karling-22-12-2026-u-20-velika-dvorana/",
-      "imageUrl": "https://www.kolarac.rs/wp-content/uploads/2026/09/Gunhild-Carling-Kolarac-SAJT-e1789578802377-450x450.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-23T19:00",
@@ -2562,7 +1138,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/krcko-orascic",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7443/home/krcko_novi_baner.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-23T19:30",
@@ -2573,7 +1150,8 @@
       "source": "Pozorište na Terazijama",
       "url": "https://bilet.pozoristeterazije.com/repertoar.php",
       "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2025/04/ikonica-za-najavu-predstave-balkan-ekspres.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-23T19:30",
@@ -2584,7 +1162,8 @@
       "source": "Zvezdara teatar",
       "url": "https://zvezdarateatar.rs/predstava/udovica-zivog-coveka/30/",
       "imageUrl": "https://zvezdarateatar.rs/images/show/30/90/400x300/dsc05327-79867.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-23T20:00",
@@ -2595,7 +1174,8 @@
       "source": "Zvezdara teatar",
       "url": "https://zvezdarateatar.rs/predstava/knjiga-o-milutinu-deo-prvi/10/",
       "imageUrl": "https://zvezdarateatar.rs/images/show/10/90/400x300/dsc01632-95723.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-23T20:00",
@@ -2606,7 +1186,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/predstave/moje-pozoriste/",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2025/05/23-scaled.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-23T20:00",
@@ -2617,7 +1198,8 @@
       "source": "BDP",
       "url": "https://www.bdp.rs/predstave/pozicija-deteta",
       "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/67d0207709f63340cdb17418_9A.avif",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-23T20:01",
@@ -2627,8 +1209,9 @@
       "description": "Premijera. Tadeuš Dolenga Mostovič. Režija: Ivan Vanja Alač. Igraju: Nikola Rakočević, Marija Vicković, Aleksandar Đurica, Marko Janketić, Aleksej Bjelogrlić, Vanja Nenadić, Milica Gojković, Miloš Samolov, Milica Trifunović, Ognjen Nikola Radulović, Rista Milutinović, Radosav Janjić, Jovana…",
       "source": "JDP",
       "url": "https://www.jdp.rs/performance/karijera-gospodina-dizme/",
-      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2019/11/ZGRADA-JDP-360-HOME-PAGE-385x535.jpg",
-      "needsConfirmation": false
+      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2026/11/Karijera-gospodina-Dizme-Latinica-scaled.jpg",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-23T20:30",
@@ -2639,7 +1222,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/repertoar/akademija-smeha/",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2023/06/24.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-24T19:00",
@@ -2650,7 +1234,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/krcko-orascic",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7443/home/krcko_novi_baner.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-24T19:30",
@@ -2661,7 +1246,8 @@
       "source": "Zvezdara teatar",
       "url": "https://zvezdarateatar.rs/predstava/profesionalac/53/",
       "imageUrl": "https://zvezdarateatar.rs/images/show/53/90/400x300/dsc00048-66204.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-24T20:00",
@@ -2672,7 +1258,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/?repertoar=art-jasmina-reza-2&lang=lat",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2020/01/24.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-24T20:00",
@@ -2682,8 +1269,9 @@
       "description": "Milan Ružić",
       "source": "Zvezdara teatar",
       "url": "https://zvezdarateatar.rs/predstava/avo-bi-ga-znao/56/",
-      "imageUrl": "https://bilet.zvezdarateatar.rs/img/starry.jpg",
-      "needsConfirmation": false
+      "imageUrl": "https://zvezdarateatar.rs/images/show/56/90/600x400/jak02151-25361.jpg?v=3",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-24T20:00",
@@ -2693,8 +1281,9 @@
       "description": "Tadeuš Dolenga Mostovič. Režija: Ivan Vanja Alač. Igraju: Nikola Rakočević, Marija Vicković, Aleksandar Đurica, Marko Janketić, Aleksej Bjelogrlić, Vanja Nenadić, Milica Gojković, Miloš Samolov, Milica Trifunović, Ognjen Nikola Radulović, Rista Milutinović, Radosav Janjić, Jovana Sijerković…",
       "source": "JDP",
       "url": "https://www.jdp.rs/performance/karijera-gospodina-dizme/",
-      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2019/11/ZGRADA-JDP-360-HOME-PAGE-385x535.jpg",
-      "needsConfirmation": false
+      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2026/11/Karijera-gospodina-Dizme-Latinica-scaled.jpg",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-24T20:00",
@@ -2705,7 +1294,8 @@
       "source": "BDP",
       "url": "https://www.bdp.rs/predstave/yankee-rose",
       "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/651c062c18e81fe687b3736f_yankee-rose.avif",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-24T20:00",
@@ -2716,7 +1306,8 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/novogodisnji-koncert-beogradske-filharmonije/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/11/1170x450-NG-baner.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-24T20:30",
@@ -2727,7 +1318,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/predstave/ceo-zivot-za-godinu-dana/",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2026/09/34.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-25T19:00",
@@ -2738,7 +1330,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/krcko-orascic",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7443/home/krcko_novi_baner.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-25T19:30",
@@ -2749,7 +1342,8 @@
       "source": "Pozorište na Terazijama",
       "url": "https://pozoristeterazije.com/predstave/fantom-iz-opere/",
       "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2019/03/fantomonline.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-25T19:30",
@@ -2760,7 +1354,8 @@
       "source": "Zvezdara teatar",
       "url": "https://zvezdarateatar.rs/predstava/una/42/",
       "imageUrl": "https://zvezdarateatar.rs/images/show/42/90/400x300/dsc09632-17796.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-25T20:00",
@@ -2771,7 +1366,8 @@
       "source": "BDP",
       "url": "https://www.bdp.rs/predstave/crna-kutija",
       "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/651c1a8617a252234aad4bb4_Crna-kutija-foto-Dragana-Udovicic-12_resize-1070x580.avif",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-25T20:00",
@@ -2781,8 +1377,9 @@
       "description": "Milan Ružić",
       "source": "Zvezdara teatar",
       "url": "https://zvezdarateatar.rs/predstava/avo-bi-ga-znao/56/",
-      "imageUrl": "https://bilet.zvezdarateatar.rs/img/starry.jpg",
-      "needsConfirmation": false
+      "imageUrl": "https://zvezdarateatar.rs/images/show/56/90/600x400/jak02151-25361.jpg?v=3",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-25T20:00",
@@ -2793,7 +1390,8 @@
       "source": "JDP",
       "url": "https://www.jdp.rs/performance/edip/",
       "imageUrl": "https://www.jdp.rs/wp-content/uploads/2022/07/Edip-Latinica-sajt-385x535.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-25T20:00",
@@ -2804,7 +1402,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/predstave/gladni-duhovi-consumed/",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2026/09/34-1.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-25T20:00",
@@ -2815,7 +1414,8 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/novogodishni-kontsert-beogradske-filharmonije/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/11/1170x450-NG-baner.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-25T20:30",
@@ -2826,7 +1426,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/predstave/ceo-zivot-za-godinu-dana/",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2026/09/34.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-25T20:30",
@@ -2837,7 +1438,8 @@
       "source": "JDP",
       "url": "https://www.jdp.rs/rs/performance/%D0%BA%D0%B0%D1%81%D0%BF%D0%B0%D1%80-2/",
       "imageUrl": "https://www.jdp.rs/wp-content/uploads/2021/02/Moj-muz-Latinica-818x1134.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-26",
@@ -2848,7 +1450,32 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43490990-valeron-at-nevera",
       "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/9397204/huge_avatar",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-26T11:00",
+      "type": "Koncert",
+      "title": "Kolibri – magija koja traje",
+      "place": "Velika dvorana",
+      "description": "",
+      "source": "Kolarac",
+      "url": "https://www.kolarac.rs/koncerti/kolibri-magija-koja-traje/",
+      "imageUrl": "https://www.kolarac.rs/wp-content/uploads/Kolibri-Kalendar.png",
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-26T14:00",
+      "type": "Koncert",
+      "title": "Dečji koncert: Televizijska muzička čarolija (26.12.2026.)",
+      "place": "Velika dvorana",
+      "description": "",
+      "source": "Kolarac",
+      "url": "https://www.kolarac.rs/koncerti/decji-koncert-televizijska-muzicka-carolija-26-12-2026/",
+      "imageUrl": "https://www.kolarac.rs/wp-content/uploads/Carobna-Frula-Kalendar-2.png",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-26T19:00",
@@ -2859,7 +1486,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/pepeljuga",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/36/home/pepeljuga_sajt.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-26T19:30",
@@ -2870,7 +1498,8 @@
       "source": "Zvezdara teatar",
       "url": "https://zvezdarateatar.rs/predstava/una/42/",
       "imageUrl": "https://zvezdarateatar.rs/images/show/42/90/400x300/dsc09632-17796.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-26T19:30",
@@ -2881,7 +1510,8 @@
       "source": "Pozorište na Terazijama",
       "url": "https://pozoristeterazije.com/predstave/zene-na-ivici-nervnog-sloma/",
       "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2023/10/vece-mjuzikla_-instagram-post.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-26T20:00",
@@ -2892,7 +1522,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/predstave/gladni-duhovi-consumed/",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2026/09/34-1.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-26T20:00",
@@ -2902,8 +1533,9 @@
       "description": "Tadeuš Dolenga Mostovič. Režija: Ivan Vanja Alač. Igraju: Nikola Rakočević, Marija Vicković, Aleksandar Đurica, Marko Janketić, Aleksej Bjelogrlić, Vanja Nenadić, Milica Gojković, Miloš Samolov, Milica Trifunović, Ognjen Nikola Radulović, Rista Milutinović, Radosav Janjić, Jovana Sijerković…",
       "source": "JDP",
       "url": "https://www.jdp.rs/performance/karijera-gospodina-dizme/",
-      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2019/11/ZGRADA-JDP-360-HOME-PAGE-385x535.jpg",
-      "needsConfirmation": false
+      "imageUrl": "https://www.jdp.rs/wp-content/uploads/2026/11/Karijera-gospodina-Dizme-Latinica-scaled.jpg",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-26T20:00",
@@ -2914,7 +1546,8 @@
       "source": "Zvezdara teatar",
       "url": "https://zvezdarateatar.rs/predstava/to-kad-uvati-ne-pusta/29/",
       "imageUrl": "https://zvezdarateatar.rs/images/show/29/90/400x300/jak06434-63405.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-26T20:00",
@@ -2925,7 +1558,8 @@
       "source": "BDP",
       "url": "https://www.bdp.rs/predstave/trpele",
       "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/651c18af83052688977c60ab_trpele.avif",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-26T20:30",
@@ -2936,7 +1570,8 @@
       "source": "JDP",
       "url": "https://www.jdp.rs/performance/mama/",
       "imageUrl": "https://www.jdp.rs/wp-content/uploads/2026/09/MaMa-Latinica-scaled.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-26T20:30",
@@ -2947,7 +1582,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/predstave/rezim-isceljenja/",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2025/10/13-scaled.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-26T23:00",
@@ -2958,7 +1594,32 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43505729-elena-kitic-at-club-freestyler",
       "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/9580874/huge_avatar",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-27",
+      "type": "Koncert",
+      "title": "Dodatni Božićni koncert - International Belgrade Singers",
+      "place": "Rajićeva Shopping Center, Kneza Mihaila 54, Beograd",
+      "description": "Humanitarni koncert \"Winter light\" O horu: Prvi međunarodni amaterski hor u Srbiji (osnovan 2012. godine kao neprofitna/humanitarna organizacija), okuplja oko 80–90+ pevača, a vodi ga dirigentkinja Olga Biserčić.",
+      "source": "Dodatni događaji",
+      "url": "https://www.instagram.com/ibs_choir/",
+      "imageUrl": "https://iorient.ru/download/ibs/Winter-Light-IBS-concert.jpg",
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-27",
+      "type": "Koncert",
+      "title": "Nedim Jahic",
+      "place": "Beogradski Sajam",
+      "description": "",
+      "source": "Songkick",
+      "url": "https://www.songkick.com/concerts/43547038-nedim-jahic-at-beogradski-sajam",
+      "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/9853454/huge_avatar",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-27T19:30",
@@ -2969,7 +1630,8 @@
       "source": "Pozorište na Terazijama",
       "url": "https://pozoristeterazije.com/predstave/cigani-lete-u-nebo/",
       "imageUrl": "https://pozoristeterazije.com/wp-content/uploads/2021/12/cigani-lete-u-nebo.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-27T19:30",
@@ -2980,7 +1642,8 @@
       "source": "Zvezdara teatar",
       "url": "https://zvezdarateatar.rs/predstava/profesionalac/53/",
       "imageUrl": "https://zvezdarateatar.rs/images/show/53/90/400x300/dsc00048-66204.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-27T19:30",
@@ -2991,7 +1654,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/rat-i-mir",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7524/home/rat_i_mir_baner2.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-27T20:00",
@@ -3002,7 +1666,8 @@
       "source": "JDP",
       "url": "https://www.jdp.rs/performance/edip/",
       "imageUrl": "https://www.jdp.rs/wp-content/uploads/2022/07/Edip-Latinica-sajt-385x535.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-27T20:00",
@@ -3013,7 +1678,8 @@
       "source": "Zvezdara teatar",
       "url": "https://zvezdarateatar.rs/predstava/kuca/28/",
       "imageUrl": "https://zvezdarateatar.rs/images/show/28/90/400x300/kuca-1-17769.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-27T20:00",
@@ -3024,7 +1690,8 @@
       "source": "BDP",
       "url": "https://www.bdp.rs/predstave/nasi-roditelji",
       "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/6a1d535a63a50f71e935f44c_Screenshot_2026-05-29-15-52-13-836_com.viber.voip-edit.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-27T20:00",
@@ -3035,7 +1702,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/repertoar/vanja-sonja-masa-i-ostali/",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2023/11/02.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-27T20:30",
@@ -3046,7 +1714,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/?repertoar=strujosek-a-radivojevic",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2019/11/FINAL-DSC_3592-q.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-27T20:30",
@@ -3057,7 +1726,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/andric-i-jelena",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/system/0/images/noshow2.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-28T13:00",
@@ -3068,7 +1738,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/snezana-i-sedam-patuljaka",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7526/home/snezana_novi_baner.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-28T17:00",
@@ -3079,7 +1750,8 @@
       "source": "Pozorište na Terazijama",
       "url": "https://bilet.pozoristeterazije.com/repertoar.php",
       "imageUrl": "",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-28T19:00",
@@ -3090,7 +1762,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/krcko-orascic",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7443/home/krcko_novi_baner.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-28T19:30",
@@ -3101,7 +1774,20 @@
       "source": "Zvezdara teatar",
       "url": "https://zvezdarateatar.rs/predstava/osama-kasaba-u-njujorku/15/",
       "imageUrl": "https://zvezdarateatar.rs/images/show/15/90/400x300/dsc09548-34697.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2026-12-28T20:00",
+      "type": "Koncert",
+      "title": "Bora Dugić – Zauvek i posle",
+      "place": "Velika dvorana",
+      "description": "",
+      "source": "Kolarac",
+      "url": "https://www.kolarac.rs/koncerti/bora-dugic-zauvek-i-posle/",
+      "imageUrl": "https://www.kolarac.rs/wp-content/uploads/Bora-Dugic-Kalendar.jpg",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-28T20:00",
@@ -3112,7 +1798,8 @@
       "source": "Zvezdara teatar",
       "url": "https://zvezdarateatar.rs/predstava/knjiga-o-milutinu-deo-prvi/10/",
       "imageUrl": "https://zvezdarateatar.rs/images/show/10/90/400x300/dsc01632-95723.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-28T20:00",
@@ -3123,7 +1810,8 @@
       "source": "BDP",
       "url": "https://www.bdp.rs/predstave/kramer-protiv-kramera",
       "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/666bdf73893f1863c58d6159_Kramer%20protiv%20Kramera%20foto%20Dragana%20Udovicic%20(1).avif",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-28T20:00",
@@ -3134,7 +1822,8 @@
       "source": "JDP",
       "url": "https://www.jdp.rs/performance/narodni-poslanik/%20%20%20",
       "imageUrl": "https://www.jdp.rs/wp-content/uploads/2025/11/Narodni-Latinica-385x535.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-28T20:00",
@@ -3145,7 +1834,8 @@
       "source": "Pozorište na Terazijama",
       "url": "https://bilet.pozoristeterazije.com/repertoar.php",
       "imageUrl": "",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-28T20:00",
@@ -3156,7 +1846,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/repertoar/obracanje-naciji/",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2023/05/09-1.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-28T20:30",
@@ -3167,7 +1858,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/?repertoar=cekaonica-b-lijesevic-b-dimitrijevic&lang=lat",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2019/11/DSC4964.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-29T11:00",
@@ -3178,7 +1870,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/snezana-i-sedam-patuljaka",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7526/home/snezana_novi_baner.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-29T19:00",
@@ -3189,7 +1882,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/krcko-orascic",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7443/home/krcko_novi_baner.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-29T19:30",
@@ -3200,7 +1894,8 @@
       "source": "Zvezdara teatar",
       "url": "https://zvezdarateatar.rs/predstava/vece-sa-matijom-30-put/55/",
       "imageUrl": "https://zvezdarateatar.rs/images/show/55/90/600x400/matija-beckovic-700x500-700x500-63724.jpg?v=3",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-29T20:00",
@@ -3211,7 +1906,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/predstave/avgust-u-okrugu-osejdz/",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2019/11/FINAL-DSC_0002.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-29T20:00",
@@ -3222,7 +1918,8 @@
       "source": "JDP",
       "url": "https://www.jdp.rs/performance/narodni-poslanik/%20%20%20",
       "imageUrl": "https://www.jdp.rs/wp-content/uploads/2025/11/Narodni-Latinica-385x535.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-29T20:00",
@@ -3233,7 +1930,8 @@
       "source": "BDP",
       "url": "https://www.bdp.rs/predstave/ne-igraj-na-engleze",
       "imageUrl": "https://cdn.prod.website-files.com/65113fe76c53533e3fe3f7c0/651c0047f09b786562038146_Ne-igraj-na-Engleze.avif",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-29T20:30",
@@ -3244,7 +1942,8 @@
       "source": "Atelje 212",
       "url": "https://atelje212.rs/repertoar/akademija-smeha/",
       "imageUrl": "https://atelje212.rs/wp-content/uploads/2023/06/24.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-29T20:30",
@@ -3255,7 +1954,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/centrala-za-humor",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/8262/home/banercentrala.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-30T19:00",
@@ -3266,29 +1966,32 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/krcko-orascic",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7443/home/krcko_novi_baner.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-30T20:00",
       "type": "Koncert",
-      "title": "Симфонијски оркестар РТС",
-      "place": "Велика дворана",
-      "description": "Позивамо вас на величанствену музичку завршницу 2026. године! „Немачки реквијем“ Јоханеса Брамса у извођењу Симфонијског оркестра РТС-а, Хора РТС-а и Мешовитог хора Факултета музичке уметности. Солисти су Биљана Јовановић, сопран, и Паул Армин Еделман, баритон. Диригује Србољуб Динић. Видимо се у…",
+      "title": "Brams „Nemački rekvijem“",
+      "place": "Velika dvorana",
+      "description": "",
       "source": "Kolarac",
-      "url": "https://www.kolarac.rs/koncerti/simfonijski-orkestar-rts-30-12-2026-u-20-velika-dvorana/",
-      "imageUrl": "https://www.kolarac.rs/wp-content/uploads/2026/11/BRAHMS-FB-Event-1920x1005-1005x1005.png",
-      "needsConfirmation": false
+      "url": "https://www.kolarac.rs/koncerti/brams-nemacki-rekvijem/",
+      "imageUrl": "https://www.kolarac.rs/wp-content/uploads/Brams-Kalendar.jpg",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2026-12-31T21:30",
       "type": "Koncert",
-      "title": "Новогодишњи концерт на Коларцу РАМБО АМАДЕУС",
-      "place": "Коларац",
-      "description": "Улазнице: 5.000 дин.",
+      "title": "Rambo Amadeus",
+      "place": "Velika dvorana",
+      "description": "",
       "source": "Kolarac",
-      "url": "https://www.kolarac.rs/koncerti/novogodisnji-koncert-na-kolarcu-rambo-amadeus-31-12-2026-u-21-30/",
-      "imageUrl": "https://www.kolarac.rs/wp-content/uploads/2026/10/RAMBO-1067x1067.jpg",
-      "needsConfirmation": false
+      "url": "https://www.kolarac.rs/koncerti/rambo-amadeus/",
+      "imageUrl": "https://www.kolarac.rs/wp-content/uploads/Rambo-Amadeus-Kalendar.png",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-01-05T19:00",
@@ -3299,7 +2002,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/krcko-orascic",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7443/home/krcko_novi_baner.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-01-09T19:00",
@@ -3310,7 +2014,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/seviljski-berberin",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/39/home/seviljski_baner.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-01-13T20:00",
@@ -3321,7 +2026,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/novogodisnji-gala-koncert",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7914/home/gala.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-01-14T19:00",
@@ -3332,7 +2038,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/krcko-orascic",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/7443/home/krcko_novi_baner.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-01-15T20:00",
@@ -3343,7 +2050,8 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/skalone-i-knazev/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/glavni-baner-bez-teksta.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-01-16T19:00",
@@ -3354,7 +2062,8 @@
       "source": "Narodno pozorište",
       "url": "https://www.narodnopozoriste.rs/predstave/pepeljuga",
       "imageUrl": "https://www.narodnopozoriste.rs/media/images/performances/36/home/pepeljuga_sajt.jpg",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-01-22",
@@ -3365,7 +2074,8 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43421320-ksenija-sidorova-at-kolarac",
       "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/8364543/huge_avatar",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-01-22T20:00",
@@ -3376,7 +2086,20 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/smbatjan-i-sidorova/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/glavni-baner-bez-teksta.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2027-01-23",
+      "type": "Koncert",
+      "title": "Roy Rosenfeld",
+      "place": "club kult",
+      "description": "",
+      "source": "Songkick",
+      "url": "https://www.songkick.com/concerts/43565856-roy-rosenfeld-at-club-kult",
+      "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/4854088/huge_avatar",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-01-29",
@@ -3387,7 +2110,8 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43505699-lucas-debargue-at-kolarac-hall",
       "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/8728409/huge_avatar",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-01-29",
@@ -3398,7 +2122,8 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43373457-xiu-xiu-at-teatar-78",
       "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/85293/huge_avatar",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-01-29T20:00",
@@ -3409,7 +2134,20 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/kerem-hasan-i-luka-debarg/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/glavni-baner-bez-teksta.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2027-01-30T20:00",
+      "type": "Koncert",
+      "title": "Koncert: INFEST – ANGER STILL REMAINS",
+      "place": "DOB//Klub",
+      "description": "Iz zdravstvenih razloga jednog od članova benda, Infest je primoran da promeni termin koncerta, koji je najavljen za 12. decembar. Novi termin je 30. januar 2027. godine. Sve ulaznice kupljene za originalni datum važiće i za novi datum događaja. Ukoliko niste u mogućnosti da prisustvujete događaju…",
+      "source": "Dom omladine",
+      "url": "https://domomladine.org/koncerti/koncert-infest-anger-still-remains/",
+      "imageUrl": "https://domomladine.org/wp-content/uploads/2026/10/1080x1080-1-1024x1024.png",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-02-05T20:00",
@@ -3420,7 +2158,8 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/robert-trevinjo/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/glavni-baner-bez-teksta.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-02-06",
@@ -3431,7 +2170,20 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43525402-laura-krieg-at-klub-2044",
       "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/10329926/huge_avatar",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2027-02-09",
+      "type": "Koncert",
+      "title": "Tamikrest",
+      "place": "Zappa Barka",
+      "description": "",
+      "source": "Songkick",
+      "url": "https://www.songkick.com/concerts/43567088-tamikrest-at-zappa-barka",
+      "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/1950330/huge_avatar",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-02-12T20:00",
@@ -3442,7 +2194,8 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/sesto-kvatrini-i-tamara-banesevic/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/glavni-baner-bez-teksta.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-02-15T20:00",
@@ -3453,7 +2206,8 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/sretenski-kontsert/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/GLAVNI-BANER-FINAL-1.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-02-20",
@@ -3464,7 +2218,8 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43515920-discharge-at-zappa-barka",
       "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/374494/huge_avatar",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-02-25",
@@ -3475,7 +2230,8 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43529614-buzz-kull-at-zappa-baza",
       "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/6139259/huge_avatar",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-02-26",
@@ -3486,7 +2242,8 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43399715-marsh-at-hangar",
       "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/536513/huge_avatar",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-02-26T20:00",
@@ -3497,7 +2254,20 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/jozef-bastijan-i-bomsori-kim/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/glavni-baner-bez-teksta.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2027-02-27",
+      "type": "Koncert",
+      "title": "Heavy Symphony",
+      "place": "Sava Centar",
+      "description": "",
+      "source": "Songkick",
+      "url": "https://www.songkick.com/concerts/43556215-heavy-symphony-at-sava-centar",
+      "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/10421070/huge_avatar",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-02-27",
@@ -3508,7 +2278,8 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43180694-soiuz-at-karmakoma",
       "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/10020304/huge_avatar",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-03-05T20:00",
@@ -3519,7 +2290,8 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/hauard-grifits-i-petar-pejcic/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/glavni-baner-bez-teksta.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-03-12T20:00",
@@ -3530,7 +2302,8 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/enriko-onofri-i-arseni-mun/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/glavni-baner-bez-teksta.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-03-16",
@@ -3541,7 +2314,8 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43449745-tarja-at-luka-beograd",
       "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/92661/huge_avatar",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-03-16T19:00",
@@ -3552,7 +2326,8 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43445648-rasmus-at-mts-dvorana",
       "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/475787/huge_avatar",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-03-19T20:00",
@@ -3563,7 +2338,8 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/ana-marija-patinjo-osorio-i-anastasija-kobekin/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/glavni-baner-bez-teksta.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-04-09T20:00",
@@ -3574,7 +2350,8 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/moric-gnan-i-vladimir-milosevic/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/glavni-baner-bez-teksta.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-04-10",
@@ -3585,7 +2362,8 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43503184-katatonia-at-hangar",
       "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/58766/huge_avatar",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-04-14",
@@ -3596,7 +2374,8 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43522323-agriculture-at-skc-baza",
       "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/10180619/huge_avatar",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-04-16T20:00",
@@ -3607,7 +2386,8 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/rodolfo-baraez-i-hor-collegium-musicum/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/glavni-baner-bez-teksta.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-04-23T20:00",
@@ -3618,7 +2398,8 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/dmitri-sinkovski-i-julija-leznjeva/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/glavni-baner-bez-teksta.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-04-27",
@@ -3629,7 +2410,8 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43456398-16-horsepower-at-zappa-barka",
       "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/407824/huge_avatar",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-05-07T20:00",
@@ -3640,7 +2422,8 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/gordan-nikolic/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/glavni-baner-bez-teksta.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-05-14T20:00",
@@ -3651,7 +2434,8 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/nil-venditi-i-voodoo-piano-duo/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/glavni-baner-bez-teksta.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-05-21T20:00",
@@ -3662,7 +2446,20 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/djuzepe-mengoli-i-nikita-boriso-glebski/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/glavni-baner-bez-teksta.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2027-05-25",
+      "type": "Koncert",
+      "title": "The Kilimanjaro Darkjazz Ensemble",
+      "place": "Zappa Barka",
+      "description": "",
+      "source": "Songkick",
+      "url": "https://www.songkick.com/concerts/43551615-kilimanjaro-darkjazz-ensemble-at-zappa-barka",
+      "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/425997/huge_avatar",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-05-28T20:00",
@@ -3673,7 +2470,8 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/hosein-pishkar-i-jasmin-choi/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/glavni-baner-bez-teksta.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-06-04T20:00",
@@ -3684,7 +2482,8 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/sesto-kvatrini-i-brajan-ceng/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/glavni-baner-bez-teksta.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-06-11",
@@ -3695,7 +2494,8 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43412353-boris-nikolaienov-at-kalemegdan",
       "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/10413224/huge_avatar",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-06-11T20:00",
@@ -3706,7 +2506,8 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/aleksander-bloh/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/glavni-baner-bez-teksta.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-06-28T20:00",
@@ -3717,7 +2518,32 @@
       "source": "BGF",
       "url": "https://www.bgf.rs/repertoar_cp/vidovdanski-kontsert/",
       "imageUrl": "http://www.bgf.rs/wp-content/uploads/2026/06/GLAVNI-BANER-FINAL-1.webp",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2027-09-16",
+      "type": "Koncert",
+      "title": "Karnivool",
+      "place": "Zappa Baza",
+      "description": "Жанр: metal, rock",
+      "source": "Songkick",
+      "url": "https://www.songkick.com/concerts/43557035-karnivool-at-zappa-baza",
+      "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/46383/huge_avatar",
+      "needsConfirmation": false,
+      "cancelled": false
+    },
+    {
+      "date": "2027-10-15",
+      "type": "Koncert",
+      "title": "Joe Bonamassa",
+      "place": "Belgrade Arena",
+      "description": "Жанр: folk blues",
+      "source": "Songkick",
+      "url": "https://www.songkick.com/concerts/43569199-joe-bonamassa-at-belgrade-arena",
+      "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/414198/huge_avatar",
+      "needsConfirmation": false,
+      "cancelled": false
     },
     {
       "date": "2027-11-19T19:00",
@@ -3728,7 +2554,8 @@
       "source": "Songkick",
       "url": "https://www.songkick.com/concerts/43512452-till-lindemann-at-belgrade-arena",
       "imageUrl": "https://images.sk-static.com/images/media/profile_images/artists/10176607/huge_avatar",
-      "needsConfirmation": false
+      "needsConfirmation": false,
+      "cancelled": false
     }
   ]
 }

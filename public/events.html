@@ -106,6 +106,24 @@
             cursor: help;
         }
 
+        .event-cancelled .event-title,
+        .event-cancelled .event-description {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .event-cancelled .event-image {
+            opacity: 0.5;
+            filter: grayscale(1);
+        }
+
+        .event-status.is-cancelled {
+            background: #d32f2f;
+            border-color: #d32f2f;
+            color: #fff;
+            cursor: default;
+        }
+
         .events-message {
             margin: 24px 0;
             color: #777;
@@ -174,6 +192,7 @@
                 searchLabel: {en: 'Search', sr: 'Pretraga', ru: 'Поиск'},
                 loading: {en: 'Loading…', sr: 'Učitavanje…', ru: 'Загрузка…'},
                 updated: {en: 'Updated: ', sr: 'Ažurirano: ', ru: 'Обновлено: '},
+                cancelled: {en: 'Cancelled', sr: 'Otkazano', ru: 'Отменено'},
                 needsCheck: {en: 'Needs checking', sr: 'Potrebna provera', ru: 'Нужна проверка'},
                 needsCheckHint: {
                     en: 'Contact the event organizers to check that it is still on',
@@ -323,7 +342,10 @@
                 if (rest) {
                     meta.appendChild(document.createTextNode((time ? ' · ' : '') + rest));
                 }
-                if (ev.needsConfirmation === true) {
+                if (ev.cancelled === true) {
+                    row.classList.add('event-cancelled');
+                    meta.appendChild(el('span', 'event-status is-cancelled', tr('cancelled')));
+                } else if (ev.needsConfirmation === true) {
                     var status = el('span', 'event-status', tr('needsCheck'));
                     status.title = tr('needsCheckHint');
                     meta.appendChild(status);
