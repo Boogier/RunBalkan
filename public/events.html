@@ -33,6 +33,7 @@
 
         .events-updated {
             color: #777;
+            flex-basis: 100%;
             font-size: 0.85em;
         }
 
@@ -124,6 +125,11 @@
             cursor: default;
         }
 
+        .events-hide-cancelled {
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
         .events-message {
             margin: 24px 0;
             color: #777;
@@ -161,6 +167,7 @@
             <option id="allTypes" value="">Svi tipovi</option>
         </select>
         <input id="textFilter" type="search" placeholder="Pretraži po naslovu ili mestu" aria-label="Pretraga">
+        <label class="events-hide-cancelled"><input id="hideCancelled" type="checkbox"> <span id="hideCancelledText">Sakrij otkazane</span></label>
         <span id="updatedAt" class="events-updated"></span>
     </div>
 
@@ -192,6 +199,7 @@
                 searchLabel: {en: 'Search', sr: 'Pretraga', ru: 'Поиск'},
                 loading: {en: 'Loading…', sr: 'Učitavanje…', ru: 'Загрузка…'},
                 updated: {en: 'Updated: ', sr: 'Ažurirano: ', ru: 'Обновлено: '},
+                hideCancelled: {en: 'Hide cancelled', sr: 'Sakrij otkazane', ru: 'Скрыть отменённые'},
                 cancelled: {en: 'Cancelled', sr: 'Otkazano', ru: 'Отменено'},
                 needsCheck: {en: 'Needs checking', sr: 'Potrebna provera', ru: 'Нужна проверка'},
                 needsCheckHint: {
@@ -226,21 +234,24 @@
             var container = document.getElementById('events');
             var typeFilter = document.getElementById('typeFilter');
             var textFilter = document.getElementById('textFilter');
+            var hideCancelled = document.getElementById('hideCancelled');
+            var hideCancelledText = document.getElementById('hideCancelledText');
             var updatedAt = document.getElementById('updatedAt');
             var events = [];
-            // Filter state lives in the URL hash: #t=<type>&q=<text>
+            // Filter state lives in the URL hash: #t=<type>&q=<text>&hc=1
             var selectedType = '';
 
             function readHash() {
                 var params = new URLSearchParams(window.location.hash.replace(/^#/, ''));
                 selectedType = params.get('t') || '';
                 textFilter.value = params.get('q') || '';
+                hideCancelled.checked = params.get('hc') === '1';
             }
 
             function writeHash() {
                 var params = new URLSearchParams(window.location.hash.replace(/^#/, ''));
                 var query = textFilter.value.trim();
-                [['t', selectedType], ['q', query]].forEach(function (pair) {
+                [['t', selectedType], ['q', query], ['hc', hideCancelled.checked ? '1' : '']].forEach(function (pair) {
                     if (pair[1]) {
                         params.set(pair[0], pair[1]);
                     } else {
@@ -373,6 +384,9 @@
 
                 events.forEach(function (item) {
                     var ev = item.ev;
+                    if (hideCancelled.checked && ev.cancelled === true) {
+                        return;
+                    }
                     if (type && ev.type !== type) {
                         return;
                     }
@@ -462,6 +476,7 @@
                 typeFilter.setAttribute('aria-label', tr('typeLabel'));
                 allTypesOption.textContent = tr('allTypes');
                 buildTypeOptions();
+                hideCancelledText.textContent = tr('hideCancelled');
                 textFilter.placeholder = tr('search');
                 textFilter.setAttribute('aria-label', tr('searchLabel'));
                 renderUpdated();
@@ -485,6 +500,10 @@
                 render();
             });
             textFilter.addEventListener('input', function () {
+                writeHash();
+                render();
+            });
+            hideCancelled.addEventListener('change', function () {
                 writeHash();
                 render();
             });
