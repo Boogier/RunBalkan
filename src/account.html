@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-title-en="Run-Balkan: Account" data-title-sr="Run-Balkan: Moj nalog" data-title-ru="Run-Balkan: Личный кабинет">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <link rel="shortcut icon" href="/favicon.png">
+    <link rel="stylesheet" href="/pages.css">
+    <title>Run-Balkan: Account</title>
+
+    <script src="/site-menu.js"></script>
+    <!-- No analytics script here: the address carries a one-time sign-in token until the page removes it. -->
+</head>
+<body class="account-page">
+    <nav id="site-menu" class="site-menu"></nav>
+
+    <h1 data-i18n="heading">Account</h1>
+
+    <p id="account-status" class="account-status" role="status" hidden></p>
+    <p id="account-error" class="account-error" role="alert" hidden></p>
+
+    <form id="account-form" class="account-form" novalidate hidden>
+        <p data-i18n="intro"></p>
+        <label for="account-email" data-i18n="emailLabel">E-mail</label>
+        <input id="account-email" type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required>
+        <button id="account-send" type="submit" data-i18n="send">Send link</button>
+    </form>
+
+    <section id="account-sent" class="account-sent" hidden>
+        <h2 data-i18n="sentTitle">Check your mail</h2>
+        <p id="account-sent-text"></p>
+        <button id="account-other" type="button" class="account-link" data-i18n="useOther">Use another address</button>
+    </section>
+
+    <section id="account-cabinet" class="account-cabinet" hidden>
+        <p><span data-i18n="signedIn">You are signed in as</span> <strong id="account-cabinet-email"></strong></p>
+        <button id="account-logout" type="button" data-i18n="logout">Log out</button>
+    </section>
+
+    <footer>
+        <p><span>&copy; Boogier 2026</span></p>
+    </footer>
+</body>
+</html>

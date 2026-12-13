@@ -1,0 +1,13 @@
+{
+  "connectionString": "",
+  "siteUrl": "https://run-balkan.com",
+  "mail": {
+    "host": "mail5006.site4now.net",
+    "port": 587,
+    "enableSsl": true,
+    "user": "no-reply@run-balkan.com",
+    "password": "",
+    "from": "Run-Balkan <no-reply@run-balkan.com>",
+    "pickupDirectory": null
+  }
+}

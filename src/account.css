@@ -1,0 +1,51 @@
+.account-page {
+    max-width: 520px;
+}
+
+.account-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.account-form[hidden],
+.account-sent[hidden],
+.account-cabinet[hidden],
+.account-status[hidden],
+.account-error[hidden] {
+    display: none;
+}
+
+.account-form input,
+.account-form button,
+.account-cabinet button {
+    font: inherit;
+    padding: 6px 10px;
+}
+
+.account-form button,
+.account-cabinet button {
+    align-self: flex-start;
+}
+
+.account-status {
+    color: #777;
+}
+
+.account-error {
+    color: #b00020;
+}
+
+.account-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: #0066cc;
+    cursor: pointer;
+}
+
+.account-link:hover {
+    color: #004499;
+    text-decoration: underline;
+}
