@@ -91,11 +91,6 @@
     color: #fff;
 }
 
-.filter-reset {
-    font: inherit;
-    padding: 4px 8px;
-}
-
 .races-past {
     display: flex;
     align-items: center;
@@ -107,6 +102,8 @@
 }
 
 .filter-reset {
+    font: inherit;
+    padding: 4px 8px;
     background: #fff;
     border: 1px solid #767676;
     border-radius: 2px;
