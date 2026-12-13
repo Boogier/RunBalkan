@@ -15,8 +15,9 @@ using System.Web.Script.Serialization;
 // (dbo.sp_GetPublishedCompetitions, repo Trcara). Same JSON contract as the former wwwOrient GET runbalkan/competitions.
 public class RacesApi : IHttpHandler
 {
-    // Plain-text connection string kept only on the host; IIS blocks .config by extension and App_Data as a hidden segment.
-    private const string ConnectionFile = "~/App_Data/races-db.config";
+    // Settings (connection string, mail) kept only on the host as JSON; IIS blocks App_Data as a hidden segment.
+    // The same small reader is in auth-api.ashx on purpose: a compile error must not take down every handler.
+    private const string ConfigFile = "~/App_Data/run-balkan.config.json";
     private const string ErrorLogFile = "~/App_Data/races-errors.log";
     private const int MaxErrorLogBytes = 1048576;
     private const int CacheSeconds = 3600;
@@ -244,18 +245,27 @@ public class RacesApi : IHttpHandler
         return link;
     }
 
+    private static string LoadConnectionString(HttpContext context)
+    {
+        string path = context.Server.MapPath(ConfigFile);
+        if (!File.Exists(path))
+        {
+            throw new InvalidOperationException("App_Data/run-balkan.config.json is missing.");
+        }
+        object parsed = new JavaScriptSerializer().DeserializeObject(File.ReadAllText(path, Encoding.UTF8));
+        Dictionary<string, object> config = parsed as Dictionary<string, object>;
+        object value;
+        string text = config != null && config.TryGetValue("connectionString", out value) ? value as string : null;
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            throw new InvalidOperationException("connectionString is missing or empty in App_Data/run-balkan.config.json.");
+        }
+        return text.Trim();
+    }
+
     private static SqlConnection OpenConnection(HttpContext context)
     {
-        string text = "";
-        string path = context.Server.MapPath(ConnectionFile);
-        if (File.Exists(path))
-        {
-            text = File.ReadAllText(path).Trim();
-        }
-        if (text.Length == 0)
-        {
-            throw new InvalidOperationException("App_Data/races-db.config is missing or empty.");
-        }
+        string text = LoadConnectionString(context);
 
         SqlConnection connection = new SqlConnection(text);
         try
@@ -288,7 +298,7 @@ public class RacesApi : IHttpHandler
         WriteJson(context, status, body);
     }
 
-    // Shared hosting gives no access to server logs, so errors go to a capped file next to the connection string.
+    // Shared hosting gives no access to server logs, so errors go to a capped file next to the settings file.
     private static void LogError(HttpContext context, string endpoint, Exception ex)
     {
         try

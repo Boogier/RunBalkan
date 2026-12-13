@@ -93,6 +93,27 @@ const STRINGS = {
     typeRogaine: {en: 'Rogaine', sr: 'Rogejning', ru: 'Рогейн'},
     typeOrienteering: {en: 'Orienteering', sr: 'Orijentiring', ru: 'Ориентирование'},
     typeOther: {en: 'Other', sr: 'Ostalo', ru: 'Другое'},
+    favoritesOnly: {en: 'Favorites', sr: 'Omiljeno', ru: 'Избранное'},
+    favoriteAdd: {en: 'Add to favorites', sr: 'Dodaj u omiljeno', ru: 'Добавить в избранное'},
+    favoriteRemove: {en: 'Remove from favorites', sr: 'Ukloni iz omiljenog', ru: 'Убрать из избранного'},
+    favoritesEmpty: {
+        en: 'No favorites yet. Tap the star next to a race to add it.',
+        sr: 'Još nema omiljenih. Dodirnite zvezdicu pored trke da je dodate.',
+        ru: 'Пока ничего нет. Нажмите звезду у соревнования, чтобы добавить его.',
+    },
+    favoriteAdded: {en: 'Added to favorites', sr: 'Dodato u omiljeno', ru: 'Добавлено в избранное'},
+    favoriteError: {
+        en: 'Could not save the favorite. Please try again.',
+        sr: 'Nije moguće sačuvati omiljeno. Pokušajte ponovo.',
+        ru: 'Не удалось сохранить избранное. Попробуйте ещё раз.',
+    },
+    favoriteLoginText: {
+        en: 'Log in to save favorite races. We will e-mail you a link, no password needed.',
+        sr: 'Prijavite se da biste sačuvali omiljene trke. Poslaćemo vam link na e-poštu, bez lozinke.',
+        ru: 'Войдите, чтобы сохранять избранные соревнования. Пришлём ссылку на почту, пароль не нужен.',
+    },
+    favoriteLogin: {en: 'Log in', sr: 'Prijava', ru: 'Войти'},
+    favoriteNotNow: {en: 'Not now', sr: 'Ne sada', ru: 'Не сейчас'},
 };
 
 const COUNT_FORMS = {
@@ -138,6 +159,7 @@ function parseHash(hashString) {
         distance: DISTANCE_RANGES.some((range) => range.key === distance) ? distance : '',
         query: params.get('q') || '',
         past: params.get('past') === '1',
+        favoritesOnly: params.get('fav') === '1',
     };
 }
 
@@ -160,6 +182,9 @@ function serializeHash(state) {
     }
     if (state.past) {
         params.set('past', '1');
+    }
+    if (state.favoritesOnly) {
+        params.set('fav', '1');
     }
     // Keep commas readable in the URL: '#c=RS,ME' instead of '#c=RS%2CME'.
     return params.toString().replace(/%2C/gu, ',');
@@ -220,8 +245,12 @@ function matchesDistance(competition, distanceKey) {
     );
 }
 
-function matchesFilters(competition, state, todayIso) {
+// `favorites` is a Set of competition ids; it matters only while state.favoritesOnly is on.
+function matchesFilters(competition, state, todayIso, favorites) {
     if (!state.past && isPast(competition, todayIso)) {
+        return false;
+    }
+    if (state.favoritesOnly && !(favorites && favorites.has(competition.id))) {
         return false;
     }
     if (state.countries.length && !(competition.country && state.countries.includes(competition.country.code))) {
@@ -322,8 +351,45 @@ function linkTitle(lang, link) {
     return detail ? `${label}: ${detail}` : label;
 }
 
+// A star clicked while signed out is remembered in localStorage across the sign-in (the e-mailed link often opens
+// in another tab, so sessionStorage would not do). It is valid for an hour, like the link itself is for 30 minutes.
+const PENDING_FAVORITE_TTL_MS = 60 * 60 * 1000;
+
+function serializePendingFavorite(competitionId, nowMs) {
+    return JSON.stringify({id: competitionId, at: nowMs});
+}
+
+// The competition id to star after signing in, or null for a missing, malformed or expired record.
+function parsePendingFavorite(raw, nowMs) {
+    if (!raw) {
+        return null;
+    }
+    let data;
+    try {
+        data = JSON.parse(raw);
+    } catch {
+        return null;
+    }
+    if (!data || !Number.isInteger(data.id) || data.id <= 0 || !Number.isFinite(data.at)) {
+        return null;
+    }
+    const age = nowMs - data.at;
+    return age >= 0 && age <= PENDING_FAVORITE_TTL_MS ? data.id : null;
+}
+
+// The races visible when the favorites filter is on: the count shown on its chip.
+function countFavorites(competitions, state, todayIso, favorites) {
+    return competitions.filter(
+        (competition) => favorites.has(competition.id) && (state.past || !isPast(competition, todayIso))
+    ).length;
+}
+
 export {
     DISTANCE_LABEL_KEYS,
+    PENDING_FAVORITE_TTL_MS,
+    countFavorites,
+    parsePendingFavorite,
+    serializePendingFavorite,
     actualRangeStart,
     DISTANCE_RANGES,
     TYPES,

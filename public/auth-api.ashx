@@ -342,7 +342,7 @@ public class AuthApi : IHttpHandler
         {
             Settings settings = LoadSettings(context);
             using (SqlConnection connection = OpenConnection(settings))
-            using (SqlCommand command = CreateProcedure(connection, "auth.sp_GetFavorites"))
+            using (SqlCommand command = CreateProcedure(connection, "dbo.sp_GetFavorites"))
             {
                 command.Parameters.Add("@SessionHash", SqlDbType.Binary, 32).Value = HashToken(sessionToken);
                 command.Parameters.Add("@From", SqlDbType.Date).Value = hasFrom ? (object)fromDate : DBNull.Value;
@@ -396,7 +396,7 @@ public class AuthApi : IHttpHandler
         {
             Settings settings = LoadSettings(context);
             using (SqlConnection connection = OpenConnection(settings))
-            using (SqlCommand command = CreateProcedure(connection, "auth.sp_SetFavorite"))
+            using (SqlCommand command = CreateProcedure(connection, "dbo.sp_SetFavorite"))
             {
                 command.Parameters.Add("@SessionHash", SqlDbType.Binary, 32).Value = HashToken(sessionToken);
                 command.Parameters.Add("@CompetitionId", SqlDbType.Int).Value = (int)idValue;

@@ -34,6 +34,14 @@
             external: true,
             labels: {en: 'Contact', sr: 'Kontakt', ru: 'Связаться'},
         },
+        // Optional sign-in. The label depends on the rbAuth=1 marker cookie of public/auth-api.ashx (it grants
+        // nothing, it only tells the menu that a session probably exists)
+        {
+            path: '/account.html',
+            account: true,
+            labels: {en: 'Log in', sr: 'Prijava', ru: 'Войти'},
+            signedInLabels: {en: 'My account', sr: 'Moj nalog', ru: 'Личный кабинет'},
+        },
     ];
     const MENU_LABELS = {en: 'Site menu', sr: 'Meni sajta', ru: 'Меню сайта'};
     const LANG_LABELS = {en: 'Language', sr: 'Jezik', ru: 'Язык'};
@@ -107,10 +115,23 @@
         setOpen(clickEvent.currentTarget.closest('nav'), false);
     }
 
+    function isSignedIn() {
+        return /(?:^|;\s*)rbAuth=1(?:;|$)/u.test(document.cookie);
+    }
+
+    // The account page sends the visitor back to the page the link was used on. The map's hash changes all the
+    // time, so the address is read when the link is used, not when the menu is drawn.
+    function setReturnHref(clickEvent) {
+        const link = clickEvent.currentTarget;
+        const here = window.location.pathname + window.location.search + window.location.hash;
+        link.href = `${link.dataset.accountPath}?return=${encodeURIComponent(here)}`;
+    }
+
     function createLink(item, path) {
         const link = document.createElement('a');
         link.href = item.path;
-        link.textContent = item.labels[lang];
+        const labels = item.account && isSignedIn() ? item.signedInLabels : item.labels;
+        link.textContent = labels[lang];
         // The map page has <base target="_blank">
         link.target = item.external ? '_blank' : '_self';
         if (item.external) {
@@ -120,6 +141,11 @@
             link.setAttribute('aria-current', 'page');
             // A reload would only lose the hash state (map view, filters)
             link.addEventListener('click', ignoreClick);
+        } else if (item.account) {
+            link.dataset.accountPath = item.path;
+            ['click', 'auxclick', 'contextmenu', 'focus'].forEach(function (eventName) {
+                link.addEventListener(eventName, setReturnHref);
+            });
         }
         return link;
     }
@@ -213,7 +239,12 @@
     }
 
     applyLang();
-    window.RunBalkanSiteMenu = {mount, setLang, getLang: () => lang, LANG_EVENT};
+    // The sign-in state may change without a page load (the account page): redraw the labels
+    function refresh() {
+        navs.forEach(render);
+    }
+
+    window.RunBalkanSiteMenu = {mount, setLang, refresh, getLang: () => lang, LANG_EVENT};
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);

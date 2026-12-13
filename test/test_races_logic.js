@@ -1,6 +1,8 @@
 import {
     DISTANCE_RANGES,
+    PENDING_FAVORITE_TTL_MS,
     actualRangeStart,
+    countFavorites,
     formatCount,
     formatDistances,
     groupDistanceLines,
@@ -8,8 +10,10 @@ import {
     linkTitle,
     matchesFilters,
     parseHash,
+    parsePendingFavorite,
     safeHref,
     serializeHash,
+    serializePendingFavorite,
 } from '~/racesLogic';
 
 const TODAY = '2026-11-15';
@@ -29,7 +33,16 @@ function race(overrides) {
 }
 
 function emptyState(overrides) {
-    return {lang: null, countries: [], types: [], distance: '', query: '', past: false, ...overrides};
+    return {
+        lang: null,
+        countries: [],
+        types: [],
+        distance: '',
+        query: '',
+        past: false,
+        favoritesOnly: false,
+        ...overrides,
+    };
 }
 
 function rangeByKey(key) {
@@ -38,7 +51,7 @@ function rangeByKey(key) {
 
 suite('races - hash');
 test('round trip', () => {
-    const source = 'lang=sr&c=RS&t=Trail&d=21.1-42.2&q=zlatibor&past=1';
+    const source = 'lang=sr&c=RS&t=Trail&d=21.1-42.2&q=zlatibor&past=1&fav=1';
     const parsed = parseHash(source);
     assert.deepEqual(parsed, {
         lang: 'sr',
@@ -47,6 +60,7 @@ test('round trip', () => {
         distance: '21.1-42.2',
         query: 'zlatibor',
         past: true,
+        favoritesOnly: true,
     });
     assert.equal(serializeHash(parsed), source);
 });
@@ -284,4 +298,49 @@ suite('races - formatCount');
     test(`${lang} ${n}`, () => {
         assert.equal(formatCount(lang, n), expected);
     });
+});
+
+suite('races - favorites');
+test('favorites filter keeps only starred races', () => {
+    const favorites = new Set([2]);
+    const state = emptyState({favoritesOnly: true});
+    assert.isTrue(matchesFilters(race({id: 2}), state, TODAY, favorites));
+    assert.isFalse(matchesFilters(race({id: 3}), state, TODAY, favorites));
+    assert.isFalse(matchesFilters(race({id: 2}), state, TODAY));
+});
+test('favorites are ignored while the filter is off', () => {
+    assert.isTrue(matchesFilters(race({id: 3}), emptyState(), TODAY, new Set([2])));
+});
+test('favorites filter still hides past races without "Show past"', () => {
+    const favorites = new Set([1]);
+    const past = race({startDate: '2026-10-01'});
+    assert.isFalse(matchesFilters(past, emptyState({favoritesOnly: true}), TODAY, favorites));
+    assert.isTrue(matchesFilters(past, emptyState({favoritesOnly: true, past: true}), TODAY, favorites));
+});
+test('favorites count follows "Show past"', () => {
+    const competitions = [
+        race({id: 1, startDate: '2026-12-01'}),
+        race({id: 2, startDate: '2026-10-01'}),
+        race({id: 3, startDate: '2026-12-02'}),
+    ];
+    const favorites = new Set([1, 2]);
+    assert.equal(countFavorites(competitions, emptyState(), TODAY, favorites), 1);
+    assert.equal(countFavorites(competitions, emptyState({past: true}), TODAY, favorites), 2);
+});
+test('pending favorite round trips within the lifetime', () => {
+    const raw = serializePendingFavorite(42, 1000);
+    assert.equal(parsePendingFavorite(raw, 1000), 42);
+    assert.equal(parsePendingFavorite(raw, 1000 + PENDING_FAVORITE_TTL_MS), 42);
+});
+test('pending favorite expires', () => {
+    const raw = serializePendingFavorite(42, 1000);
+    assert.isNull(parsePendingFavorite(raw, 1001 + PENDING_FAVORITE_TTL_MS));
+});
+test('pending favorite from the future is rejected', () => {
+    assert.isNull(parsePendingFavorite(serializePendingFavorite(42, 5000), 1000));
+});
+test('malformed pending favorite is ignored', () => {
+    for (const raw of [null, '', 'x', '{}', '{"id":"7","at":1}', '{"id":0,"at":1}', '{"id":1.5,"at":1}', '{"id":1}']) {
+        assert.isNull(parsePendingFavorite(raw, 1));
+    }
 });

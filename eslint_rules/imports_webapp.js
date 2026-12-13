@@ -4,6 +4,7 @@ const topLevelFiles = [
     'src/index.js',
     'src/track.js',
     'src/races.js',
+    'src/account.js',
     'src/choir.js',
     'src/choirCalendar.js',
     'src/choirSummary.js',

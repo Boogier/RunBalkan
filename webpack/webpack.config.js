@@ -80,7 +80,7 @@ const plugins = [
                           from: paths.appPublic,
                           to: '',
                           // Events.json is a dev-only stub; in production it is served by the backend
-                          // App_Data holds the local connection string of choir-api.ashx and must never reach build/
+                          // App_Data holds local settings (connection strings, mail folder), never copied to build/
                           globOptions: {ignore: ['**/Events.json', '**/App_Data/**']},
                       },
                   ],
@@ -102,6 +102,12 @@ const plugins = [
         template: paths.appRacesHtml,
         filename: 'races.html',
         chunks: ['races'],
+        minify: false,
+    }),
+    new HtmlWebpackPlugin({
+        template: paths.appAccountHtml,
+        filename: 'account.html',
+        chunks: ['account'],
         minify: false,
     }),
     new HtmlWebpackPlugin({
@@ -225,30 +231,37 @@ module.exports = {
         client: {
             overlay: false,
         },
-		port: 8080,
-		proxy: {
-		  "/runbalkan": {
-			target: "http://localhost:55971", // IIS Express port
-			changeOrigin: true,
-			secure: false
-		  },
-		  "/choir-api.ashx": {
-			target: "http://localhost:8092", // IIS Express serving public/ (choir API)
-			changeOrigin: true,
-			// changeOrigin makes the API see localhost; a phone's LAN Origin would then fail its same-site check.
-			onProxyReq: (proxyReq) => proxyReq.removeHeader('origin')
-		  },
-		  "/races-api.ashx": {
-			target: "http://localhost:8092", // IIS Express serving public/ (races API)
-			changeOrigin: true
-		  }
-		}
-	},
+        port: 8080,
+        proxy: {
+            '/runbalkan': {
+                target: 'http://localhost:55971', // IIS Express port
+                changeOrigin: true,
+                secure: false,
+            },
+            '/choir-api.ashx': {
+                target: 'http://localhost:8092', // IIS Express serving public/ (choir API)
+                changeOrigin: true,
+                // changeOrigin makes the API see localhost; a phone's LAN Origin would then fail its same-site check.
+                onProxyReq: (proxyReq) => proxyReq.removeHeader('origin'),
+            },
+            '/races-api.ashx': {
+                target: 'http://localhost:8092', // IIS Express serving public/ (races API)
+                changeOrigin: true,
+            },
+            '/auth-api.ashx': {
+                target: 'http://localhost:8092', // IIS Express serving public/ (auth API)
+                changeOrigin: true,
+                // Same reason as for the choir API.
+                onProxyReq: (proxyReq) => proxyReq.removeHeader('origin'),
+            },
+        },
+    },
 
     entry: {
         app: paths.appIndexJs,
         track: paths.appTrackJs,
         races: paths.appRacesJs,
+        account: paths.appAccountJs,
         choir: paths.appChoirJs,
         choirCalendar: paths.appChoirCalendarJs,
         choirSummary: paths.appChoirSummaryJs,

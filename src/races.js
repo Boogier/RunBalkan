@@ -10,17 +10,24 @@ import {
     formatCount,
     formatDistances,
     groupDistanceLines,
+    countFavorites,
     isPast,
     linkTitle,
     matchesFilters,
     parseHash,
+    parsePendingFavorite,
     safeHref,
     serializeHash,
+    serializePendingFavorite,
     t,
 } from './racesLogic';
 
 // Same path in dev (webpack proxy to IIS Express) and production (public/races-api.ashx on this origin).
 const API_URL = new URL('/races-api.ashx/competitions', window.location.origin).href;
+const FAVORITES_API_URL = new URL('/auth-api.ashx/favorites', window.location.origin).href;
+const FAVORITE_API_URL = new URL('/auth-api.ashx/favorite', window.location.origin).href;
+const PENDING_FAVORITE_KEY = 'rbPendingFavorite';
+const TOAST_MS = 3000;
 const TIME_ZONE = 'Europe/Belgrade';
 const LINK_ORDER = ['website', 'facebook', 'instagram', 'email'];
 
@@ -58,6 +65,8 @@ const els = {
     distance: document.getElementById('filter-distance'),
     search: document.getElementById('filter-search'),
     past: document.getElementById('filter-past'),
+    fav: document.getElementById('filter-fav'),
+    favCount: document.getElementById('fav-count'),
     reset: document.getElementById('filter-reset'),
     count: document.getElementById('races-count'),
     list: document.getElementById('races-list'),
@@ -73,6 +82,13 @@ let pendingScope = null; // scope of the request in flight
 let requestId = 0;
 let state = parseHash(window.location.hash.slice(1));
 let lang = 'en';
+// Signed in is judged by the readable marker cookie of the sign-in (auth-api.ashx); the server decides for real.
+let signedIn = /(?:^|;\s*)rbAuth=1(?:;|$)/u.test(document.cookie);
+let favorites = new Set(); // ids of the starred competitions of the signed-in visitor
+let popover = null;
+let popoverAnchor = null;
+let toast = null;
+let toastTimer = 0;
 
 function todayIso() {
     return new Date().toLocaleDateString('sv-SE', {timeZone: TIME_ZONE});
@@ -116,6 +132,7 @@ function readControls() {
         distance: els.distance.value,
         query: els.search.value,
         past: els.past.checked,
+        favoritesOnly: els.fav.checked,
     };
 }
 
@@ -211,6 +228,7 @@ function writeControls() {
     els.distance.value = state.distance;
     els.search.value = state.query;
     els.past.checked = state.past;
+    els.fav.checked = state.favoritesOnly && signedIn;
 }
 
 function applyStaticTexts() {
@@ -264,6 +282,40 @@ function createDateCell(competition) {
     return cell;
 }
 
+function setStarState(button, isFavorite) {
+    button.textContent = isFavorite ? '★' : '☆';
+    button.setAttribute('aria-pressed', String(isFavorite));
+    const title = t(lang, isFavorite ? 'favoriteRemove' : 'favoriteAdd');
+    button.title = title;
+    button.setAttribute('aria-label', title);
+}
+
+function createStarButton(competition) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'race-star';
+    button.dataset.id = String(competition.id);
+    setStarState(button, favorites.has(competition.id));
+    return button;
+}
+
+function updateStars(id) {
+    for (const button of els.list.querySelectorAll('.race-star')) {
+        if (button.dataset.id === String(id)) {
+            setStarState(button, favorites.has(id));
+        }
+    }
+}
+
+function updateFavCount() {
+    if (!signedIn) {
+        els.favCount.textContent = '';
+        return;
+    }
+    const count = countFavorites(competitions, state, todayIso(), favorites);
+    els.favCount.textContent = ` (${count})`;
+}
+
 function createNameCell(competition) {
     const cell = document.createElement('div');
     cell.className = 'race-name';
@@ -285,6 +337,7 @@ function createNameCell(competition) {
     }
     el.textContent = competition.name;
     el.title = competition.description ? `${competition.name}\n\n${competition.description}` : competition.name;
+    cell.appendChild(createStarButton(competition));
     // The badge goes first so that the ellipsis of a long name never hides it.
     if (competition.cancelled) {
         const badge = document.createElement('span');
@@ -419,7 +472,14 @@ function createMonthHeader(competition) {
 }
 
 function hasActiveFilters() {
-    return Boolean(state.countries.length || state.types.length || state.distance || state.query || state.past);
+    return Boolean(
+        state.countries.length ||
+            state.types.length ||
+            state.distance ||
+            state.query ||
+            state.past ||
+            state.favoritesOnly
+    );
 }
 
 function render() {
@@ -428,7 +488,9 @@ function render() {
         return;
     }
     const today = todayIso();
-    const shown = competitions.filter((competition) => matchesFilters(competition, state, today));
+    // A link with the favorites filter means nothing to a visitor who is not signed in.
+    const effective = signedIn ? state : {...state, favoritesOnly: false};
+    const shown = competitions.filter((competition) => matchesFilters(competition, effective, today, favorites));
     const fragment = document.createDocumentFragment();
     let currentMonth = '';
     for (const competition of shown) {
@@ -440,11 +502,13 @@ function render() {
         fragment.appendChild(createRow(competition, today));
     }
     if (shown.length === 0) {
-        fragment.appendChild(createMessage('noMatch'));
+        const noFavorites = effective.favoritesOnly && favorites.size === 0;
+        fragment.appendChild(createMessage(noFavorites ? 'favoritesEmpty' : 'noMatch'));
     }
     els.list.textContent = '';
     els.list.appendChild(fragment);
     els.count.textContent = t(lang, 'total', {count: formatCount(lang, shown.length)});
+    updateFavCount();
 }
 
 function applyLanguage() {
@@ -482,13 +546,16 @@ function onDataLoaded(data, scope) {
     render();
 }
 
-function competitionsUrl(scope) {
-    const url = new URL(API_URL);
-    if (scope === SCOPE_ACTUAL) {
-        const from = actualRangeStart(todayIso());
-        if (from) {
-            url.searchParams.set('from', from);
-        }
+// The first day of the range for a scope (null = no lower bound). Computed once per load and used for both
+// the races and the favorites, so that around midnight the two cannot disagree by a day.
+function rangeFrom(scope) {
+    return scope === SCOPE_ACTUAL ? actualRangeStart(todayIso()) : null;
+}
+
+function withFrom(baseUrl, from) {
+    const url = new URL(baseUrl);
+    if (from) {
+        url.searchParams.set('from', from);
     }
     return url.href;
 }
@@ -499,6 +566,231 @@ function showLoading() {
     els.count.textContent = '';
 }
 
+function setSignedOut() {
+    signedIn = false;
+    favorites = new Set();
+    if (typeof siteMenu.refresh === 'function') {
+        siteMenu.refresh();
+    }
+    render();
+}
+
+function postFavorite(id, isFavorite) {
+    return fetch(FAVORITE_API_URL, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({competitionId: id, favorite: isFavorite}),
+    });
+}
+
+function showToast(key) {
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.className = 'races-toast';
+        toast.setAttribute('role', 'status');
+        document.body.appendChild(toast);
+    }
+    toast.textContent = t(lang, key);
+    toast.hidden = false;
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+        toast.hidden = true;
+    }, TOAST_MS);
+}
+
+function setFavorite(id, isFavorite) {
+    if (isFavorite) {
+        favorites.add(id);
+    } else {
+        favorites.delete(id);
+    }
+    updateStars(id);
+    if (state.favoritesOnly) {
+        render();
+    } else {
+        updateFavCount();
+    }
+}
+
+function readPendingFavorite() {
+    try {
+        return parsePendingFavorite(window.localStorage.getItem(PENDING_FAVORITE_KEY), Date.now());
+    } catch {
+        return null;
+    }
+}
+
+function writePendingFavorite(id) {
+    try {
+        if (id) {
+            window.localStorage.setItem(PENDING_FAVORITE_KEY, serializePendingFavorite(id, Date.now()));
+        }
+    } catch {
+        // Storage is blocked: the visitor just stars the race again after signing in.
+    }
+}
+
+function clearPendingFavorite() {
+    try {
+        window.localStorage.removeItem(PENDING_FAVORITE_KEY);
+    } catch {
+        // Nothing to clear.
+    }
+}
+
+// A star clicked before signing in is applied once, after the visitor came back signed in.
+function applyPendingFavorite() {
+    const id = readPendingFavorite();
+    if (!signedIn || id === null) {
+        return;
+    }
+    clearPendingFavorite();
+    postFavorite(id, true)
+        .then((response) => {
+            if (response.ok) {
+                setFavorite(id, true);
+                showToast('favoriteAdded');
+            } else if (response.status !== 404) {
+                showToast('favoriteError');
+            }
+        })
+        .catch(() => showToast('favoriteError'));
+}
+
+function loadFavorites(from, id) {
+    if (!signedIn) {
+        return;
+    }
+    fetch(withFrom(FAVORITES_API_URL, from), {credentials: 'same-origin'})
+        .then((response) => {
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+            return response.json();
+        })
+        .then((data) => {
+            if (id !== requestId) {
+                return;
+            }
+            if (Array.isArray(data.ids)) {
+                favorites = new Set(data.ids);
+                render();
+                applyPendingFavorite();
+            } else {
+                setSignedOut();
+            }
+        })
+        .catch(() => {
+            // The races stay usable without the stars; the next load tries again.
+        });
+}
+
+function closePopover() {
+    if (!popover || popover.hidden) {
+        return;
+    }
+    popover.hidden = true;
+    if (popoverAnchor && popoverAnchor.isConnected) {
+        popoverAnchor.focus();
+    }
+    popoverAnchor = null;
+}
+
+function onPopoverLoginClick() {
+    writePendingFavorite(Number(popover.dataset.id));
+    const back = window.location.pathname + window.location.search + window.location.hash;
+    window.location.href = `/account.html?return=${encodeURIComponent(back)}`;
+}
+
+function buildPopover() {
+    popover = document.createElement('div');
+    popover.className = 'fav-popover';
+    popover.setAttribute('role', 'dialog');
+    popover.hidden = true;
+    const text = document.createElement('p');
+    text.dataset.role = 'text';
+    const actions = document.createElement('div');
+    actions.className = 'fav-popover-actions';
+    const login = document.createElement('button');
+    login.type = 'button';
+    login.className = 'fav-popover-login';
+    login.dataset.role = 'login';
+    login.addEventListener('click', onPopoverLoginClick);
+    const later = document.createElement('button');
+    later.type = 'button';
+    later.dataset.role = 'later';
+    later.addEventListener('click', closePopover);
+    actions.append(login, later);
+    popover.append(text, actions);
+    document.body.appendChild(popover);
+}
+
+// Asks a signed-out visitor to log in; id (optional) is the race to star afterwards.
+function openLoginPrompt(anchor, id) {
+    if (!popover) {
+        buildPopover();
+    }
+    popover.dataset.id = id ? String(id) : '';
+    popover.setAttribute('aria-label', t(lang, 'favoriteLogin'));
+    popover.querySelector('[data-role="text"]').textContent = t(lang, 'favoriteLoginText');
+    popover.querySelector('[data-role="login"]').textContent = t(lang, 'favoriteLogin');
+    popover.querySelector('[data-role="later"]').textContent = t(lang, 'favoriteNotNow');
+    popoverAnchor = anchor;
+    popover.style.top = '';
+    popover.style.left = '';
+    popover.hidden = false;
+    if (window.matchMedia('(min-width: 860px)').matches) {
+        const rect = anchor.getBoundingClientRect();
+        const left = Math.max(8, Math.min(rect.left, window.innerWidth - popover.offsetWidth - 8));
+        popover.style.left = `${left}px`;
+        popover.style.top = `${Math.min(rect.bottom + 4, window.innerHeight - popover.offsetHeight - 8)}px`;
+    }
+    popover.querySelector('[data-role="login"]').focus();
+}
+
+function onStarClick(clickEvent) {
+    const button = clickEvent.target.closest('.race-star');
+    if (!button) {
+        return;
+    }
+    const id = Number(button.dataset.id);
+    if (!signedIn) {
+        openLoginPrompt(button, id);
+        return;
+    }
+    const isFavorite = !favorites.has(id);
+    setFavorite(id, isFavorite);
+    postFavorite(id, isFavorite)
+        .then((response) => {
+            if (response.ok) {
+                return;
+            }
+            setFavorite(id, !isFavorite);
+            if (response.status === 401) {
+                setSignedOut();
+                openLoginPrompt(button, id);
+            } else if (response.status !== 404) {
+                showToast('favoriteError');
+            }
+        })
+        .catch(() => {
+            setFavorite(id, !isFavorite);
+            showToast('favoriteError');
+        });
+}
+
+function onFavFilterChange() {
+    if (els.fav.checked && !signedIn) {
+        els.fav.checked = false;
+        openLoginPrompt(els.fav, null);
+        return;
+    }
+    state = {...state, favoritesOnly: els.fav.checked};
+    updateHash();
+    render();
+}
+
 function loadCompetitions(scope) {
     requestId += 1;
     const id = requestId;
@@ -506,7 +798,9 @@ function loadCompetitions(scope) {
     loadedScope = null;
     pendingScope = scope;
     showLoading();
-    fetch(competitionsUrl(scope))
+    const from = rangeFrom(scope);
+    loadFavorites(from, id);
+    fetch(withFrom(API_URL, from))
         .then((response) => {
             if (!response.ok) {
                 throw new Error(`HTTP ${response.status}`);
@@ -551,7 +845,7 @@ function onFiltersChanged() {
 }
 
 function onResetClick() {
-    state = {...state, countries: [], types: [], distance: '', query: '', past: false};
+    state = {...state, countries: [], types: [], distance: '', query: '', past: false, favoritesOnly: false};
     writeControls();
     updateHash();
     render();
@@ -612,6 +906,15 @@ function onCountryMenuChange(changeEvent) {
 }
 
 function onDocumentClick(clickEvent) {
+    if (
+        popover &&
+        !popover.hidden &&
+        !popover.contains(clickEvent.target) &&
+        !clickEvent.target.closest('.race-star') &&
+        !els.fav.contains(clickEvent.target)
+    ) {
+        closePopover();
+    }
     if (!els.countryMenu.hidden && !els.country.contains(clickEvent.target)) {
         setCountryMenuOpen(false);
     }
@@ -624,6 +927,7 @@ function onDocumentKeydown(keyEvent) {
     if (keyEvent.key !== 'Escape') {
         return;
     }
+    closePopover();
     if (!els.countryMenu.hidden) {
         setCountryMenuOpen(false);
         els.countryToggle.focus();
@@ -672,6 +976,8 @@ function start() {
     document.addEventListener('click', onDocumentClick);
     document.addEventListener('keydown', onDocumentKeydown);
     els.search.addEventListener('input', onFiltersChanged);
+    els.fav.addEventListener('change', onFavFilterChange);
+    els.list.addEventListener('click', onStarClick);
     els.reset.addEventListener('click', onResetClick);
     window.addEventListener(siteMenu.LANG_EVENT, onSiteLangChange);
     window.addEventListener('hashchange', onHashChange);
