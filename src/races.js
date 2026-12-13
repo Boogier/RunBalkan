@@ -688,6 +688,37 @@ function applyPendingFavorite() {
         .catch(() => showToast('favoriteError'));
 }
 
+// The list is cached by the browser for an hour, the favorites are not. After the loader merges a duplicate the
+// favorites already name the new master, which a cached list does not have yet: fetch the list once, bypassing
+// the cache (this also refreshes the cached copy).
+let staleReloadRequestId = 0;
+
+function reloadIfListIsStale(from, id) {
+    if (!loaded || id !== requestId || staleReloadRequestId === id) {
+        return;
+    }
+    const known = new Set(competitions.map((competition) => competition.id));
+    if (![...favorites].some((favoriteId) => !known.has(favoriteId))) {
+        return;
+    }
+    staleReloadRequestId = id;
+    fetch(withFrom(API_URL, from), {cache: 'reload'})
+        .then((response) => {
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+            return response.json();
+        })
+        .then((data) => {
+            if (id === requestId) {
+                onDataLoaded(data, loadedScope);
+            }
+        })
+        .catch(() => {
+            // Keep the cached list; the stars of unknown competitions simply stay hidden.
+        });
+}
+
 function loadFavorites(from, id) {
     if (!signedIn) {
         return;
@@ -708,6 +739,7 @@ function loadFavorites(from, id) {
                 calendarFeed = typeof data.calendarFeed === 'boolean' ? data.calendarFeed : null;
                 render();
                 applyPendingFavorite();
+                reloadIfListIsStale(from, id);
             } else {
                 setSignedOut();
             }
@@ -842,6 +874,7 @@ function loadCompetitions(scope) {
             // A newer request has been started since: its answer is the one to show.
             if (id === requestId) {
                 onDataLoaded(data, scope);
+                reloadIfListIsStale(from, id);
             }
         })
         .catch(() => {
