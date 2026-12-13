@@ -248,6 +248,10 @@ module.exports = {
                 target: 'http://localhost:8092', // IIS Express serving public/ (races API)
                 changeOrigin: true,
             },
+            '/calendar.ashx': {
+                target: 'http://localhost:8092', // IIS Express serving public/ (calendar feed)
+                changeOrigin: true,
+            },
             '/auth-api.ashx': {
                 target: 'http://localhost:8092', // IIS Express serving public/ (auth API)
                 changeOrigin: true,

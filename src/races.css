@@ -43,6 +43,63 @@
     color: #e0a000;
 }
 
+.races-calendar {
+    margin: 12px 0 0;
+}
+
+/* Draws the eye once when the line appears: it slides in, then its background pulses once.
+   The pulse starts from script (is-pulsing) once the page has stopped being busy: a pulse started by the
+   appearance itself can run out while a big list is still being built. */
+.races-calendar:not([hidden]) {
+    animation: races-calendar-in 0.4s ease-out;
+}
+
+.races-calendar a {
+    margin-left: -6px;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.races-calendar.is-pulsing a {
+    animation: races-calendar-pulse 1.4s ease-in-out 1;
+}
+
+@keyframes races-calendar-in {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes races-calendar-pulse {
+    0%,
+    100% {
+        background-color: transparent;
+    }
+
+    50% {
+        background-color: #ffe066;
+    }
+}
+
+/* No motion for visitors who turned animations off (also the case on many remote desktops and VMs):
+   the link just keeps the highlight instead of pulsing. */
+@media (prefers-reduced-motion: reduce) {
+    .races-calendar a {
+        background-color: #ffe066;
+    }
+
+    .races-calendar:not([hidden]),
+    .races-calendar.is-pulsing a {
+        animation: none;
+    }
+}
+
 .fav-popover {
     position: fixed;
     z-index: 20;
@@ -194,6 +251,11 @@
     color: #4a8c4d;
     font-weight: bold;
     font-size: 0.95em;
+}
+
+/* The same gap above and below the line: the first month header normally has 24px above it. */
+.races-calendar:not([hidden]) + .races-list > .races-month:first-child {
+    margin-top: 12px;
 }
 
 .race {

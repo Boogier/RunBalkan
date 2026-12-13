@@ -1,7 +1,7 @@
 // Pure logic of the account page (no DOM): input checks, the link token, the return path, which request to
 // start with, error keys and the i18n dictionary.
 
-import {fillPlaceholders} from './pageLogic';
+import {LOCALES, fillPlaceholders} from './pageLogic';
 
 const MAX_EMAIL_LENGTH = 254;
 const MAX_RETURN_LENGTH = 2000;
@@ -80,6 +80,31 @@ function afterConfirm(answer) {
     return isLocalPath(returnTo) ? {type: 'redirect', url: returnTo} : {type: 'cabinet'};
 }
 
+// The address of the calendar feed (public/calendar.ashx): <site>/calendar.ashx/<43-character token>.ics
+const FEED_URL_PATTERN = /^https?:\/\/[^\s/]+\/calendar\.ashx\/[A-Za-z0-9_-]{43}\.ics$/u;
+
+// The feed address of the server's answer, or null when it does not look like one (it goes into links).
+function safeFeedUrl(url) {
+    return typeof url === 'string' && FEED_URL_PATTERN.test(url) ? url : null;
+}
+
+// The same address for calendar apps that subscribe through the webcal scheme.
+function webcalUrl(url) {
+    return String(url).replace(/^https?:\/\//u, 'webcal://');
+}
+
+function googleCalendarUrl(url) {
+    return `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcalUrl(url))}`;
+}
+
+function formatFeedDate(iso, lang) {
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) {
+        return '';
+    }
+    return date.toLocaleDateString(LOCALES[lang] || LOCALES.en, {day: 'numeric', month: 'short', year: 'numeric'});
+}
+
 const STRINGS = {
     pageTitle: {
         en: 'Run-Balkan: Account',
@@ -132,6 +157,65 @@ const STRINGS = {
         sr: 'Nešto je pošlo naopako. Pokušajte kasnije.',
         ru: 'Что-то пошло не так. Попробуйте позже.',
     },
+    feedTitle: {
+        en: 'Calendar of favorite races',
+        sr: 'Kalendar omiljenih trka',
+        ru: 'Календарь избранных соревнований',
+    },
+    feedIntro: {
+        en:
+            'Subscribe in Google, Apple or Outlook Calendar to see your favorite races and their registration ' +
+            'deadlines there. The calendar updates itself.',
+        sr:
+            'Pretplatite se u Google, Apple ili Outlook kalendaru da biste u njemu videli omiljene trke i rokove ' +
+            'za prijavu. Kalendar se sam ažurira.',
+        ru:
+            'Подпишитесь в Google, Apple или Outlook Календаре, чтобы видеть там избранные соревнования и сроки ' +
+            'регистрации. Календарь обновляется сам.',
+    },
+    feedCreate: {en: 'Create link', sr: 'Napravi vezu', ru: 'Создать ссылку'},
+    feedUrlLabel: {en: 'Calendar link', sr: 'Veza kalendara', ru: 'Ссылка на календарь'},
+    feedCopy: {en: 'Copy', sr: 'Kopiraj', ru: 'Копировать'},
+    feedCopied: {en: 'Copied', sr: 'Kopirano', ru: 'Скопировано'},
+    feedGoogle: {en: 'Add to Google Calendar', sr: 'Dodaj u Google kalendar', ru: 'Добавить в Google Календарь'},
+    feedOpen: {en: 'Open in calendar app', sr: 'Otvori u aplikaciji kalendara', ru: 'Открыть в приложении календаря'},
+    feedInfo: {
+        en: 'Connected {created}; last calendar request: {fetched}',
+        sr: 'Povezano {created}; poslednji zahtev kalendara: {fetched}',
+        ru: 'Подключено {created}; последний запрос календаря: {fetched}',
+    },
+    feedInfoNever: {
+        en: 'Connected {created}; no calendar has requested the link yet',
+        sr: 'Povezano {created}; nijedan kalendar još nije tražio vezu',
+        ru: 'Подключено {created}; календарь ещё не запрашивал ссылку',
+    },
+    feedRenew: {en: 'Create a new link', sr: 'Napravi novu vezu', ru: 'Создать новую ссылку'},
+    feedRenewConfirm: {
+        en: 'Calendars subscribed with the old link will stop updating. Create a new link?',
+        sr: 'Kalendari pretplaćeni starom vezom prestaće da se ažuriraju. Napraviti novu vezu?',
+        ru: 'Календари, подписанные по старой ссылке, перестанут обновляться. Создать новую ссылку?',
+    },
+    feedDelete: {en: 'Turn off', sr: 'Isključi', ru: 'Отключить'},
+    feedDeleteConfirm: {
+        en: 'The link will stop working and calendars will stop updating. Turn the calendar off?',
+        sr: 'Veza će prestati da radi i kalendari će prestati da se ažuriraju. Isključiti kalendar?',
+        ru: 'Ссылка перестанет работать, а календари перестанут обновляться. Отключить календарь?',
+    },
+    feedHintSecret: {
+        en: 'Do not publish this link: anyone who has it can see your favorites.',
+        sr: 'Ne objavljujte ovu vezu: ko je ima, može da vidi vaše omiljene trke.',
+        ru: 'Не публикуйте эту ссылку: любой, у кого она есть, видит ваше избранное.',
+    },
+    feedHintGoogle: {
+        en: 'Google Calendar refreshes subscriptions only every few hours.',
+        sr: 'Google kalendar osvežava pretplate tek na nekoliko sati.',
+        ru: 'Google Календарь обновляет подписки раз в несколько часов.',
+    },
+    feedHintLogout: {
+        en: 'Logging out does not turn the calendar off.',
+        sr: 'Odjava ne isključuje kalendar.',
+        ru: 'Выход из аккаунта календарь не отключает.',
+    },
     errLink: {
         en: 'The link is not valid or has expired. Request a new one.',
         sr: 'Veza nije ispravna ili je istekla. Zatražite novu.',
@@ -147,9 +231,21 @@ function t(lang, key, params) {
     return fillPlaceholders(entry[lang] || entry.en || key, params);
 }
 
+// The line under the feed address: when it was connected and when a calendar app last requested it.
+function feedInfoText(lang, feed) {
+    const created = formatFeedDate(feed.createdAt, lang);
+    const fetched = feed.lastFetchedAt ? formatFeedDate(feed.lastFetchedAt, lang) : '';
+    return fetched ? t(lang, 'feedInfo', {created, fetched}) : t(lang, 'feedInfoNever', {created});
+}
+
 export {
     afterConfirm,
     confirmErrorKey,
+    feedInfoText,
+    formatFeedDate,
+    googleCalendarUrl,
+    safeFeedUrl,
+    webcalUrl,
     initialAction,
     isLocalPath,
     isValidEmail,

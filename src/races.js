@@ -19,6 +19,7 @@ import {
     safeHref,
     serializeHash,
     serializePendingFavorite,
+    showCalendarPrompt,
     t,
 } from './racesLogic';
 
@@ -28,6 +29,7 @@ const FAVORITES_API_URL = new URL('/auth-api.ashx/favorites', window.location.or
 const FAVORITE_API_URL = new URL('/auth-api.ashx/favorite', window.location.origin).href;
 const PENDING_FAVORITE_KEY = 'rbPendingFavorite';
 const TOAST_MS = 3000;
+const PULSE_DELAY_MS = 300;
 const TIME_ZONE = 'Europe/Belgrade';
 const LINK_ORDER = ['website', 'facebook', 'instagram', 'email'];
 
@@ -67,6 +69,7 @@ const els = {
     past: document.getElementById('filter-past'),
     fav: document.getElementById('filter-fav'),
     favCount: document.getElementById('fav-count'),
+    calendar: document.getElementById('races-calendar'),
     reset: document.getElementById('filter-reset'),
     count: document.getElementById('races-count'),
     list: document.getElementById('races-list'),
@@ -85,6 +88,7 @@ let lang = 'en';
 // Signed in is judged by the readable marker cookie of the sign-in (auth-api.ashx); the server decides for real.
 let signedIn = /(?:^|;\s*)rbAuth=1(?:;|$)/u.test(document.cookie);
 let favorites = new Set(); // ids of the starred competitions of the signed-in visitor
+let calendarFeed = null; // does the visitor have a calendar feed (true/false); null = unknown
 let popover = null;
 let popoverAnchor = null;
 let toast = null;
@@ -482,6 +486,25 @@ function hasActiveFilters() {
     );
 }
 
+// Makes the calendar line pulse. It waits for the next frame and a short pause, so the pulse does not run out
+// while the browser is still busy building the list (right after a page load).
+function pulseCalendarPrompt() {
+    els.calendar.classList.remove('is-pulsing');
+    window.requestAnimationFrame(() => {
+        window.setTimeout(() => {
+            if (!els.calendar.hidden) {
+                els.calendar.classList.add('is-pulsing');
+            }
+        }, PULSE_DELAY_MS);
+    });
+}
+
+function onCalendarAnimationEnd(e) {
+    if (e.animationName === 'races-calendar-pulse') {
+        els.calendar.classList.remove('is-pulsing');
+    }
+}
+
 function render() {
     els.reset.disabled = !hasActiveFilters();
     if (!loaded) {
@@ -509,6 +532,12 @@ function render() {
     els.list.appendChild(fragment);
     els.count.textContent = t(lang, 'total', {count: formatCount(lang, shown.length)});
     updateFavCount();
+    const showPrompt = showCalendarPrompt({favoritesOnly: state.favoritesOnly, signedIn, calendarFeed});
+    const appears = showPrompt && els.calendar.hidden;
+    els.calendar.hidden = !showPrompt;
+    if (appears) {
+        pulseCalendarPrompt();
+    }
 }
 
 function applyLanguage() {
@@ -569,6 +598,7 @@ function showLoading() {
 function setSignedOut() {
     signedIn = false;
     favorites = new Set();
+    calendarFeed = null;
     if (typeof siteMenu.refresh === 'function') {
         siteMenu.refresh();
     }
@@ -675,6 +705,7 @@ function loadFavorites(from, id) {
             }
             if (Array.isArray(data.ids)) {
                 favorites = new Set(data.ids);
+                calendarFeed = typeof data.calendarFeed === 'boolean' ? data.calendarFeed : null;
                 render();
                 applyPendingFavorite();
             } else {
@@ -969,6 +1000,7 @@ function start() {
     for (const control of [els.distance, els.past]) {
         control.addEventListener('change', onFiltersChanged);
     }
+    els.calendar.addEventListener('animationend', onCalendarAnimationEnd);
     els.countryToggle.addEventListener('click', onCountryToggleClick);
     els.countryMenu.addEventListener('change', onCountryMenuChange);
     els.typeToggle.addEventListener('click', onTypeToggleClick);

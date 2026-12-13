@@ -14,6 +14,7 @@ import {
     safeHref,
     serializeHash,
     serializePendingFavorite,
+    showCalendarPrompt,
 } from '~/racesLogic';
 
 const TODAY = '2026-11-15';
@@ -343,4 +344,13 @@ test('malformed pending favorite is ignored', () => {
     for (const raw of [null, '', 'x', '{}', '{"id":"7","at":1}', '{"id":0,"at":1}', '{"id":1.5,"at":1}', '{"id":1}']) {
         assert.isNull(parsePendingFavorite(raw, 1));
     }
+});
+
+suite('races - calendar prompt');
+test('calendar prompt only for a signed-in visitor without a feed, with the favorites filter on', () => {
+    assert.isTrue(showCalendarPrompt({favoritesOnly: true, signedIn: true, calendarFeed: false}));
+    assert.isFalse(showCalendarPrompt({favoritesOnly: true, signedIn: true, calendarFeed: true}));
+    assert.isFalse(showCalendarPrompt({favoritesOnly: true, signedIn: true, calendarFeed: null}));
+    assert.isFalse(showCalendarPrompt({favoritesOnly: false, signedIn: true, calendarFeed: false}));
+    assert.isFalse(showCalendarPrompt({favoritesOnly: true, signedIn: false, calendarFeed: false}));
 });

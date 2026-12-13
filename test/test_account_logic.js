@@ -1,6 +1,9 @@
 import {
     afterConfirm,
     confirmErrorKey,
+    feedInfoText,
+    formatFeedDate,
+    googleCalendarUrl,
     initialAction,
     isLocalPath,
     isValidEmail,
@@ -8,7 +11,9 @@ import {
     loginRequestBody,
     parseHashToken,
     parseReturnParam,
+    safeFeedUrl,
     t,
+    webcalUrl,
 } from '~/accountLogic';
 
 const TOKEN = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQ';
@@ -145,4 +150,78 @@ test('every text exists in all languages and fills placeholders', () => {
     }
     assert.include(t('ru', 'sentText', {email: 'a@b.co'}), 'a@b.co');
     assert.equal(t('en', 'nope'), 'nope');
+});
+
+suite('account - calendar feed');
+
+const FEED_URL = `https://run-balkan.com/calendar.ashx/${TOKEN}.ics`;
+
+test('safeFeedUrl accepts only the address of a feed', () => {
+    assert.equal(safeFeedUrl(FEED_URL), FEED_URL);
+    assert.equal(
+        safeFeedUrl(`http://localhost:8080/calendar.ashx/${TOKEN}.ics`),
+        `http://localhost:8080/calendar.ashx/${TOKEN}.ics`
+    );
+    for (const bad of [
+        null,
+        undefined,
+        '',
+        42,
+        `javascript:alert(1)//calendar.ashx/${TOKEN}.ics`,
+        `https://run-balkan.com/calendar.ashx/short.ics`,
+        `https://run-balkan.com/calendar.ashx/${TOKEN}.ics?x=1`,
+        `https://run-balkan.com/other/${TOKEN}.ics`,
+        `https://run-balkan.com/calendar.ashx/${TOKEN}.ics extra`,
+    ]) {
+        assert.isNull(safeFeedUrl(bad), String(bad));
+    }
+});
+
+test('webcal and Google links', () => {
+    assert.equal(webcalUrl(FEED_URL), `webcal://run-balkan.com/calendar.ashx/${TOKEN}.ics`);
+    assert.equal(webcalUrl('http://localhost:8080/calendar.ashx/x.ics'), 'webcal://localhost:8080/calendar.ashx/x.ics');
+    assert.equal(
+        googleCalendarUrl(FEED_URL),
+        `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(
+            `webcal://run-balkan.com/calendar.ashx/${TOKEN}.ics`
+        )}`
+    );
+});
+
+test('formatFeedDate formats an ISO date-time and survives garbage', () => {
+    assert.include(formatFeedDate('2026-12-13T15:52:16Z', 'en'), '2026');
+    assert.equal(formatFeedDate('not a date', 'en'), '');
+    assert.equal(formatFeedDate(undefined, 'ru'), '');
+});
+
+test('feedInfoText tells when the calendar last asked, or that it did not yet', () => {
+    const withFetch = feedInfoText('en', {createdAt: '2026-12-01T10:00:00Z', lastFetchedAt: '2026-12-13T08:00:00Z'});
+    assert.include(withFetch, 'last calendar request');
+    const never = feedInfoText('en', {createdAt: '2026-12-01T10:00:00Z', lastFetchedAt: null});
+    assert.include(never, 'no calendar has requested');
+    assert.include(feedInfoText('ru', {createdAt: '2026-12-01T10:00:00Z', lastFetchedAt: null}), 'не запрашивал');
+});
+
+test('every calendar text exists in all languages', () => {
+    for (const key of [
+        'feedTitle',
+        'feedIntro',
+        'feedCreate',
+        'feedCopy',
+        'feedCopied',
+        'feedGoogle',
+        'feedOpen',
+        'feedRenew',
+        'feedRenewConfirm',
+        'feedDelete',
+        'feedDeleteConfirm',
+        'feedHintSecret',
+        'feedHintGoogle',
+        'feedHintLogout',
+        'feedUrlLabel',
+    ]) {
+        for (const lang of ['en', 'sr', 'ru']) {
+            assert.notEqual(t(lang, key), key, `${lang}/${key}`);
+        }
+    }
 });

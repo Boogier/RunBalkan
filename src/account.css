@@ -18,7 +18,8 @@
 
 .account-form input,
 .account-form button,
-.account-cabinet button {
+.account-cabinet button,
+.account-cabinet input {
     font: inherit;
     padding: 6px 10px;
 }
@@ -34,6 +35,62 @@
 
 .account-error {
     color: #b00020;
+}
+
+.account-feed {
+    margin-top: 32px;
+}
+
+.feed-url-row {
+    display: flex;
+    gap: 8px;
+}
+
+.feed-url-row input {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.feed-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.feed-link {
+    display: inline-block;
+    box-sizing: border-box;
+    padding: 6px 10px;
+    border: 1px solid #767676;
+    border-radius: 3px;
+    background: #efefef;
+    color: #000;
+    font: inherit;
+    text-decoration: none;
+    cursor: default;
+}
+
+.feed-link:hover {
+    background: #e5e5e5;
+    border-color: #4f4f4f;
+}
+
+.feed-link:active {
+    background: #d8d8d8;
+}
+
+.feed-info {
+    color: #777;
+    font-size: 0.9em;
+}
+
+.feed-hints {
+    color: #777;
+    font-size: 0.9em;
+}
+
+.account-feed [hidden] {
+    display: none;
 }
 
 .account-link {

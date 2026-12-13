@@ -21,8 +21,11 @@ using System.Web.Script.Serialization;
 //   POST logout                         ends the session
 //   GET favorites[?from=yyyy-MM-dd]     ids of the starred competitions of the visitor
 //   POST favorite {competitionId, favorite}  stars or unstars a competition
+//   GET feed                            the calendar feed (ICS) of the visitor: {url, createdAt, lastFetchedAt}
+//   POST feed {action: create|delete}   creates the feed (or replaces its token) / turns it off
 // The host has no URL Rewrite, hence PathInfo. Data: schema auth of the Trcara database (Trcara/db/006_Auth.sql).
-// Only SHA-256 hashes of the tokens are stored. The session cookie rbSession is HttpOnly; rbAuth=1 is a readable
+// Only SHA-256 hashes of the tokens are stored (the one exception is the calendar feed token, kept as is on
+// purpose, see Trcara db/008_CalendarFeed.sql). The session cookie rbSession is HttpOnly; rbAuth=1 is a readable
 // marker for the menu (it grants nothing). Like the other handlers it avoids Request.Form / QueryString / Cookies,
 // so ASP.NET request validation cannot throw.
 public class AuthApi : IHttpHandler
@@ -84,7 +87,12 @@ public class AuthApi : IHttpHandler
             {
                 GetFavorites(context);
             }
-            else if (request.HttpMethod == "POST" && (endpoint == "login" || endpoint == "confirm" || endpoint == "logout" || endpoint == "favorite"))
+            else if (request.HttpMethod == "GET" && endpoint == "feed")
+            {
+                GetFeed(context);
+            }
+            else if (request.HttpMethod == "POST" && (endpoint == "login" || endpoint == "confirm" || endpoint == "logout"
+                || endpoint == "favorite" || endpoint == "feed"))
             {
                 HandlePost(context, endpoint);
             }
@@ -155,6 +163,9 @@ public class AuthApi : IHttpHandler
                 break;
             case "favorite":
                 SetFavorite(context, body);
+                break;
+            case "feed":
+                PostFeed(context, body);
                 break;
             default:
                 Logout(context);
@@ -337,6 +348,7 @@ public class AuthApi : IHttpHandler
         Dictionary<string, string> cookies = ParseCookies(context.Request.Headers["Cookie"]);
         string sessionToken;
         bool hasSession = false;
+        bool hasCalendarFeed = false;
         List<int> ids = new List<int>();
         if (cookies.TryGetValue(SessionCookie, out sessionToken) && TokenPattern.IsMatch(sessionToken))
         {
@@ -348,6 +360,8 @@ public class AuthApi : IHttpHandler
                 command.Parameters.Add("@From", SqlDbType.Date).Value = hasFrom ? (object)fromDate : DBNull.Value;
                 SqlParameter hasSessionParameter = command.Parameters.Add("@HasSession", SqlDbType.Bit);
                 hasSessionParameter.Direction = ParameterDirection.Output;
+                SqlParameter hasFeedParameter = command.Parameters.Add("@HasCalendarFeed", SqlDbType.Bit);
+                hasFeedParameter.Direction = ParameterDirection.Output;
                 using (SqlDataReader reader = command.ExecuteReader())
                 {
                     while (reader.Read())
@@ -357,6 +371,7 @@ public class AuthApi : IHttpHandler
                 }
                 // Output parameters are filled only after the reader is closed.
                 hasSession = hasSessionParameter.Value != DBNull.Value && (bool)hasSessionParameter.Value;
+                hasCalendarFeed = hasFeedParameter.Value != DBNull.Value && (bool)hasFeedParameter.Value;
             }
         }
 
@@ -364,6 +379,7 @@ public class AuthApi : IHttpHandler
         if (hasSession)
         {
             result["ids"] = ids;
+            result["calendarFeed"] = hasCalendarFeed;
         }
         else
         {
@@ -425,6 +441,135 @@ public class AuthApi : IHttpHandler
         Dictionary<string, object> ok = new Dictionary<string, object>();
         ok["ok"] = true;
         WriteJson(context, 200, ok);
+    }
+
+    // GET feed: the calendar feed (ICS) of the visitor as {url, createdAt, lastFetchedAt}, {url: null} when there
+    // is none, {user: null} without a live session. The address contains the secret token of the feed
+    // (public/calendar.ashx), so the answer is never cached (set for the whole handler).
+    private void GetFeed(HttpContext context)
+    {
+        Dictionary<string, string> cookies = ParseCookies(context.Request.Headers["Cookie"]);
+        string sessionToken;
+        bool hasSession = false;
+        string feedToken = null;
+        object createdAt = null;
+        object lastFetchedAt = null;
+        Settings settings = null;
+        if (cookies.TryGetValue(SessionCookie, out sessionToken) && TokenPattern.IsMatch(sessionToken))
+        {
+            settings = LoadSettings(context);
+            using (SqlConnection connection = OpenConnection(settings))
+            using (SqlCommand command = CreateProcedure(connection, "dbo.sp_GetCalendarFeedInfo"))
+            {
+                command.Parameters.Add("@SessionHash", SqlDbType.Binary, 32).Value = HashToken(sessionToken);
+                SqlParameter hasSessionParameter = command.Parameters.Add("@HasSession", SqlDbType.Bit);
+                hasSessionParameter.Direction = ParameterDirection.Output;
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        feedToken = (string)reader["Token"];
+                        createdAt = FormatUtc(reader["CreatedAt"]);
+                        lastFetchedAt = FormatUtc(reader["LastFetchedAt"]);
+                    }
+                }
+                // Output parameters are filled only after the reader is closed.
+                hasSession = hasSessionParameter.Value != DBNull.Value && (bool)hasSessionParameter.Value;
+            }
+        }
+
+        Dictionary<string, object> result = new Dictionary<string, object>();
+        if (!hasSession)
+        {
+            if (cookies.ContainsKey(SessionCookie) || cookies.ContainsKey(MarkerCookie))
+            {
+                ClearSessionCookies(context);
+            }
+            result["user"] = null;
+        }
+        else if (feedToken == null)
+        {
+            result["url"] = null;
+        }
+        else
+        {
+            result["url"] = FeedUrl(context, settings, feedToken);
+            result["createdAt"] = createdAt;
+            result["lastFetchedAt"] = lastFetchedAt;
+        }
+        WriteJson(context, 200, result);
+    }
+
+    // POST feed {action: "create" | "delete"}: "create" makes the feed or replaces its token (the old address stops
+    // working at once) and answers {url}; "delete" turns it off and answers {ok: true}. 401 without a live session.
+    private void PostFeed(HttpContext context, Dictionary<string, object> body)
+    {
+        string action = GetString(body, "action");
+        if (action != "create" && action != "delete")
+        {
+            WriteError(context, 400, "Expected {action: \"create\" or \"delete\"}.");
+            return;
+        }
+
+        Dictionary<string, string> cookies = ParseCookies(context.Request.Headers["Cookie"]);
+        string sessionToken;
+        int outcome = 1;
+        string newToken = null;
+        Settings settings = null;
+        if (cookies.TryGetValue(SessionCookie, out sessionToken) && TokenPattern.IsMatch(sessionToken))
+        {
+            settings = LoadSettings(context);
+            using (SqlConnection connection = OpenConnection(settings))
+            using (SqlCommand command = CreateProcedure(connection, action == "create" ? "dbo.sp_CreateCalendarFeed" : "dbo.sp_DeleteCalendarFeed"))
+            {
+                command.Parameters.Add("@SessionHash", SqlDbType.Binary, 32).Value = HashToken(sessionToken);
+                if (action == "create")
+                {
+                    newToken = NewToken();
+                    command.Parameters.Add("@Token", SqlDbType.VarChar, 43).Value = newToken;
+                }
+                SqlParameter resultParameter = command.Parameters.Add("@Result", SqlDbType.Int);
+                resultParameter.Direction = ParameterDirection.Output;
+                command.ExecuteNonQuery();
+                outcome = (int)resultParameter.Value;
+            }
+        }
+
+        if (outcome != 0)
+        {
+            if (cookies.ContainsKey(SessionCookie) || cookies.ContainsKey(MarkerCookie))
+            {
+                ClearSessionCookies(context);
+            }
+            WriteError(context, 401, "Not signed in.");
+            return;
+        }
+
+        Dictionary<string, object> result = new Dictionary<string, object>();
+        if (action == "create")
+        {
+            result["url"] = FeedUrl(context, settings, newToken);
+        }
+        else
+        {
+            result["ok"] = true;
+        }
+        WriteJson(context, 200, result);
+    }
+
+    private static string FeedUrl(HttpContext context, Settings settings, string feedToken)
+    {
+        string siteUrl = string.IsNullOrEmpty(settings.SiteUrl)
+            ? context.Request.Url.GetLeftPart(UriPartial.Authority)
+            : settings.SiteUrl;
+        return siteUrl.TrimEnd('/') + "/calendar.ashx/" + feedToken + ".ics";
+    }
+
+    private static string FormatUtc(object value)
+    {
+        return value == DBNull.Value
+            ? null
+            : DateTime.SpecifyKind((DateTime)value, DateTimeKind.Utc).ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture);
     }
 
     private void Logout(HttpContext context)
@@ -647,21 +792,55 @@ public class AuthApi : IHttpHandler
 
     // ---- cookies ----
 
+    // The cookies are set for the registrable host without "www." (Domain=run-balkan.com), so that a sign-in on
+    // www.run-balkan.com also holds on run-balkan.com and back. A cookie without Domain is host-only: the first
+    // version set them so, and those old cookies are expired here whenever the domain cookies are written.
     private static void SetSessionCookies(HttpContext context, string sessionToken)
     {
-        SetCookie(context, SessionCookie, sessionToken, CookieMaxAgeSeconds, true);
-        SetCookie(context, MarkerCookie, "1", CookieMaxAgeSeconds, false);
+        string domain = CookieDomain(context);
+        if (domain != null)
+        {
+            SetCookie(context, SessionCookie, "", 0, true, null);
+            SetCookie(context, MarkerCookie, "", 0, false, null);
+        }
+        SetCookie(context, SessionCookie, sessionToken, CookieMaxAgeSeconds, true, domain);
+        SetCookie(context, MarkerCookie, "1", CookieMaxAgeSeconds, false, domain);
     }
 
     private static void ClearSessionCookies(HttpContext context)
     {
-        SetCookie(context, SessionCookie, "", 0, true);
-        SetCookie(context, MarkerCookie, "", 0, false);
+        string domain = CookieDomain(context);
+        if (domain != null)
+        {
+            SetCookie(context, SessionCookie, "", 0, true, domain);
+            SetCookie(context, MarkerCookie, "", 0, false, domain);
+        }
+        SetCookie(context, SessionCookie, "", 0, true, null);
+        SetCookie(context, MarkerCookie, "", 0, false, null);
     }
 
-    private static void SetCookie(HttpContext context, string name, string value, int maxAgeSeconds, bool httpOnly)
+    // The request host without a leading "www.", or null for localhost, an IP address or a single-label host
+    // (a host-only cookie then).
+    private static string CookieDomain(HttpContext context)
+    {
+        string host = (context.Request.Url.Host ?? "").Trim().TrimEnd('.').ToLowerInvariant();
+        IPAddress ignored;
+        if (host.IndexOf('.') < 0 || IPAddress.TryParse(host, out ignored) || host.StartsWith("["))
+        {
+            return null;
+        }
+        if (host.StartsWith("www.") && host.IndexOf('.', 4) > 0)
+        {
+            host = host.Substring(4);
+        }
+        return host;
+    }
+
+    private static void SetCookie(HttpContext context, string name, string value, int maxAgeSeconds, bool httpOnly,
+        string domain)
     {
         string text = name + "=" + value + "; Max-Age=" + maxAgeSeconds.ToString(CultureInfo.InvariantCulture)
+            + (domain != null ? "; Domain=" + domain : "")
             + "; Path=/" + (httpOnly ? "; HttpOnly" : "") + "; SameSite=Lax";
         if (context.Request.IsSecureConnection)
         {

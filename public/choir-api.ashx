@@ -627,15 +627,46 @@ public class ChoirApi : IHttpHandler
         return null;
     }
 
+    // The cookies are set for the request host without "www." (Domain=run-balkan.com), so that they hold on both
+    // www.run-balkan.com and run-balkan.com. A cookie without Domain is host-only: the first version set them so,
+    // and the old cookie of the same name is expired with every write, so that the browser does not send both.
     private static void SetCookie(HttpContext context, string name, string value, int maxAgeSeconds)
     {
+        string domain = CookieDomain(context);
+        if (domain != null)
+        {
+            AppendCookie(context, name, "", 0, null);
+        }
+        AppendCookie(context, name, value, maxAgeSeconds, domain);
+    }
+
+    private static void AppendCookie(HttpContext context, string name, string value, int maxAgeSeconds, string domain)
+    {
         string text = name + "=" + value + "; Max-Age=" + maxAgeSeconds.ToString(CultureInfo.InvariantCulture)
+            + (domain != null ? "; Domain=" + domain : "")
             + "; Path=/; HttpOnly; SameSite=Lax";
         if (context.Request.IsSecureConnection)
         {
             text += "; Secure";
         }
         context.Response.AppendHeader("Set-Cookie", text);
+    }
+
+    // The request host without a leading "www.", or null for localhost, an IP address or a single-label host
+    // (a host-only cookie then, as on the dev server).
+    private static string CookieDomain(HttpContext context)
+    {
+        string host = (context.Request.Url.Host ?? "").Trim().TrimEnd('.').ToLowerInvariant();
+        System.Net.IPAddress ignored;
+        if (host.IndexOf('.') < 0 || System.Net.IPAddress.TryParse(host, out ignored) || host.StartsWith("["))
+        {
+            return null;
+        }
+        if (host.StartsWith("www.") && host.IndexOf('.', 4) > 0)
+        {
+            host = host.Substring(4);
+        }
+        return host;
     }
 
     private static void RememberMember(HttpContext context, int memberId)

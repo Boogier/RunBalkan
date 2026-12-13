@@ -36,6 +36,34 @@
     <section id="account-cabinet" class="account-cabinet" hidden>
         <p><span data-i18n="signedIn">You are signed in as</span> <strong id="account-cabinet-email"></strong></p>
         <button id="account-logout" type="button" data-i18n="logout">Log out</button>
+
+        <section id="account-feed" class="account-feed">
+            <h2 id="calendar" data-i18n="feedTitle">Calendar of favorite races</h2>
+            <p data-i18n="feedIntro"></p>
+            <div id="feed-off" hidden>
+                <button id="feed-create" type="button" data-i18n="feedCreate">Create link</button>
+            </div>
+            <div id="feed-on" hidden>
+                <div class="feed-url-row">
+                    <input id="feed-url" type="text" readonly spellcheck="false" autocomplete="off">
+                    <button id="feed-copy" type="button" data-i18n="feedCopy">Copy</button>
+                </div>
+                <p class="feed-actions">
+                    <a id="feed-google" class="feed-link" target="_blank" rel="noopener noreferrer" data-i18n="feedGoogle">Add to Google Calendar</a>
+                    <a id="feed-open" class="feed-link" data-i18n="feedOpen">Open in calendar app</a>
+                </p>
+                <p id="feed-info" class="feed-info"></p>
+                <p class="feed-actions">
+                    <button id="feed-renew" type="button" data-i18n="feedRenew">Create a new link</button>
+                    <button id="feed-delete" type="button" data-i18n="feedDelete">Turn off</button>
+                </p>
+                <ul class="feed-hints">
+                    <li data-i18n="feedHintSecret"></li>
+                    <li data-i18n="feedHintGoogle"></li>
+                    <li data-i18n="feedHintLogout"></li>
+                </ul>
+            </div>
+        </section>
     </section>
 
     <footer>

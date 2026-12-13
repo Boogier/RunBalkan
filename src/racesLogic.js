@@ -112,6 +112,11 @@ const STRINGS = {
         sr: 'Prijavite se da biste sačuvali omiljene trke. Poslaćemo vam link na e-poštu, bez lozinke.',
         ru: 'Войдите, чтобы сохранять избранные соревнования. Пришлём ссылку на почту, пароль не нужен.',
     },
+    calendarPrompt: {
+        en: 'Add your favorites to your calendar →',
+        sr: 'Dodajte omiljene u svoj kalendar →',
+        ru: 'Добавить избранное в свой календарь →',
+    },
     favoriteLogin: {en: 'Log in', sr: 'Prijava', ru: 'Войти'},
     favoriteNotNow: {en: 'Not now', sr: 'Ne sada', ru: 'Не сейчас'},
 };
@@ -377,6 +382,12 @@ function parsePendingFavorite(raw, nowMs) {
     return age >= 0 && age <= PENDING_FAVORITE_TTL_MS ? data.id : null;
 }
 
+// The line "add your favorites to your calendar" under the list: only while the favorites filter is on, for a
+// signed-in visitor who has no calendar feed yet (calendarFeed === false; null means the server did not say).
+function showCalendarPrompt({favoritesOnly, signedIn, calendarFeed}) {
+    return Boolean(favoritesOnly && signedIn && calendarFeed === false);
+}
+
 // The races visible when the favorites filter is on: the count shown on its chip.
 function countFavorites(competitions, state, todayIso, favorites) {
     return competitions.filter(
@@ -388,6 +399,7 @@ export {
     DISTANCE_LABEL_KEYS,
     PENDING_FAVORITE_TTL_MS,
     countFavorites,
+    showCalendarPrompt,
     parsePendingFavorite,
     serializePendingFavorite,
     actualRangeStart,
