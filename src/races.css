@@ -198,7 +198,7 @@
 
 .race {
     display: grid;
-    grid-template-columns: 120px minmax(0, 1fr) 120px 72px 150px 112px;
+    grid-template-columns: 96px minmax(0, 1fr) 120px 72px 150px 112px;
     gap: 8px;
     align-items: baseline;
     padding: 8px 0;
@@ -338,7 +338,13 @@
     }
 
     .race {
-        grid-template-columns: 110px minmax(0, 1fr);
+        grid-template-columns: 96px minmax(0, 1fr);
+    }
+
+    /* A bigger touch target for the star; the negative margins keep the name where it was. */
+    .race-star {
+        margin: -10px 2px -10px -10px;
+        padding: 10px;
     }
 
     .race > :nth-child(n + 2) {
