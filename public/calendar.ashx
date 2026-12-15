@@ -28,6 +28,8 @@ public class CalendarFeed : IHttpHandler
     private const int CacheSeconds = 3600;
     private const int MaxFoldOctets = 75;
     private const string UidDomain = "run-balkan.com";
+    // The registration deadline is a date; its reminder is a moment (no duration) at this Belgrade hour.
+    private const int ReminderHour = 12;
 
     private static readonly Regex PathPattern = new Regex(@"^/([A-Za-z0-9_-]{43})\.ics$", RegexOptions.CultureInvariant);
     // Belgrade time, the same zone the pages use.
@@ -227,7 +229,7 @@ public class CalendarFeed : IHttpHandler
             if (competition.RegistrationDeadline.HasValue && !competition.Cancelled
                 && competition.RegistrationDeadline.Value.Date >= todayLocal)
             {
-                AppendDeadlineEvent(sb, competition, lang);
+                AppendDeadlineEvent(sb, competition, lang, siteUrl);
             }
         }
 
@@ -247,15 +249,7 @@ public class CalendarFeed : IHttpHandler
         }
 
         string title = c.Cancelled ? "[" + Text(lang, "cancelled") + "] " + c.Name : c.Name;
-        string firstWebsite = null;
-        foreach (Link link in c.Links)
-        {
-            if (link.Type == "website")
-            {
-                firstWebsite = link.Url;
-                break;
-            }
-        }
+        string firstWebsite = FirstWebsite(c);
 
         AppendLine(sb, "BEGIN:VEVENT");
         AppendLine(sb, "UID:competition-" + c.Id.ToString(CultureInfo.InvariantCulture) + "@" + UidDomain);
@@ -281,16 +275,37 @@ public class CalendarFeed : IHttpHandler
         AppendLine(sb, "END:VEVENT");
     }
 
-    private static void AppendDeadlineEvent(StringBuilder sb, Competition c, string lang)
+    // A reminder, not an all-day event: the deadline is a date without a time, so it is a timed event of zero duration
+    // (no DTEND) at ReminderHour (Belgrade time) on the last day to register, with an alarm at its start. The start is
+    // written in UTC, so no VTIMEZONE is needed. The description has the contacts of the competition, to register from the reminder.
+    private static void AppendDeadlineEvent(StringBuilder sb, Competition c, string lang, string siteUrl)
     {
-        DateTime day = c.RegistrationDeadline.Value.Date;
+        DateTime local = DateTime.SpecifyKind(c.RegistrationDeadline.Value.Date.AddHours(ReminderHour), DateTimeKind.Unspecified);
+        DateTime start = TimeZoneInfo.ConvertTimeToUtc(local, PageTimeZone);
+        string title = Text(lang, "deadline") + ": " + c.Name;
+
+        List<string> lines = new List<string>();
+        lines.Add(Text(lang, "registrationUntil") + ": " + c.RegistrationDeadline.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+        lines.AddRange(ContactLines(c, lang));
+        lines.Add("Run-Balkan: " + siteUrl + "/races.html");
+
         AppendLine(sb, "BEGIN:VEVENT");
         AppendLine(sb, "UID:deadline-" + c.Id.ToString(CultureInfo.InvariantCulture) + "@" + UidDomain);
         AppendStamp(sb, c);
-        AppendLine(sb, "DTSTART;VALUE=DATE:" + FormatDate(day));
-        AppendLine(sb, "DTEND;VALUE=DATE:" + FormatDate(day.AddDays(1)));
-        AppendLine(sb, "SUMMARY:" + Escape(Text(lang, "deadline") + ": " + c.Name));
+        AppendLine(sb, "DTSTART:" + FormatDateTimeUtc(start));
+        AppendLine(sb, "SUMMARY:" + Escape(title));
+        AppendLine(sb, "DESCRIPTION:" + Escape(string.Join("\n", lines.ToArray())));
+        string website = FirstWebsite(c);
+        if (website != null)
+        {
+            AppendLine(sb, "URL:" + website);
+        }
         AppendLine(sb, "TRANSP:TRANSPARENT");
+        AppendLine(sb, "BEGIN:VALARM");
+        AppendLine(sb, "ACTION:DISPLAY");
+        AppendLine(sb, "DESCRIPTION:" + Escape(title));
+        AppendLine(sb, "TRIGGER:PT0S");
+        AppendLine(sb, "END:VALARM");
         AppendLine(sb, "END:VEVENT");
     }
 
@@ -349,6 +364,16 @@ public class CalendarFeed : IHttpHandler
             lines.Add(Text(lang, "registrationUntil") + ": " + c.RegistrationDeadline.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
         }
 
+        lines.AddRange(ContactLines(c, lang));
+
+        lines.Add("Run-Balkan: " + siteUrl + "/races.html");
+        return string.Join("\n", lines.ToArray());
+    }
+
+    // "Website: https://...", "Facebook: ...", "Email: ..." for every contact of the competition.
+    private static List<string> ContactLines(Competition c, string lang)
+    {
+        List<string> lines = new List<string>();
         foreach (Link link in c.Links)
         {
             string label = link.Type == "website" ? Text(lang, "website")
@@ -359,9 +384,24 @@ public class CalendarFeed : IHttpHandler
                 ? link.Url.Substring(7) : link.Url;
             lines.Add(label + ": " + value);
         }
+        return lines;
+    }
 
-        lines.Add("Run-Balkan: " + siteUrl + "/races.html");
-        return string.Join("\n", lines.ToArray());
+    private static string FirstWebsite(Competition c)
+    {
+        foreach (Link link in c.Links)
+        {
+            if (link.Type == "website")
+            {
+                return link.Url;
+            }
+        }
+        return null;
+    }
+
+    private static string FormatDateTimeUtc(DateTime utc)
+    {
+        return utc.ToString("yyyyMMdd'T'HHmmss'Z'", CultureInfo.InvariantCulture);
     }
 
     private static string FormatKm(decimal km)
