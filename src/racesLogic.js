@@ -32,6 +32,9 @@ const COUNTRY_COLORS = {
     RO: '#6d4c41',
     HU: '#3949ab',
     GR: '#0097a7',
+    UZ: '#00838f',
+    KZ: '#039be5',
+    AM: '#e65100',
 };
 
 const UNKNOWN_COUNTRY_COLOR = '#888';
